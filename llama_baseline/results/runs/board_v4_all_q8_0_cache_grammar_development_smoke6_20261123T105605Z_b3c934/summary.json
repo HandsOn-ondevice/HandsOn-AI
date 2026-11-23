@@ -1,0 +1,71 @@
+{
+  "started_at": "2026-11-23T10:56:05.228496+00:00",
+  "backend": {
+    "backend": "llama-server on Orange Pi 5 Plus CPU via SSH tunnel",
+    "url": "http://127.0.0.1:18770",
+    "model_path": "/home/orangepi/handson/deploy/releases/v4-all-20261118-r1/gguf/handson-v4-all-q8_0.gguf",
+    "n_ctx": 5120,
+    "build_info": "b0-unknown",
+    "do_sample": false,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "cache_prompt": true,
+    "grammar": true,
+    "tokenizer": "Mac HF tokenizer + chat template (same as MPS eval)"
+  },
+  "suite": "smoke6",
+  "use": "development_only_not_final_test",
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "2091ada9c4c9751385d9bf1087d55da8e8bed01fad8428fb7ef302d80cd96dcf",
+  "fixed_evaluation_used": false,
+  "finished_at": "2026-11-23T10:56:27.201619+00:00",
+  "requested_count": 6,
+  "evaluated_count": 6,
+  "complete": true,
+  "schema_valid_count": 6,
+  "action_match_count": 6,
+  "contract_match_count": 6,
+  "action_match_rate": 1.0,
+  "contract_match_rate": 1.0,
+  "text_inference_median_ms": 3253.6565,
+  "text_inference_p95_ms": 6653.725,
+  "first_case_latency_included": true,
+  "truncated_output_count": 0,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "반복": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "시작": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "완료": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "일시정지": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "재개": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "직전 완료 취소": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    }
+  }
+}

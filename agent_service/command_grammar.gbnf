@@ -1,0 +1,26 @@
+# HandsOn command contract as a llama.cpp GBNF grammar.
+# Mirrors hands_on_llama_baseline/contract.py exactly and the training target layout
+# (compact JSON, key order type,function,arguments,reason,question). It only removes
+# outputs the parser would reject; it does not choose between valid commands.
+root     ::= command | clar | noop
+
+command  ::= "{\"type\":\"command\",\"function\":" fnargs ",\"reason\":null,\"question\":null}"
+fnargs   ::= session | step | help | sensor | validate | actuator | observe
+session  ::= "\"session_control\",\"arguments\":{\"action\":\"" ("start" | "pause" | "resume" | "end") "\"}"
+step     ::= "\"step_control\",\"arguments\":{\"action\":\"" ("complete" | "repeat" | "previous" | "undo_complete") "\"}"
+help     ::= "\"step_control\",\"arguments\":{\"action\":\"help\",\"topic\":\"" ("materials" | "cautions" | "completion" | "confirmation" | "general" | "tools" | "method") "\"}"
+sensor   ::= "\"read_sensor\",\"arguments\":{\"sensor\":\"" ("temperature" | "voltage" | "current" | "illuminance" | "all") "\"}"
+validate ::= "\"validate_current_step\",\"arguments\":{}"
+actuator ::= "\"set_actuator\",\"arguments\":{\"device\":\"led\",\"state\":\"" ("on" | "off") "\"}"
+observe  ::= "\"record_observation\",\"arguments\":{\"text\":" text "}"
+
+clar     ::= "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"" creason "\",\"question\":" text "}"
+creason  ::= "ambiguous_action" | "ambiguous_cancel" | "ambiguous_confirmation" | "missing_actuator" | "missing_history" | "missing_observation" | "missing_procedure" | "missing_sensor" | "multiple_commands"
+noop     ::= "{\"type\":\"no_op\",\"function\":null,\"arguments\":{},\"reason\":\"" nreason "\",\"question\":null}"
+nreason  ::= "bypass_requested" | "conditional" | "negated" | "not_done" | "out_of_scope" | "quoted" | "unsupported_device"
+
+# Non-empty JSON string whose first character is not a space (contract requires non-blank text).
+text     ::= "\"" first char{0,400} "\""
+first    ::= [^"\\\x00-\x1F ] | escape
+char     ::= [^"\\\x00-\x1F] | escape
+escape   ::= "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])

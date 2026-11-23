@@ -12,7 +12,7 @@
 | `llama_baseline/v4/` | 현재 채택 모델 v4: 보강 문장 생성기, 데이터 고정, Colab 학습기, 가져오기·평가, 보드 평가 |
 | `colab_v4/` | v4 Colab 노트북과 보강 예문 목록 (업로드 ZIP은 `llama_baseline/v4/build_bundle.py`로 다시 만듦) |
 | `app_gateway/` | 웹 데모 게이트웨이(:8766). 등록 문장 규칙 → 모델 순서로 해석, 확인 카드, 센서 재검사 |
-| `agent_service/` | 명령 제안 서비스(:8767). 앱 세션 스냅샷 + 발화 → 실행하지 않은 제안. `board_llm.py`가 보드 llama-server 연결, `voice_handson.py`가 보드 음성 루프 |
+| `agent_service/` | 명령 제안 서비스(:8767). 앱 세션 스냅샷 + 발화 → 실행하지 않은 제안. `board_llm.py`가 보드 llama-server 연결(`command_grammar.gbnf`로 출력 형식 강제), `voice_handson.py`가 보드 음성 루프, `record_stt.sh`·`stt_eval.py`가 STT 정확도 측정 |
 | `voice_ai/` | 초기 STT/TTS 실험과 브라우저 음성 UI |
 | `board/` | 보드 조사 기록(11.16), v4 병합·GGUF 변환 스크립트, 보드 빌드·실행 스크립트, systemd 서비스 파일, 인계 노트(11.18) |
 
@@ -25,6 +25,7 @@
 | 고정 평가 160 · 실행하면 안 되는 40문장을 실행 | 21건 | **3건** |
 | 보드 Q8_0 · 개발 150 | - | 136 (Mac 출력과 148/150 동일) |
 | 보드 응답 시간 (프롬프트 캐시) | - | 중앙값 3.8초, 최대 5.1초 |
+| 보드 + JSON 문법 강제 · 개발 150 | - | 138, 형식 오류 0 (150/150), 중앙값 3.3초 |
 
 결과 원본: `llama_baseline/results/runs/` (`colab_v4_all_development_150_*`, `fixed160_*`, `board_v4_all_q8_0_*`).
 개발 150 오답 분석에서 보강 방향을 정했으므로 개발 150 점수는 낙관적일 수 있습니다. 판단 기준은 학습·선택에 쓰지 않은 고정 평가 160입니다.

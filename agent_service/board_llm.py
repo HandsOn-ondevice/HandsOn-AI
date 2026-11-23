@@ -5,6 +5,7 @@ interpret(text, context) -> {"raw_output", "input_tokens", "generated_tokens", "
 - The prompt string reproduces the Llama 3.2 chat template used on the Mac (contents trimmed, today's date),
   verified token-for-token against the Mac tokenizer.
 - Greedy decoding, 192 new tokens, prompt KV cache reused for the shared system prompt.
+- Output constrained by command_grammar.gbnf (same rules as contract.py), so malformed JSON cannot occur.
 - No silent fallback: startup fails if the server/model/prompt cannot be verified; a late, truncated or
   failed call raises and the bridge returns recovery_required.
 """
@@ -23,6 +24,7 @@ MODEL_FILE = "handson-v4-all-q8_0.gguf"
 MODEL_LABEL = "HandsOn v4 all-linear LoRA merged into Llama-3.2-1B-Instruct, GGUF Q8_0"
 LATE_SECONDS = 20
 MAX_NEW_TOKENS = 192
+GRAMMAR_PATH = Path(__file__).resolve().parent / "command_grammar.gbnf"
 
 
 def chat_prompt(system: str, user: str, today: datetime.date | None = None) -> str:
@@ -34,7 +36,7 @@ def chat_prompt(system: str, user: str, today: datetime.date | None = None) -> s
 
 
 class BoardLlama:
-    def __init__(self, url: str, prompt_path: Path | str):
+    def __init__(self, url: str, prompt_path: Path | str, grammar_path: Path | str = GRAMMAR_PATH):
         self.url = url.rstrip("/")
         if not self.url.startswith("http://127.0.0.1:"):
             raise ValueError("Board LLM must be a local llama-server on 127.0.0.1")
@@ -42,6 +44,11 @@ class BoardLlama:
         if hashlib.sha256(raw).hexdigest() != PROMPT_SHA:
             raise ValueError("System prompt checksum mismatch")
         self.prompt = raw.decode("utf-8")
+        grammar = Path(grammar_path).read_bytes()
+        if b"root" not in grammar:
+            raise ValueError("Command grammar file is invalid")
+        self.grammar = grammar.decode("utf-8")
+        self.grammar_sha256 = hashlib.sha256(grammar).hexdigest()
         if self._get("/health").get("status") != "ok":
             raise RuntimeError("llama-server is not ready")
         props = self._get("/props")
@@ -60,7 +67,7 @@ class BoardLlama:
         return {"mode": "board_llm", "actual_llm": True, "device": "Orange Pi 5 Plus CPU (llama.cpp)",
                 "model": MODEL_LABEL, "model_file": Path(self.model_path).name, "n_ctx": self.n_ctx,
                 "prompt_sha256": PROMPT_SHA, "do_sample": False, "max_new_tokens": MAX_NEW_TOKENS,
-                "prompt_cache": True, "maum_ai_model": False, "training_performed": False}
+                "prompt_cache": True, "grammar_sha256": self.grammar_sha256, "maum_ai_model": False, "training_performed": False}
 
     def interpret(self, text: str, context: dict) -> dict:
         if not self.lock.acquire(blocking=False):
@@ -69,7 +76,7 @@ class BoardLlama:
             user = json.dumps({"context": context, "utterance": text}, ensure_ascii=False)
             body = {"prompt": chat_prompt(self.prompt, user), "n_predict": MAX_NEW_TOKENS, "temperature": 0,
                     "top_k": 1, "seed": 42, "repeat_penalty": 1.0, "presence_penalty": 0.0,
-                    "frequency_penalty": 0.0, "cache_prompt": True, "stream": False}
+                    "frequency_penalty": 0.0, "cache_prompt": True, "grammar": self.grammar, "stream": False}
             started = time.monotonic()
             request = urllib.request.Request(self.url + "/completion", data=json.dumps(body).encode("utf-8"),
                                              headers={"Content-Type": "application/json"})

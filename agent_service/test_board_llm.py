@@ -70,6 +70,8 @@ class BoardLlmTest(unittest.TestCase):
         sent = Stub.last
         self.assertEqual((sent["temperature"], sent["top_k"], sent["n_predict"], sent["cache_prompt"]), (0, 1, 192, True))
         self.assertIn('"utterance": "현재 단계 완료했어"', sent["prompt"])
+        self.assertTrue(sent["grammar"].lstrip().startswith("#") and "root     ::=" in sent["grammar"])
+        self.assertEqual(len(backend.metadata()["grammar_sha256"]), 64)
         self.assertTrue(backend.metadata()["actual_llm"])
 
     def test_rejects_wrong_model(self):

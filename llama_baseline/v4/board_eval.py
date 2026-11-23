@@ -20,10 +20,11 @@ from prepare_development import DEV
 
 
 class BoardBackend:
-    def __init__(self, url, max_new_tokens=192, max_input_tokens=4096, cache_prompt=False):
+    def __init__(self, url, max_new_tokens=192, max_input_tokens=4096, cache_prompt=False, grammar=None):
         from transformers import AutoTokenizer
         self.url, self.max_new_tokens, self.max_input_tokens = url.rstrip("/"), max_new_tokens, max_input_tokens
         self.cache_prompt = cache_prompt
+        self.grammar = grammar
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True, trust_remote_code=False)
         self.props = self._get("/props")
 
@@ -37,6 +38,7 @@ class BoardBackend:
         body = {"prompt": ids, "n_predict": self.max_new_tokens, "temperature": 0, "seed": 42, "top_k": 1,
                 "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "cache_prompt": self.cache_prompt,
                 "return_tokens": True, "stream": False}
+        if self.grammar: body["grammar"] = self.grammar
         started = time.perf_counter()
         req = urllib.request.Request(self.url + "/completion", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -55,7 +57,7 @@ class BoardBackend:
         return {"backend": "llama-server on Orange Pi 5 Plus CPU via SSH tunnel", "url": self.url,
                 "model_path": self.props.get("model_path"), "n_ctx": self.props.get("default_generation_settings", {}).get("n_ctx"),
                 "build_info": self.props.get("build_info"), "do_sample": False, "seed": 42,
-                "max_new_tokens": self.max_new_tokens, "cache_prompt": self.cache_prompt, "tokenizer": "Mac HF tokenizer + chat template (same as MPS eval)"}
+                "max_new_tokens": self.max_new_tokens, "cache_prompt": self.cache_prompt, "grammar": bool(self.grammar), "tokenizer": "Mac HF tokenizer + chat template (same as MPS eval)"}
 
 
 def main():
@@ -64,6 +66,7 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:18770")
     parser.add_argument("--label", default="v4_all_q8_0")
     parser.add_argument("--cache-prompt", action="store_true", help="Reuse the shared system-prompt KV cache between requests")
+    parser.add_argument("--grammar", type=Path, help="GBNF file constraining output to the command contract")
     args = parser.parse_args()
     verify_prepared()
     if args.suite == "150":
@@ -76,8 +79,10 @@ def main():
         case_path = DEV / "development_24.json"
         cases = read_json(case_path)["cases"]
         if args.suite == "smoke6": cases = cases[:6]
-    backend = BoardBackend(args.url, cache_prompt=args.cache_prompt)
+    grammar = args.grammar.read_text(encoding="utf-8") if args.grammar else None
+    backend = BoardBackend(args.url, cache_prompt=args.cache_prompt, grammar=grammar)
     if args.cache_prompt: args.label += "_cache"
+    if grammar: args.label += "_grammar"
     output = make_run_folder(f"board_{args.label}_development_{args.suite}")
     metadata = {"started_at": now(), "backend": backend.metadata(), "suite": args.suite,
                 "use": "development_only_not_final_test", "prompt_profile": "concise",
