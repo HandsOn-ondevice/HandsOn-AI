@@ -1,0 +1,25 @@
+# HandsOn backend API as a systemd *user* service on the Orange Pi (no sudo needed to install).
+# Install:  cp handson-backend.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now handson-backend.service
+# Settings live in ~/handson/HandsOn-Backend-git/.env (see handson-backend.env.example).
+# Stop any backend started by hand on :8080 first; only one server may own the DB, GPIO and port.
+[Unit]
+Description=HandsOn backend API (0.0.0.0:8080)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/orangepi/handson/HandsOn-Backend-git
+# HANDSON_MODE, tokens, and the optional on-board AI agent (HANDSON_AGENT_URL, HANDSON_AGENT_TOKEN_FILE).
+EnvironmentFile=/home/orangepi/handson/HandsOn-Backend-git/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/orangepi/handson/HandsOn-Backend-git/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080 --workers 1
+# No NoNewPrivileges: hardware mode reads the ultrasonic sensor through `sudo -n`.
+# No ordering on handson-agent.service: voice falls back to fixture rules while the agent starts.
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

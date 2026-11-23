@@ -18,7 +18,7 @@ if [[ $# -gt 0 ]]; then shift; fi
 case "$AGENT_COMMAND" in
   test)
     cd "$AGENT_DIR"
-    exec "$AGENT_PYTHON" -B -m unittest -v test_bridge test_service test_board_llm "$@"
+    exec "$AGENT_PYTHON" -B -m unittest -v test_bridge test_service test_board_llm test_stt_service "$@"
     ;;
   audit)
     exec "$AGENT_PYTHON" -B "$AGENT_DIR/audit_contract.py" "$@"

@@ -12,13 +12,15 @@
 | `llama_baseline/v4/` | 현재 채택 모델 v4: 보강 문장 생성기, 데이터 고정, Colab 학습기, 가져오기·평가, 보드 평가 |
 | `colab_v4/` | v4 Colab 노트북과 보강 예문 목록 (업로드 ZIP은 `llama_baseline/v4/build_bundle.py`로 다시 만듦) |
 | `app_gateway/` | 웹 데모 게이트웨이(:8766). 등록 문장 규칙 → 모델 순서로 해석, 확인 카드, 센서 재검사 |
-| `agent_service/` | 명령 제안 서비스(:8767). 앱 세션 스냅샷 + 발화 → 실행하지 않은 제안. `board_llm.py`가 보드 llama-server 연결(`command_grammar.gbnf`로 출력 형식 강제), `voice_handson.py`가 보드 음성 루프(`--backend http://127.0.0.1:8080`이면 백엔드의 진행 중인 세션으로 해석 요청), `record_stt.sh`·`stt_eval.py`가 STT 정확도 측정 |
+| `agent_service/` | 명령 제안 서비스(:8767). 앱 세션 스냅샷 + 발화 → 실행하지 않은 제안. `board_llm.py`가 보드 llama-server 연결(`command_grammar.gbnf`로 출력 형식 강제), `voice_handson.py`가 보드 음성 루프(`--backend http://127.0.0.1:8080`이면 백엔드의 진행 중인 세션으로 해석 요청), `record_stt.sh`·`stt_eval.py`가 STT 정확도 측정, `stt_service.py`가 녹음 전사 서비스(:8768) |
 | `voice_ai/` | 초기 STT/TTS 실험과 브라우저 음성 UI |
 | `board/` | 보드 조사 기록(11.16), v4 병합·GGUF 변환 스크립트, 보드 빌드·실행 스크립트, systemd 서비스 파일, 인계 노트(11.18) |
 
 ## 백엔드 연결
 
 HandsOn-Backend의 `POST /api/v1/sessions/{id}/voice/interpret`는 `HANDSON_AGENT_URL=http://127.0.0.1:8767`과 `HANDSON_AGENT_TOKEN_FILE=<agent_service/runtime/app_token.txt>`를 주면 이 저장소의 제안 서비스에 발화와 현재 세션을 보내 해석합니다. 에이전트가 꺼져 있으면 백엔드의 기존 규칙으로 돌아갑니다. 음성 루프는 `python3 agent_service/voice_handson.py --backend http://127.0.0.1:8080`으로 실행하면 백엔드의 가장 최근 미종료 세션을 씁니다. 보드에서 백엔드 복사본으로 확인한 결과, 완료 제안(규칙 즉시, 모델 3.2초)과 일시정지 제안을 백엔드 commands API가 그대로 받아들였습니다. 백엔드는 측정 후 5초가 지나면 완료를 거부하므로(`staleAfterMs`), 사람 확인까지 걸리는 시간은 팀에서 정해야 합니다.
+
+녹음 전사: `agent_service/stt_service.py`는 마음AI 배포 모델(silero VAD + SenseVoice int8)로 긴 녹음을 말소리 구간마다 잘라 인식합니다(127.0.0.1:8768, 에이전트와 같은 토큰). 백엔드에 `HANDSON_STT_URL=http://127.0.0.1:8768`, `HANDSON_STT_TOKEN_FILE`을 주면 `/transcriptions`가 실제 전사문을 돌려줍니다. 보드 확인: 50초 녹음(문장 10개)을 2.2초에 전사했습니다. 앱 녹음(M4A)을 받으려면 보드에 PyAV(`python3 -m pip install --user av`) 또는 ffmpeg가 있어야 하며, 없으면 `DECODER_MISSING`(415)을 돌려줍니다. 서비스 파일은 `board/deployment_20261118/systemd/`에 있습니다(`handson-stt.service`, 백엔드용 `handson-backend.service`·`handson-backend.env.example`).
 
 ## 결과 요약
 
