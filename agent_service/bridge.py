@@ -45,8 +45,9 @@ _MODEL_PUNCT = re.compile(r"[.,!。！、，]")
 _LED_NAMED = re.compile(r"led|엘이디|엘리디|표시등|조명|램프|불", re.IGNORECASE)
 # Negation/hold markers, matched on spaceless text. The model proposed completion for
 # "완료라고 하지 마" and "측정 중이니까 끝났다고 하지 마", so a model-proposed start or
-# completion with any of these is withheld. It only ever removes a proposal; the exact
-# rule alias "현재 단계 완료" still completes without the model.
+# completion with any of these is withheld, and so are pause/resume/end, which the backend
+# can run. It only ever removes a proposal; the exact rule alias "현재 단계 완료" still
+# completes without the model.
 _NEGATION = re.compile(r"지마|말고|않|못|아직|아니|덜|안(?!내|녕|전|쪽|에|정|심)")
 # Short completion reports ("전원 커넥터 결합 완료", "소비전류 확인 마쳤어"). The model saw
 # only 12 sentences of four words or fewer and read 8 of 18 such reports as LED, session end
@@ -341,8 +342,8 @@ def interpret_request(body, backend):
             return reply("information", "전달받은 스냅샷에 요청한 센서값이 없습니다. 실제 센서를 읽거나 재측정하지 않았습니다.")
         return reply("information", "전달받은 스냅샷의 마지막 센서값입니다. 실제 센서를 새로 읽거나 재측정한 결과가 아닙니다. " + " / ".join(values))
     action = args.get("action")
-    if called and action in {"start", "complete"} and _NEGATION.search(re.sub(r"\s", "", text)):
-        return reply("no_op", "부정하거나 미루는 표현이 들어 있어 시작·완료를 제안하지 않았습니다. 진행하려면 '현재 단계 완료'처럼 짧게 다시 말하거나 앱에서 선택해 주세요.")
+    if called and action in {"start", "complete", "pause", "resume", "end"} and _NEGATION.search(re.sub(r"\s", "", text)):
+        return reply("no_op", "부정하거나 미루는 표현이 들어 있어 시작·완료·일시정지·재개·종료를 제안하지 않았습니다. 진행하려면 '현재 단계 완료'처럼 짧게 다시 말하거나 앱에서 선택해 주세요.")
     if action in {"pause", "resume", "end", "undo_complete", "previous"}:
         return reply("unsupported", "요청한 일시정지·재개·종료·직전 완료 취소·이전 단계 조회는 현재 앱 명령 계약에서 지원하지 않습니다. 다른 동작으로 바꾸어 실행하지 않았습니다.")
     if action == "start":

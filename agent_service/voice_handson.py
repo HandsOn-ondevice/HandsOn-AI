@@ -1,13 +1,19 @@
 """HandsOn on-board voice loop: mic -> VAD -> STT -> proposal service (board LLM) -> TTS -> speaker.
 
 VAD/STT/TTS follow the school-provided ~/voice/voice_agent.py (same models, same sherpa-onnx 1.13.8 settings).
-The only change is the middle step: instead of reading raw LLM text aloud, the recognized sentence goes to the
-local proposal service (:8767), and its Korean guidance message is spoken. Nothing is executed: the service
-returns proposals only, and the app (not connected yet) must confirm and validate.
+The only change is the middle step: instead of reading raw LLM text aloud, the recognized sentence is
+interpreted and its Korean guidance message is spoken. Nothing is executed: only proposals come back, and the
+app must confirm them through the backend commands API.
+
+Two ways to interpret:
+  --backend URL  the HandsOn backend's POST /api/v1/sessions/{id}/voice/interpret for the unfinished session
+                 (the backend sends that session to the board agent when HANDSON_AGENT_URL is set)
+  (default)      the local proposal service (:8767) with a synthetic session snapshot, for testing only
 
 Run on the board:
-    python3 voice_handson.py                          # USB mic/speaker
-    python3 voice_handson.py --wav ~/voice/check.wav --no-audio   # file in, out_N.wav out
+    python3 voice_handson.py --backend http://127.0.0.1:8080    # USB mic/speaker, real session
+    python3 voice_handson.py                                    # synthetic session
+    python3 voice_handson.py --wav ~/voice/check.wav --no-audio # file in, out_N.wav out
 """
 import argparse
 import json
@@ -31,11 +37,16 @@ ap.add_argument("--device", default="USB Audio", help="audio device name substri
 ap.add_argument("--port", type=int, default=8767)
 ap.add_argument("--token-file", type=Path, default=HERE / "runtime/app_token.txt")
 ap.add_argument("--snapshot", type=Path, default=HERE / "examples/session_running.json",
-                help="synthetic app session snapshot (the real app is not connected yet)")
+                help="synthetic session snapshot used without --backend")
+ap.add_argument("--backend", help="HandsOn backend base URL, e.g. http://127.0.0.1:8080")
+ap.add_argument("--session", help="backend session id (default: the most recent unfinished session)")
+ap.add_argument("--operator-token", default=os.getenv("HANDSON_OPERATOR_TOKEN", "demo-operator-token"),
+                help="backend operator token (default: $HANDSON_OPERATOR_TOKEN or the local demo token)")
 args = ap.parse_args()
 M = args.models
-TOKEN = args.token_file.read_text().strip()
-SESSION = json.loads(args.snapshot.read_text())
+if not args.backend:
+    TOKEN = args.token_file.read_text().strip()
+    SESSION = json.loads(args.snapshot.read_text())
 
 # ── VAD + STT (same as school voice_agent.py) ──
 cfg = sherpa_onnx.VadModelConfig(); cfg.sample_rate = 16000
@@ -96,7 +107,41 @@ def speak(text):
             speaking[0] = False
 
 
+def backend_call(method, path, payload=None):
+    req = urllib.request.Request(args.backend.rstrip("/") + path, method=method,
+                                 data=None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + args.operator_token})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def active_session():
+    if args.session:
+        return args.session
+    unfinished = [s for s in backend_call("GET", "/api/v1/sessions") if s.get("phase") not in {"completed", "cancelled"}]
+    if not unfinished:
+        return None
+    return max(unfinished, key=lambda s: s.get("updatedAt") or s.get("createdAt") or "")["sessionId"]
+
+
+def propose_backend(text):
+    """Ask the backend to interpret against the real session. Returns the same shape handle() prints."""
+    session_id = active_session()
+    if session_id is None:
+        return {"kind": "no_session", "message": "진행 중인 작업이 없습니다. 앱에서 작업을 먼저 시작해 주세요."}
+    r = backend_call("POST", f"/api/v1/sessions/{session_id}/voice/interpret", {"text": text})
+    if r.get("executed") is not False:
+        raise RuntimeError("제안 전용 응답이 아닙니다.")
+    agent = r.get("agent") or {}
+    return {"kind": r.get("intent"), "message": r.get("speechText") or r.get("message", ""),
+            "interpretation": {"source": agent.get("source") or r.get("modelVersion")},
+            "workflowCommand": r.get("command"), "session": session_id,
+            "fallback": r.get("agentFallback")}
+
+
 def propose(text):
+    if args.backend:
+        return propose_backend(text)
     body = {"requestId": "voice-" + uuid.uuid4().hex, "expectedRevision": SESSION["revision"],
             "utterance": text, "session": SESSION}
     req = urllib.request.Request(f"http://127.0.0.1:{args.port}/v1/agent/interpret",
@@ -121,7 +166,9 @@ def handle(text, stt_s):
         print("[agent] 연결 실패:", type(exc).__name__); speak("명령 해석 서비스에 연결하지 못했어요. 앱에서 직접 선택해 주세요."); return
     agent_s = time.time() - t
     message = result.get("message") or (result.get("error") or {}).get("message", "")
-    print(f"[agent] {result.get('kind')} / 경로 {result.get('interpretation', {}).get('source')} / 제안 "
+    where = f" / 세션 {result['session']}" if result.get("session") else ""
+    fallback = f" / AI 미사용({result['fallback']})" if result.get("fallback") else ""
+    print(f"[agent] {result.get('kind')} / 경로 {result.get('interpretation', {}).get('source')}{where}{fallback} / 제안 "
           f"{json.dumps(result.get('workflowCommand'), ensure_ascii=False)}  ({agent_s:.2f}s)")
     print(f"[say] {message}")
     speak(message)

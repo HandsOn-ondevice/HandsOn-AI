@@ -87,7 +87,7 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(r["kind"], "unsupported")
             self.assertIsNone(r["workflowCommand"])
         for action, fn in (("end", "session_control"), ("previous", "step_control")):
-            r = self.invoke(request("등록되지 않은 표현"), Stub(command(action, fn)))
+            r = self.invoke(request("규칙에 없는 표현"), Stub(command(action, fn)))
             self.assertEqual(r["kind"], "unsupported")
 
     def test_repeat_is_information_and_never_remeasurement(self):
@@ -220,6 +220,9 @@ class BridgeTests(unittest.TestCase):
             r = self.invoke(request(text), stub)
             self.assertEqual(r["kind"], "no_op", text)
             self.assertIsNone(r["workflowCommand"])
+        stub = Stub({"type": "command", "function": "session_control", "arguments": {"action": "pause"}, "reason": None, "question": None})
+        r = self.invoke(request("멈추지 말고 계속해"), stub)
+        self.assertEqual((r["kind"], r["workflowCommand"]), ("no_op", None))
         r = self.invoke(request("현재 단계 완료"), Stub(failure=True))
         self.assertEqual(r["workflowCommand"]["type"], "completeExecutionStep")
         r = self.invoke(request("안내받은 측정 끝났어"), Stub(command("complete")))
