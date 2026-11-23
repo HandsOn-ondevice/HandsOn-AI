@@ -143,7 +143,7 @@ class BridgeTests(unittest.TestCase):
 
     def test_model_output_and_context_are_used_without_session_mutation(self):
         b = Stub(command("complete"))
-        r = self.invoke(request("현재 회차를 마쳤습니다"), b)
+        r = self.invoke(request("현재 회차 측정은 마무리됐으니 넘어가 줘"), b)
         self.assertEqual(r["interpretation"], {"source": "v2", "modelCalled": True})
         self.assertEqual(b.calls[0][1]["selected_procedure"]["id"], "mock-led-output")
         self.assertEqual(b.calls[0][1]["current_step"]["conditionId"], "output-50")
@@ -192,9 +192,50 @@ class BridgeTests(unittest.TestCase):
         values = [("set_actuator", {"device": "led", "state": "on"}), ("record_observation", {"text": "관찰"}), ("validate_current_step", {})]
         for fn, args in values:
             p = {"type": "command", "function": fn, "arguments": args, "reason": None, "question": None}
-            r = self.invoke(request("지원하지 않는 기능 표현"), Stub(p))
+            r = self.invoke(request("LED 켜 줘" if fn == "set_actuator" else "지원하지 않는 기능 표현"), Stub(p))
             self.assertEqual(r["kind"], "unsupported")
             self.assertIsNone(r["workflowCommand"])
+
+    def test_actuator_without_named_device_asks_instead(self):
+        p = {"type": "command", "function": "set_actuator", "arguments": {"device": "led", "state": "off"}, "reason": None, "question": None}
+        r = self.invoke(request("전원 커넥터 상태 바꿔 줘"), Stub(p))
+        self.assertEqual(r["kind"], "clarification")
+        self.assertEqual(r["workflowCommand"]["type"], "requestVoiceClarification")
+        r = self.invoke(request("엘이디 꺼 줘"), Stub(p))
+        self.assertEqual(r["kind"], "unsupported")
+
+    def test_model_gets_stt_text_without_punctuation(self):
+        stub = Stub(command("complete"))
+        r = self.invoke(request("엘리디 점등 확인 다 했으니 넘어가 줘."), stub)
+        self.assertEqual(stub.calls[0][0], "엘리디 점등 확인 다 했으니 넘어가 줘")
+        self.assertEqual(r["workflowCommand"]["type"], "completeExecutionStep")
+        stub = Stub(command("complete"))
+        self.invoke(request("소비전류 확인 마쳤으니. 다음으로, 가자!"), stub)
+        self.invoke(request("끝났어?"), stub)
+        self.assertEqual([c[0] for c in stub.calls], ["소비전류 확인 마쳤으니 다음으로 가자", "끝났어?"])
+
+    def test_model_completion_with_negation_is_withheld(self):
+        for text in ["완료라고 하지 마", "측정 중이니까 끝났다고 하지 마.", "아직 완료 아니야", "시작하지 말고 기다려"]:
+            stub = Stub(command("complete" if "시작" not in text else "start", "step_control" if "시작" not in text else "session_control"))
+            r = self.invoke(request(text), stub)
+            self.assertEqual(r["kind"], "no_op", text)
+            self.assertIsNone(r["workflowCommand"])
+        r = self.invoke(request("현재 단계 완료"), Stub(failure=True))
+        self.assertEqual(r["workflowCommand"]["type"], "completeExecutionStep")
+        r = self.invoke(request("안내받은 측정 끝났어"), Stub(command("complete")))
+        self.assertEqual(r["workflowCommand"]["type"], "completeExecutionStep")
+
+    def test_short_completion_report_skips_the_model(self):
+        for text in ["전원 커넥터 결합 완료.", "소비전류 확인 마췄어. 다음으로", "이번 회차 끝났어", "배선 점검 마쳤어"]:
+            r = self.invoke(request(text), Stub(failure=True))
+            self.assertEqual(r["workflowCommand"]["type"], "completeExecutionStep", text)
+            self.assertFalse(r["interpretation"]["modelCalled"])
+        for text in ["완료라고 하지 마", "다 했어", "그거 다 했어", "측정 끝났어?", "끝나면 완료", "LED 켜기 완료",
+                     "완료 취소 완료", "측정 끝났으면 완료", "확인 못 했어 완료", "아직 안 끝났어",
+                     "보드 확인하고 케이블도 정리하고 센서 점검 완료"]:
+            stub = Stub(command("repeat"))
+            self.invoke(request(text), stub)
+            self.assertEqual(len(stub.calls), 1, text)
 
     def test_no_action_is_not_cancellation_or_end(self):
         r = self.invoke(request("아무것도 하지 않기"))

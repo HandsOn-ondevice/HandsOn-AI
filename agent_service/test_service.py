@@ -41,7 +41,7 @@ class ServiceTests(unittest.TestCase):
             request_headers["Authorization"] = "Bearer " + self.token
         request_headers.update(headers or {})
         if body is None:
-            body = request("현재 회차를 마쳤습니다")
+            body = request("현재 회차 측정은 마무리됐으니 넘어가 줘")
         raw = json.dumps(body, ensure_ascii=False).encode() if isinstance(body, (dict, list)) else body
         connection.request(method, path, raw, request_headers)
         response = connection.getresponse()
@@ -73,7 +73,7 @@ class ServiceTests(unittest.TestCase):
         status, body, _ = self.http(body=request("반복 안내"))
         self.assertEqual(status, 200)
         self.assertEqual(body["interpretation"]["source"], "rule")
-        body_request = request("현재 회차를 마쳤습니다"); body_request["requestId"] = "model-unavailable"
+        body_request = request("현재 회차 측정은 마무리됐으니 넘어가 줘"); body_request["requestId"] = "model-unavailable"
         status, body, _ = self.http(body=body_request)
         self.assertEqual(body["kind"], "recovery_required")
         self.assertFalse(body["executionPerformed"])
@@ -150,14 +150,14 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.backend.calls, [])
 
     def test_snapshot_revision_conflict_has_no_model_call(self):
-        body = request("현재 회차를 마쳤습니다"); body["expectedRevision"] += 1
+        body = request("현재 회차 측정은 마무리됐으니 넘어가 줘"); body["expectedRevision"] += 1
         status, result, _ = self.http(body=body)
         self.assertEqual(status, 409)
         self.assertEqual(result["error"]["code"], "REVISION_CONFLICT")
         self.assertEqual(self.backend.calls, [])
 
     def test_request_returns_proposal_without_mutating_or_executing_session(self):
-        body = request("현재 회차를 마쳤습니다"); original = copy.deepcopy(body)
+        body = request("현재 회차 측정은 마무리됐으니 넘어가 줘"); original = copy.deepcopy(body)
         status, result, _ = self.http(body=body)
         self.assertEqual(status, 200)
         self.assertEqual(body, original)
@@ -187,7 +187,7 @@ class ServiceTests(unittest.TestCase):
     def test_cache_is_bounded(self):
         self.server.request_cache_limit = 2
         for number in range(3):
-            body = request("현재 회차를 마쳤습니다"); body["requestId"] = f"bounded-{number}"
+            body = request("현재 회차 측정은 마무리됐으니 넘어가 줘"); body["requestId"] = f"bounded-{number}"
             self.assertEqual(self.http(body=body)[0], 200)
         self.assertEqual(len(self.server.request_cache), 2)
         self.assertNotIn("bounded-0", self.server.request_cache)

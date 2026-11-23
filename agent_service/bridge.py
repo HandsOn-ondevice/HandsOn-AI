@@ -11,6 +11,7 @@ from datetime import datetime
 import importlib.util
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +38,38 @@ CHOICES = [
 ]
 _AMBIGUOUS = {"다시해줘", "다시해주세요", "다시해", "그거다시해줘"}
 _REMEASURE = {"다시측정해", "다시측정해줘", "다시측정해주세요", "같은조건다시측정해", "같은조건회차다시측정", "같은조건·회차다시측정"}
+# The model was trained without any punctuation; STT adds full stops and commas
+# ("엘리디 점등 확인 다 했어." flipped from complete to clarification). Question marks stay.
+_MODEL_PUNCT = re.compile(r"[.,!。！、，]")
+# A device must be named before an LED proposal; "전원 커넥터 결합 완료" was read as LED off.
+_LED_NAMED = re.compile(r"led|엘이디|엘리디|표시등|조명|램프|불", re.IGNORECASE)
+# Negation/hold markers, matched on spaceless text. The model proposed completion for
+# "완료라고 하지 마" and "측정 중이니까 끝났다고 하지 마", so a model-proposed start or
+# completion with any of these is withheld. It only ever removes a proposal; the exact
+# rule alias "현재 단계 완료" still completes without the model.
+_NEGATION = re.compile(r"지마|말고|않|못|아직|아니|덜|안(?!내|녕|전|쪽|에|정|심)")
+# Short completion reports ("전원 커넥터 결합 완료", "소비전류 확인 마쳤어"). The model saw
+# only 12 sentences of four words or fewer and read 8 of 18 such reports as LED, session end
+# or step validation. Fires only when the whole sentence is at most six words, ends with a
+# completion word, names what was done, and has no question, negation, condition, quote or
+# other command word. On the labeled data it fired 10 times, all labeled complete.
+_DONE = re.compile(r"^(?P<head>.+?)\s*(완료|완료했어요?|완료했습니다|완료됐어요?|끝났어요?|끝났습니다|끝냈어요?|"
+                   r"마쳤어요?|마췄어|마쳤습니다|다\s?했어요?)(\s*다음으로(\s*(가자|넘어가자|가\s?줘|넘어가\s?줘))?)?$")
+_DONE_BLOCK = re.compile(r"면|거든|다고|라고|냐|니까|는데|취소|되돌|켜|꺼|끄|시작|다시|반복|종료|기록|저장|멈|정지|재개|"
+                         r"확인해|알려|보여|맞는지|할게|하자|처리|누르|눌러|버튼|체크|표시")
+_VAGUE_HEAD = {"다", "이제", "지금", "나", "저", "그거", "그것", "이거", "이것", "저거", "그", "이"}
+
+
+def _short_completion(model_text: str) -> bool:
+    if "?" in model_text or len(model_text.split()) > 6:
+        return False
+    found = _DONE.match(model_text)
+    if not found or found.group("head").strip() in _VAGUE_HEAD:
+        return False
+    compact = re.sub(r"\s", "", model_text)
+    return not _NEGATION.search(compact) and not _DONE_BLOCK.search(compact)
+
+
 _NO_ACTION = {"아무것도하지않기", "아무것도하지마", "아무것도하지마세요"}
 _PHASES = {"preparing", "awaitingDeviceCheck", "readyToExecute", "running"}
 _ATTEMPT_STATES = {"sampling", "waiting", "ready", "held", "error", "superseded", "valid"}
@@ -242,14 +275,17 @@ def interpret_request(body, backend):
         return _response(body, "no_op", "요청한 동작을 실행하지 않았습니다. S07에 확인 요청이 남아 있으면 앱에서 미실행 선택 또는 취소를 확정해 주세요.")
     match = _rules.resolve(text)
     source, called = "rule", False
+    model_text = re.sub(r"\s+", " ", _MODEL_PUNCT.sub(" ", text)).strip() or text
     if match:
         prediction = _contract.parse_prediction(json.dumps(match[0], ensure_ascii=False), _reasons)
+    elif _short_completion(model_text):
+        prediction = _contract.parse_prediction(json.dumps({"type": "command", "function": "step_control", "arguments": {"action": "complete"}, "reason": None, "question": None}), _reasons)
     else:
         source, called = "v2", True
         try:
             if backend is None or backend.metadata().get("mode") == "manual_only":
                 return _response(body, "recovery_required", "명령 해석 모델을 사용할 수 없습니다. 앱에서 수동으로 동작을 선택해 주세요.", source="unavailable")
-            result = backend.interpret(text, copy.deepcopy(_context(s)))
+            result = backend.interpret(model_text, copy.deepcopy(_context(s)))
             if not isinstance(result, dict) or not isinstance(result.get("raw_output"), str) or len(result["raw_output"]) > 65536:
                 raise ValueError("invalid model output")
             prediction = _contract.parse_prediction(result["raw_output"], _reasons)
@@ -258,6 +294,13 @@ def interpret_request(body, backend):
 
     def reply(kind, message, command=None, choices=None):
         return _response(body, kind, message, prediction, source, called, command, choices)
+
+    def ask_action():
+        issue = _execution_reason(s, allow_pending=True)
+        if issue:
+            return reply("blocked", issue)
+        command = None if (s.get("execution") or {}).get("pendingVoice") else {"type": "requestVoiceClarification", "cursorId": cursor["cursorId"], "utterance": text}
+        return reply("clarification", "원하는 동작을 선택해 주세요. 현재 안내 반복·같은 조건 재측정·미실행 중에서 확인할 수 있습니다.", command, CHOICES)
 
     if prediction["type"] != "command":
         reason = prediction["reason"]
@@ -270,13 +313,11 @@ def interpret_request(body, backend):
             "ambiguous_confirmation": "짧은 동의만으로 실행하지 않습니다. 앱의 확인 화면에서 내용을 확인해 주세요.",
         }
         if reason == "ambiguous_action":
-            issue = _execution_reason(s, allow_pending=True)
-            if issue:
-                return reply("blocked", issue)
-            command = None if (s.get("execution") or {}).get("pendingVoice") else {"type": "requestVoiceClarification", "cursorId": cursor["cursorId"], "utterance": text}
-            return reply("clarification", "원하는 동작을 선택해 주세요. 현재 안내 반복·같은 조건 재측정·미실행 중에서 확인할 수 있습니다.", command, CHOICES)
+            return ask_action()
         return reply(prediction["type"], messages.get(reason, "요청을 실행하지 않았습니다. 원하는 동작을 한 가지씩 구체적으로 말하거나 앱에서 선택해 주세요."))
     fn, args = prediction["function"], prediction["arguments"]
+    if fn == "set_actuator" and not _LED_NAMED.search(text):
+        return ask_action()
     if fn in {"set_actuator", "record_observation", "validate_current_step"}:
         return reply("unsupported", "이 기능은 현재 모바일 작업 명령 계약에 연결되어 있지 않습니다. 장치 제어·관찰 기록·단계 판정을 실행하지 않았습니다.")
     if fn == "read_sensor":
@@ -300,6 +341,8 @@ def interpret_request(body, backend):
             return reply("information", "전달받은 스냅샷에 요청한 센서값이 없습니다. 실제 센서를 읽거나 재측정하지 않았습니다.")
         return reply("information", "전달받은 스냅샷의 마지막 센서값입니다. 실제 센서를 새로 읽거나 재측정한 결과가 아닙니다. " + " / ".join(values))
     action = args.get("action")
+    if called and action in {"start", "complete"} and _NEGATION.search(re.sub(r"\s", "", text)):
+        return reply("no_op", "부정하거나 미루는 표현이 들어 있어 시작·완료를 제안하지 않았습니다. 진행하려면 '현재 단계 완료'처럼 짧게 다시 말하거나 앱에서 선택해 주세요.")
     if action in {"pause", "resume", "end", "undo_complete", "previous"}:
         return reply("unsupported", "요청한 일시정지·재개·종료·직전 완료 취소·이전 단계 조회는 현재 앱 명령 계약에서 지원하지 않습니다. 다른 동작으로 바꾸어 실행하지 않았습니다.")
     if action == "start":
