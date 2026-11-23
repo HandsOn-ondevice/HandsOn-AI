@@ -1,0 +1,8 @@
+The tokenizer you are loading from '<project>/output/orangepi/releases/v2-hf-20261116-r1/model' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.19it/s]
+{"backend": "merged", "id": "DEPLOY01", "schema_valid": true, "tokens": 25, "seconds": 2.3988}
+{"backend": "merged", "id": "DEPLOY02", "schema_valid": true, "tokens": 45, "seconds": 2.5053}
+{"backend": "merged", "id": "DEPLOY03", "schema_valid": true, "tokens": 25, "seconds": 1.6496}
+{"backend": "merged", "id": "DEPLOY04", "schema_valid": true, "tokens": 25, "seconds": 1.53}
+{"backend": "merged", "id": "DEPLOY05", "schema_valid": true, "tokens": 24, "seconds": 1.5038}
+{"backend": "merged", "id": "DEPLOY06", "schema_valid": true, "tokens": 41, "seconds": 2.2896}

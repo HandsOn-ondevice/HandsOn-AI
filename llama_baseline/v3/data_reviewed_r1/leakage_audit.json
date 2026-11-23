@@ -1,0 +1,69 @@
+{
+  "fixed_evaluation_rows_excluded": 180,
+  "development_rows_excluded": 150,
+  "new_unique_frames": 60,
+  "new_unique_utterances": 240,
+  "reserved_frame_endings_checked": 11,
+  "exact_id_text_group_overlap": 0,
+  "warning": "Lexical/ID/group/normalized/nearest-text checks do not prove semantic independence. No fixed evaluation text is exported.",
+  "extra_fixed_suites_checked": {
+    "evaluation_160.json": 160,
+    "evaluation_67.json": 67
+  },
+  "punctuation_case_unicode_normalization": true,
+  "fixed_template_group_overlap": 0,
+  "near_duplicate_threshold": 0.9,
+  "near_duplicate_flags": [],
+  "nearest_examples": [
+    {
+      "training_id": "HV3_complete_validate_05_1_0",
+      "nearest_protected_id": "HEV0023",
+      "similarity": 0.5357
+    },
+    {
+      "training_id": "HV3_undo_previous_02_0_0",
+      "nearest_protected_id": "HEV0033",
+      "similarity": 0.4918
+    },
+    {
+      "training_id": "HV3_start_validate_04_1_0",
+      "nearest_protected_id": "HEV0004",
+      "similarity": 0.4727
+    },
+    {
+      "training_id": "HV3_complete_validate_05_0_0",
+      "nearest_protected_id": "HEV0023",
+      "similarity": 0.4643
+    },
+    {
+      "training_id": "HV3_complete_validate_08_0_0",
+      "nearest_protected_id": "HEV0122",
+      "similarity": 0.4483
+    },
+    {
+      "training_id": "HV3_ambiguous_procedure_01_0_0",
+      "nearest_protected_id": "HEV0143",
+      "similarity": 0.4364
+    },
+    {
+      "training_id": "HV3_pause_record_10_0_0",
+      "nearest_protected_id": "HTR2444",
+      "similarity": 0.4286
+    },
+    {
+      "training_id": "HV3_pause_record_08_1_0",
+      "nearest_protected_id": "HEV0009",
+      "similarity": 0.4231
+    },
+    {
+      "training_id": "HV3_repeat_help_06_0_0",
+      "nearest_protected_id": "HTR0487",
+      "similarity": 0.4231
+    },
+    {
+      "training_id": "HV3_repeat_help_06_1_0",
+      "nearest_protected_id": "HTR0487",
+      "similarity": 0.4231
+    }
+  ]
+}

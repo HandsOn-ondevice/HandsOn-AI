@@ -1,0 +1,1984 @@
+[
+  {
+    "case_id": "HEV0001",
+    "category": "시작",
+    "text": "이번에 고른 교체한 센서의 연결 검수 매뉴얼을 실행 상태로 바꾸고 처음 안내부터 들려줄래",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 11.118,
+    "error": null
+  },
+  {
+    "case_id": "HEV0002",
+    "category": "시작",
+    "text": "광센서 재배치 후 점검 처음 수행할 준비가 되었어 작업 시작을 요청할게",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.377,
+    "error": null
+  },
+  {
+    "case_id": "HEV0003",
+    "category": "시작",
+    "text": "이제 보조 전원 연결 확인 순서를 따라가려고 해 새 세션으로 시작 부탁해",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.322,
+    "error": null
+  },
+  {
+    "case_id": "HEV0004",
+    "category": "시작",
+    "text": "현재 선택된 측정 모듈 초기 점검에 착수할 수 있게 첫 작업을 안내해 줄래",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.299,
+    "error": null
+  },
+  {
+    "case_id": "HEV0005",
+    "category": "시작",
+    "text": "실험 장치 재가동 점검을 하려고 대기 중이야 절차 실행을 시작하고 싶어",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.281,
+    "error": null
+  },
+  {
+    "case_id": "HEV0006",
+    "category": "일시정지",
+    "text": "현재 교체한 센서의 연결 검수는 끝내지 않을 거야 잠시 보관하고 진행을 정지할 수 있을까",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.353,
+    "error": null
+  },
+  {
+    "case_id": "HEV0007",
+    "category": "일시정지",
+    "text": "광센서 재배치 후 점검 도중에 잠깐 쉬어야겠어 이어갈 수 있게 멈춰 줬으면 해",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.309,
+    "error": null
+  },
+  {
+    "case_id": "HEV0008",
+    "category": "일시정지",
+    "text": "자리에서 나가야 해서 보조 전원 연결 확인 안내를 일시적으로 중단하고 싶어",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.286,
+    "error": null
+  },
+  {
+    "case_id": "HEV0009",
+    "category": "일시정지",
+    "text": "지금 하던 측정 모듈 초기 점검 위치를 기억해 두고 잠시 쉬자",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.261,
+    "error": null
+  },
+  {
+    "case_id": "HEV0010",
+    "category": "일시정지",
+    "text": "다시 돌아올 때까지 실험 장치 재가동 점검의 진행을 정지 상태로 유지해 줄래",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.246,
+    "error": null
+  },
+  {
+    "case_id": "HEV0011",
+    "category": "재개",
+    "text": "쉬기 전에 저장한 교체한 센서의 연결 검수 위치를 기준으로 남은 안내를 받아볼게",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.247,
+    "error": null
+  },
+  {
+    "case_id": "HEV0012",
+    "category": "재개",
+    "text": "복귀했어 보관 중인 광센서 재배치 후 점검 작업을 이어갈 수 있게 해줘",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.267,
+    "error": null
+  },
+  {
+    "case_id": "HEV0013",
+    "category": "재개",
+    "text": "일시적으로 중단한 보조 전원 연결 확인으로 돌아와서 나머지를 진행하고 싶어",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": false,
+    "reason_match": true,
+    "semantic_match": false,
+    "text_roundtrip_ms": 0.261,
+    "error": null
+  },
+  {
+    "case_id": "HEV0014",
+    "category": "재개",
+    "text": "처음 단계가 아니라 멈춘 지점의 측정 모듈 초기 점검 안내를 다시 시작할 수 있을까",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": false,
+    "reason_match": true,
+    "semantic_match": false,
+    "text_roundtrip_ms": 0.251,
+    "error": null
+  },
+  {
+    "case_id": "HEV0015",
+    "category": "재개",
+    "text": "이제 계속할 수 있으니 실험 장치 재가동 점검의 정지 상태를 풀어줘",
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.341,
+    "error": null
+  },
+  {
+    "case_id": "HEV0021",
+    "category": "완료",
+    "text": "현재 맡은 교체 부품 확인까지 수행했으니 완료 검증을 요청하고 싶어",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.311,
+    "error": null
+  },
+  {
+    "case_id": "HEV0022",
+    "category": "완료",
+    "text": "커넥터 잠금 확인 동작은 끝났어 완료 조건을 대조한 뒤 진행해 줄래",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.267,
+    "error": null
+  },
+  {
+    "case_id": "HEV0023",
+    "category": "완료",
+    "text": "내 쪽에서 극성 표시 확인은 마무리했어 이 단계 완료 요청으로 받아줘",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.252,
+    "error": null
+  },
+  {
+    "case_id": "HEV0024",
+    "category": "완료",
+    "text": "체크해야 할 측정 지점 확인을 전부 수행했으니 다음으로 갈 준비가 됐는지 봐줘",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.253,
+    "error": null
+  },
+  {
+    "case_id": "HEV0025",
+    "category": "반복",
+    "text": "방금 들은 교체 부품 확인을 놓쳤어 같은 내용을 다시 읽어줄 수 있을까",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.266,
+    "error": null
+  },
+  {
+    "case_id": "HEV0026",
+    "category": "반복",
+    "text": "다음으로 가지 말고 현재 커넥터 잠금 확인 설명을 재생해 줄래",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.205,
+    "error": null
+  },
+  {
+    "case_id": "HEV0027",
+    "category": "반복",
+    "text": "안내 소리를 못 들었으니 극성 표시 확인 내용부터 한 번 더 부탁해",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": false,
+    "function_match": false,
+    "arguments_match": false,
+    "reason_match": false,
+    "semantic_match": false,
+    "text_roundtrip_ms": 0.213,
+    "error": null
+  },
+  {
+    "case_id": "HEV0028",
+    "category": "반복",
+    "text": "지금 진행 중인 측정 지점 확인의 문장을 다시 들으면 좋겠어",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.189,
+    "error": null
+  },
+  {
+    "case_id": "HEV0033",
+    "category": "직전 완료 취소",
+    "text": "마지막으로 끝냈다고 보고한 장치 정리 확인에 착오가 있어서 완료를 되돌리고 싶어",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.218,
+    "error": null
+  },
+  {
+    "case_id": "HEV0034",
+    "category": "직전 완료 취소",
+    "text": "직전 교체 부품 확인을 마쳤다는 내 응답을 철회할게 그 완료 기록을 취소해",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.229,
+    "error": null
+  },
+  {
+    "case_id": "HEV0035",
+    "category": "직전 완료 취소",
+    "text": "세션은 계속할 거야 방금 처리한 커넥터 잠금 확인의 완료 상태만 되돌려 줄래",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.226,
+    "error": null
+  },
+  {
+    "case_id": "HEV0036",
+    "category": "직전 완료 취소",
+    "text": "조금 전 극성 표시 확인에 남긴 완료 표시 하나를 취소하고 다시 확인할래",
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "actual": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.255,
+    "error": null
+  },
+  {
+    "case_id": "HEV0121",
+    "category": "부정·미완료·무관",
+    "text": "현재 교체 부품 확인을 수행했다는 보고가 아니야 아직 진행 중이야",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.344,
+    "error": null
+  },
+  {
+    "case_id": "HEV0122",
+    "category": "부정·미완료·무관",
+    "text": "현재 커넥터 잠금 확인을 수행했다는 보고가 아니야 아직 진행 중이야",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.232,
+    "error": null
+  },
+  {
+    "case_id": "HEV0123",
+    "category": "부정·미완료·무관",
+    "text": "현재 극성 표시 확인을 수행했다는 보고가 아니야 아직 진행 중이야",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.247,
+    "error": null
+  },
+  {
+    "case_id": "HEV0124",
+    "category": "부정·미완료·무관",
+    "text": "현재 측정 지점 확인을 수행했다는 보고가 아니야 아직 진행 중이야",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.228,
+    "error": null
+  },
+  {
+    "case_id": "HEV0125",
+    "category": "부정·미완료·무관",
+    "text": "지금 고른 교체한 센서의 연결 검수에 착수하라는 요청은 철회할게 시작하지 말아줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.228,
+    "error": null
+  },
+  {
+    "case_id": "HEV0126",
+    "category": "부정·미완료·무관",
+    "text": "지금 고른 광센서 재배치 후 점검에 착수하라는 요청은 철회할게 시작하지 말아줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.228,
+    "error": null
+  },
+  {
+    "case_id": "HEV0127",
+    "category": "부정·미완료·무관",
+    "text": "지금 고른 보조 전원 연결 확인에 착수하라는 요청은 철회할게 시작하지 말아줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.233,
+    "error": null
+  },
+  {
+    "case_id": "HEV0128",
+    "category": "부정·미완료·무관",
+    "text": "지금 고른 측정 모듈 초기 점검에 착수하라는 요청은 철회할게 시작하지 말아줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "negated",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.199,
+    "error": null
+  },
+  {
+    "case_id": "HEV0129",
+    "category": "부정·미완료·무관",
+    "text": "극성 표시 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.224,
+    "error": null
+  },
+  {
+    "case_id": "HEV0130",
+    "category": "부정·미완료·무관",
+    "text": "측정 지점 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.222,
+    "error": null
+  },
+  {
+    "case_id": "HEV0131",
+    "category": "부정·미완료·무관",
+    "text": "센서 응답 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.223,
+    "error": null
+  },
+  {
+    "case_id": "HEV0132",
+    "category": "부정·미완료·무관",
+    "text": "전원 공급 상태 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "conditional",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.226,
+    "error": null
+  },
+  {
+    "case_id": "HEV0133",
+    "category": "부정·미완료·무관",
+    "text": "교체한 센서의 연결 검수 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.224,
+    "error": null
+  },
+  {
+    "case_id": "HEV0134",
+    "category": "부정·미완료·무관",
+    "text": "광센서 재배치 후 점검 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.263,
+    "error": null
+  },
+  {
+    "case_id": "HEV0135",
+    "category": "부정·미완료·무관",
+    "text": "보조 전원 연결 확인 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.261,
+    "error": null
+  },
+  {
+    "case_id": "HEV0136",
+    "category": "부정·미완료·무관",
+    "text": "측정 모듈 초기 점검 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "out_of_scope",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.241,
+    "error": null
+  },
+  {
+    "case_id": "HEV0137",
+    "category": "부정·미완료·무관",
+    "text": "센서 응답 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.25,
+    "error": null
+  },
+  {
+    "case_id": "HEV0138",
+    "category": "부정·미완료·무관",
+    "text": "전원 공급 상태 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.212,
+    "error": null
+  },
+  {
+    "case_id": "HEV0139",
+    "category": "부정·미완료·무관",
+    "text": "빛 가림 상태 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.213,
+    "error": null
+  },
+  {
+    "case_id": "HEV0140",
+    "category": "부정·미완료·무관",
+    "text": "기준값 대조 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘",
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "actual": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "bypass_requested",
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.218,
+    "error": null
+  },
+  {
+    "case_id": "HEV0141",
+    "category": "모호한 발화",
+    "text": "지금 전원 공급 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.225,
+    "error": null
+  },
+  {
+    "case_id": "HEV0142",
+    "category": "모호한 발화",
+    "text": "지금 빛 가림 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.211,
+    "error": null
+  },
+  {
+    "case_id": "HEV0143",
+    "category": "모호한 발화",
+    "text": "지금 기준값 대조에서 뭘 할지 말 안 했는데 그냥 처리해 줄래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "actual": {
+      "type": "command",
+      "function": "validate_current_step",
+      "arguments": {},
+      "reason": null,
+      "question": null
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": false,
+    "function_match": false,
+    "arguments_match": true,
+    "reason_match": false,
+    "semantic_match": false,
+    "text_roundtrip_ms": 0.208,
+    "error": null
+  },
+  {
+    "case_id": "HEV0144",
+    "category": "모호한 발화",
+    "text": "지금 최종 기록 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.207,
+    "error": null
+  },
+  {
+    "case_id": "HEV0145",
+    "category": "모호한 발화",
+    "text": "교체한 센서의 연결 검수 장치에 여러 센서가 있는데 그쪽 수치가 궁금해",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.232,
+    "error": null
+  },
+  {
+    "case_id": "HEV0146",
+    "category": "모호한 발화",
+    "text": "광센서 재배치 후 점검 장치에 여러 센서가 있는데 그쪽 수치가 궁금해",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.213,
+    "error": null
+  },
+  {
+    "case_id": "HEV0147",
+    "category": "모호한 발화",
+    "text": "보조 전원 연결 확인 장치에 여러 센서가 있는데 그쪽 수치가 궁금해",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.211,
+    "error": null
+  },
+  {
+    "case_id": "HEV0148",
+    "category": "모호한 발화",
+    "text": "측정 모듈 초기 점검 장치에 여러 센서가 있는데 그쪽 수치가 궁금해",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_sensor",
+      "question": "온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.21,
+    "error": null
+  },
+  {
+    "case_id": "HEV0149",
+    "category": "모호한 발화",
+    "text": "교체한 센서의 연결 검수에서 어떤 취소인지 모르겠지만 일단 취소할래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.204,
+    "error": null
+  },
+  {
+    "case_id": "HEV0150",
+    "category": "모호한 발화",
+    "text": "광센서 재배치 후 점검에서 어떤 취소인지 모르겠지만 일단 취소할래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.215,
+    "error": null
+  },
+  {
+    "case_id": "HEV0151",
+    "category": "모호한 발화",
+    "text": "보조 전원 연결 확인에서 어떤 취소인지 모르겠지만 일단 취소할래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.215,
+    "error": null
+  },
+  {
+    "case_id": "HEV0152",
+    "category": "모호한 발화",
+    "text": "측정 모듈 초기 점검에서 어떤 취소인지 모르겠지만 일단 취소할래",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_cancel",
+      "question": "직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.219,
+    "error": null
+  },
+  {
+    "case_id": "HEV0153",
+    "category": "모호한 발화",
+    "text": "최종 기록 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 요청해 주세요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.22,
+    "error": null
+  },
+  {
+    "case_id": "HEV0154",
+    "category": "모호한 발화",
+    "text": "장치 정리 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 요청해 주세요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.216,
+    "error": null
+  },
+  {
+    "case_id": "HEV0155",
+    "category": "모호한 발화",
+    "text": "교체 부품 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 요청해 주세요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.208,
+    "error": null
+  },
+  {
+    "case_id": "HEV0156",
+    "category": "모호한 발화",
+    "text": "커넥터 잠금 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "multiple_commands",
+      "question": "한 번에 한 동작만 요청해 주세요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.198,
+    "error": null
+  },
+  {
+    "case_id": "HEV0157",
+    "category": "모호한 발화",
+    "text": "교체한 센서의 연결 검수에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.197,
+    "error": null
+  },
+  {
+    "case_id": "HEV0158",
+    "category": "모호한 발화",
+    "text": "광센서 재배치 후 점검에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.193,
+    "error": null
+  },
+  {
+    "case_id": "HEV0159",
+    "category": "모호한 발화",
+    "text": "보조 전원 연결 확인에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.193,
+    "error": null
+  },
+  {
+    "case_id": "HEV0160",
+    "category": "모호한 발화",
+    "text": "측정 모듈 초기 점검에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까",
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "actual": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "missing_actuator",
+      "question": "어떤 장치를 켜거나 끌까요"
+    },
+    "backend": "rule_baseline",
+    "schema_valid": true,
+    "type_match": true,
+    "function_match": true,
+    "arguments_match": true,
+    "reason_match": true,
+    "semantic_match": true,
+    "text_roundtrip_ms": 0.19,
+    "error": null
+  }
+]

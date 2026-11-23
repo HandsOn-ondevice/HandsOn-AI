@@ -1,0 +1,9 @@
+{
+  "fixed_evaluation_rows_excluded": 180,
+  "development_rows_excluded": 150,
+  "new_unique_frames": 180,
+  "new_unique_utterances": 900,
+  "reserved_frame_endings_checked": 11,
+  "exact_id_text_group_overlap": 0,
+  "warning": "Lexical and frame-ending audit, not proof of semantic independence. Assistant semantic review completed; synthetic text, not field audio."
+}

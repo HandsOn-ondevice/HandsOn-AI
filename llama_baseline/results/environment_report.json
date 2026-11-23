@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-10-24T07:13:47.763044+00:00",
+  "time_zone_for_user": "Asia/Seoul",
+  "os": "27.0.1",
+  "architecture": "arm64",
+  "chip": "Apple M4",
+  "memory_gib": 16.0,
+  "cpu_cores": 10,
+  "free_disk_gib": 21.09,
+  "python": "3.13.5",
+  "python_executable": "<project>/hands_on_llama_baseline/.venv/bin/python",
+  "packages": {
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "huggingface_hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "mps_built": true,
+  "mps_available": true,
+  "hf_token_present": true,
+  "official_model_downloaded": true,
+  "pretrained_model_evaluated": false,
+  "training_performed": false,
+  "tensor_test": {
+    "device": "mps",
+    "sum": 15.0,
+    "passed": true
+  },
+  "synthetic_llama_smoke_test": null
+}

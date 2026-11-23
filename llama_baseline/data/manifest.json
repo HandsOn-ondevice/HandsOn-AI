@@ -1,0 +1,25 @@
+{
+  "prompt_version": "hands-on-command-v1-zero-shot",
+  "few_shot_examples": 0,
+  "prompt_source": "training function definitions and training label vocabulary only",
+  "model_inputs": [
+    "system_prompt",
+    "context",
+    "utterance"
+  ],
+  "gold_answers_in_model_input": false,
+  "training_performed": false,
+  "sources": {
+    "hands_on_voice_ai/data/evaluation_cases.json": "51bd3b8b7bea210d1ee0176fe77997d9c749ef5db8ddabc57f47f44197cac834",
+    "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/function_definitions.json": "ccd0f057be9e98e0ecbbc54358d6093e9dc4cb2c9152d13b1e3f633598d63a98",
+    "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/eval_commands.csv": "722ab708d29ae1782063af1f67fa79f7079b6325a787a8477cce9f9d180b87c5",
+    "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/train_commands.csv": "7d461e8e5d10c6eed7be1f3cdadc20190ddee8a85a7ba05f7aba7724ee253882"
+  },
+  "files": {
+    "demo_context.json": "7e2efa9ee812dc0295a453900317f22b42caa88cb1758024aedf2a1724a2d8e8",
+    "evaluation_160.json": "5de65aab7b0e08f35bc3f43884af2cdc874673143d9b5e5ba50061118e44208b",
+    "evaluation_67.json": "94441a8b6b0caa5e36ecd1033124f7a09a5ebb8ea74a14fbc5932963cff25ba2",
+    "reason_codes.json": "19fcfaea9f4cd699c371255eb7c2e11012a04497776a3b4566dfffc7977a948d",
+    "system_prompt.txt": "1e0160c2affae642145268eb2daa0f93a61768ec08c004d7ebcdaecc10e73908"
+  }
+}

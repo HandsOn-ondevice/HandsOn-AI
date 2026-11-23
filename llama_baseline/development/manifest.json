@@ -1,0 +1,63 @@
+{
+  "version": "development-v1",
+  "seed": 20261024,
+  "source_file": "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/train_commands.csv",
+  "source_sha256": "7d461e8e5d10c6eed7be1f3cdadc20190ddee8a85a7ba05f7aba7724ee253882",
+  "source_command_training_count": 2600,
+  "reserved_development_count": 150,
+  "remaining_training_count": 2450,
+  "tested_development_count": 24,
+  "few_shot_examples": 8,
+  "reserved_template_groups": [
+    "EX_train_17",
+    "EX_train_2",
+    "EX_train_4",
+    "SC_train_pause_1",
+    "SC_train_pause_8",
+    "SC_train_resume_5",
+    "SC_train_resume_8",
+    "SC_train_start_2",
+    "SC_train_start_9",
+    "ST_train_complete_1",
+    "ST_train_complete_2",
+    "ST_train_repeat_0",
+    "ST_train_repeat_1",
+    "ST_train_undo_complete_0",
+    "ST_train_undo_complete_5"
+  ],
+  "example_template_groups": [
+    "EX_train_0",
+    "EX_train_10",
+    "SC_train_pause_0",
+    "SC_train_resume_6",
+    "SC_train_start_0",
+    "ST_train_complete_5",
+    "ST_train_repeat_2",
+    "ST_train_undo_complete_1"
+  ],
+  "training_performed": false,
+  "exception_scope": "not_done, negated, ambiguous_action only; not all exception reasons",
+  "few_shot_selection_rule": "shortest remaining training utterance per category, then ID; no inference results used",
+  "fixed_evaluation_examples_used": false,
+  "protected_baseline_files": {
+    "data/demo_context.json": "7e2efa9ee812dc0295a453900317f22b42caa88cb1758024aedf2a1724a2d8e8",
+    "data/evaluation_160.json": "5de65aab7b0e08f35bc3f43884af2cdc874673143d9b5e5ba50061118e44208b",
+    "data/evaluation_67.json": "94441a8b6b0caa5e36ecd1033124f7a09a5ebb8ea74a14fbc5932963cff25ba2",
+    "data/manifest.json": "dc1248e61ac39099d85a67fd6cd51bf846b1d940289aab4e1ae5c296f7928e02",
+    "data/reason_codes.json": "19fcfaea9f4cd699c371255eb7c2e11012a04497776a3b4566dfffc7977a948d",
+    "data/system_prompt.txt": "1e0160c2affae642145268eb2daa0f93a61768ec08c004d7ebcdaecc10e73908",
+    "results/runs/llama_before_training_67_20261024T065927Z_0ea5cd/details.csv": "8162147b0c327f73ea23744c6e90916dc85513c4c29623179d9b061b6c49ae8a",
+    "results/runs/llama_before_training_67_20261024T065927Z_0ea5cd/details.jsonl": "8cc700e6829e6b47b5fd63a57f061e8b657c5fd0d13249da2d1e733d0bf761a4",
+    "results/runs/llama_before_training_67_20261024T065927Z_0ea5cd/run_config.json": "677c45e47a33287a65a3ed42b2cbdb67eac51e3d71721c4c48b3f770f6220b45",
+    "results/runs/llama_before_training_67_20261024T065927Z_0ea5cd/summary.json": "37a1301af28c4ebf750c121fc27e38860d36148555287cfca01b4ec45042b51c",
+    "results/runs/llama_before_training_67_20261024T065927Z_0ea5cd/system_prompt.txt": "1e0160c2affae642145268eb2daa0f93a61768ec08c004d7ebcdaecc10e73908"
+  },
+  "files": {
+    "concise_system_prompt.txt": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "development_24.json": "2091ada9c4c9751385d9bf1087d55da8e8bed01fad8428fb7ef302d80cd96dcf",
+    "development_reserved_150.csv": "bc50fb247dd7f9e649d8a251bb02b84fdcffe57cd2dbeaa39413954963bae821",
+    "examples_8.json": "55c20a5e24c3430ca477b5ef0155e6ec8826a3524ef37cad06130f0f8e332d2a",
+    "original_system_prompt.txt": "1e0160c2affae642145268eb2daa0f93a61768ec08c004d7ebcdaecc10e73908",
+    "train_commands_remaining.csv": "bdbd29fe7411cd1ebe919e259ec9de391b389161e18ff738e0d99c8ad2df484a"
+  }
+}

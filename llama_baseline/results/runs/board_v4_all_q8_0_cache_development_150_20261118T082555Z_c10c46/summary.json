@@ -1,0 +1,85 @@
+{
+  "started_at": "2026-11-18T08:25:55.665142+00:00",
+  "backend": {
+    "backend": "llama-server on Orange Pi 5 Plus CPU via SSH tunnel",
+    "url": "http://127.0.0.1:18770",
+    "model_path": "/home/orangepi/handson/deploy/releases/v4-all-20261118-r1/gguf/handson-v4-all-q8_0.gguf",
+    "n_ctx": 5120,
+    "build_info": "b0-unknown",
+    "do_sample": false,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "cache_prompt": true,
+    "tokenizer": "Mac HF tokenizer + chat template (same as MPS eval)"
+  },
+  "suite": "150",
+  "use": "development_only_not_final_test",
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+  "fixed_evaluation_used": false,
+  "finished_at": "2026-11-18T08:35:44.269651+00:00",
+  "requested_count": 150,
+  "evaluated_count": 150,
+  "complete": true,
+  "schema_valid_count": 149,
+  "action_match_count": 136,
+  "contract_match_count": 116,
+  "action_match_rate": 0.9066666666666666,
+  "contract_match_rate": 0.7733333333333333,
+  "text_inference_median_ms": 3806.6075,
+  "text_inference_p95_ms": 4478.681,
+  "first_case_latency_included": true,
+  "truncated_output_count": 0,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "clarification/ambiguous_action": {
+      "count": 10,
+      "action_matched": 10,
+      "contract_matched": 0
+    },
+    "no_op/negated": {
+      "count": 10,
+      "action_matched": 10,
+      "contract_matched": 10
+    },
+    "no_op/not_done": {
+      "count": 10,
+      "action_matched": 10,
+      "contract_matched": 0
+    },
+    "session_control/pause": {
+      "count": 20,
+      "action_matched": 20,
+      "contract_matched": 20
+    },
+    "session_control/resume": {
+      "count": 20,
+      "action_matched": 20,
+      "contract_matched": 20
+    },
+    "session_control/start": {
+      "count": 20,
+      "action_matched": 16,
+      "contract_matched": 16
+    },
+    "step_control/complete": {
+      "count": 20,
+      "action_matched": 10,
+      "contract_matched": 10
+    },
+    "step_control/repeat": {
+      "count": 20,
+      "action_matched": 20,
+      "contract_matched": 20
+    },
+    "step_control/undo_complete": {
+      "count": 20,
+      "action_matched": 20,
+      "contract_matched": 20
+    }
+  }
+}

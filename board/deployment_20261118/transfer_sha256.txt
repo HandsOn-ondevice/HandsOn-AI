@@ -1,0 +1,2 @@
+caa0144de35bff4868f83826dda9fc4a1cee2c5b0c517a4c6011283a382dad59  toolchains/llama.cpp-9fba51d-source.tar.gz
+160967704c014ef60d5ff8c109029ece2ef42973d1a1550f0b61c2b4e0758aec  releases/v4-hf-20261118-r1/handson-v4-all-q8_0.gguf

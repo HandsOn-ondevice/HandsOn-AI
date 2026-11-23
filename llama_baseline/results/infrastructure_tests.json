@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-10-24T07:33:26.593569+00:00",
+  "test_count": 18,
+  "successful": true,
+  "failures": 0,
+  "errors": 0,
+  "test_scope": "offline evaluation infrastructure; test doubles only",
+  "official_pretrained_llama_evaluated": false
+}

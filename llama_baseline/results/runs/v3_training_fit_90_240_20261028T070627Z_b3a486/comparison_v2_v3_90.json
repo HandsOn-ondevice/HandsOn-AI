@@ -1,0 +1,42 @@
+{
+  "v2_run": "<project>/hands_on_llama_baseline/results/runs/v2_training_fit_90_20261028T044609Z_4f73fe",
+  "v3_run": "<project>/hands_on_llama_baseline/results/runs/v3_training_fit_90_240_20261028T070627Z_b3a486/original_90",
+  "same_inputs_settings_prompt": true,
+  "training_fit_not_test": true,
+  "action_match": {
+    "v2": 89,
+    "v3": 84,
+    "gained": [],
+    "regressed": [
+      "HTR2501",
+      "HTR2507",
+      "HTR2508",
+      "HTR2504",
+      "HTR0558"
+    ]
+  },
+  "contract_match": {
+    "v2": 81,
+    "v3": 84,
+    "gained": [
+      "HTR2503",
+      "HTR2509",
+      "HTR2505",
+      "HTR2506"
+    ],
+    "regressed": [
+      "HTR0558"
+    ]
+  },
+  "schema_valid": {
+    "v2": 90,
+    "v3": 86,
+    "gained": [],
+    "regressed": [
+      "HTR2501",
+      "HTR2507",
+      "HTR2508",
+      "HTR2504"
+    ]
+  }
+}

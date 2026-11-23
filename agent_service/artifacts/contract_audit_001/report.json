@@ -1,0 +1,535 @@
+{
+  "format": "handson-command-contract-audit-v1",
+  "created_at": "2026-11-09T00:42:19.780293+00:00",
+  "purpose": "기존 계약·데이터·결과 읽기 전용 감사; 새 성능 평가 아님",
+  "privacy": {
+    "raw_utterances_exported": false,
+    "contexts_exported": false,
+    "individual_predictions_exported": false,
+    "network_used": false
+  },
+  "sources": [
+    {
+      "path": "hands_on_llama_baseline/contract.py",
+      "sha256": "9cc4844a9ca146512c0d5295b59a3571c0d184a44f0f6461617f9de0f60f3c92",
+      "bytes": 3716
+    },
+    {
+      "path": "hands_on_llama_baseline/data/reason_codes.json",
+      "sha256": "19fcfaea9f4cd699c371255eb7c2e11012a04497776a3b4566dfffc7977a948d",
+      "bytes": 403
+    },
+    {
+      "path": "hands_on_llama_baseline/v2/data_reviewed_r1/train.jsonl",
+      "sha256": "3e53ed56abcc4ff7f916329944182bcc3d587f9235c693228a68332674e880f2",
+      "bytes": 9307090
+    },
+    {
+      "path": "hands_on_llama_baseline/v2/data_reviewed_r1/validation.jsonl",
+      "sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+      "bytes": 407869
+    },
+    {
+      "path": "hands_on_llama_baseline/v2/data_reviewed_r1/manifest.json",
+      "sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+      "bytes": 2555
+    },
+    {
+      "path": "hands_on_llama_baseline/v2/data_reviewed_r1/leakage_audit.json",
+      "sha256": "eca70b97c0a3dd3ae392f0b98da1ea5a7fc4e05b01716e912006b1a9705f2421",
+      "bytes": 370
+    },
+    {
+      "path": "hands_on_llama_baseline/v2/data_reviewed_r1/system_prompt.txt",
+      "sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+      "bytes": 1725
+    },
+    {
+      "path": "hands_on_app_gateway/engine.py",
+      "sha256": "085de5685851973bdfd2beea9a04e0f5599eaf56cc2bd8d1015fdf59e89c792f",
+      "bytes": 24573
+    }
+  ],
+  "contract": {
+    "fields": [
+      "arguments",
+      "function",
+      "question",
+      "reason",
+      "type"
+    ],
+    "session_actions": [
+      "end",
+      "pause",
+      "resume",
+      "start"
+    ],
+    "step_actions": [
+      "complete",
+      "help",
+      "previous",
+      "repeat",
+      "undo_complete"
+    ],
+    "help_topics": [
+      "cautions",
+      "completion",
+      "confirmation",
+      "general",
+      "materials",
+      "method",
+      "tools"
+    ],
+    "sensor_arguments": [
+      "all",
+      "current",
+      "illuminance",
+      "temperature",
+      "voltage"
+    ],
+    "reason_codes": {
+      "clarification": [
+        "ambiguous_action",
+        "ambiguous_cancel",
+        "ambiguous_confirmation",
+        "missing_actuator",
+        "missing_history",
+        "missing_observation",
+        "missing_procedure",
+        "missing_sensor",
+        "multiple_commands"
+      ],
+      "no_op": [
+        "bypass_requested",
+        "conditional",
+        "negated",
+        "not_done",
+        "out_of_scope",
+        "quoted",
+        "unsupported_device"
+      ]
+    },
+    "additional_functions": {
+      "validate_current_step": {},
+      "set_actuator": {
+        "device": [
+          "led"
+        ],
+        "state": [
+          "off",
+          "on"
+        ]
+      },
+      "record_observation": {
+        "text": "비어 있지 않은 원본 관찰 문장"
+      }
+    },
+    "intent_and_execution_separated": true
+  },
+  "distribution": {
+    "rows": 3350,
+    "types": {
+      "clarification": 290,
+      "command": 2580,
+      "no_op": 480
+    },
+    "functions": {
+      "read_sensor": 400,
+      "record_observation": 400,
+      "session_control": 490,
+      "set_actuator": 400,
+      "step_control": 490,
+      "validate_current_step": 400
+    },
+    "actions": {
+      "session_control": {
+        "end": 100,
+        "pause": 130,
+        "resume": 130,
+        "start": 130
+      },
+      "step_control": {
+        "complete": 110,
+        "help": 80,
+        "previous": 80,
+        "repeat": 110,
+        "undo_complete": 110
+      }
+    },
+    "help_topics": {
+      "cautions": 10,
+      "completion": 10,
+      "confirmation": 20,
+      "general": 10,
+      "materials": 10,
+      "method": 10,
+      "tools": 10
+    },
+    "sensor_arguments": {
+      "all": 80,
+      "current": 80,
+      "illuminance": 80,
+      "temperature": 80,
+      "voltage": 80
+    },
+    "actuator_states": {
+      "off": 200,
+      "on": 200
+    },
+    "reasons": {
+      "clarification": {
+        "ambiguous_action": 210,
+        "ambiguous_cancel": 10,
+        "ambiguous_confirmation": 10,
+        "missing_actuator": 10,
+        "missing_history": 10,
+        "missing_observation": 10,
+        "missing_procedure": 10,
+        "missing_sensor": 10,
+        "multiple_commands": 10
+      },
+      "no_op": {
+        "bypass_requested": 10,
+        "conditional": 10,
+        "negated": 210,
+        "not_done": 220,
+        "out_of_scope": 10,
+        "quoted": 10,
+        "unsupported_device": 10
+      }
+    },
+    "legacy_demo_unsupported": {
+      "scope": "hands_on_app_gateway/engine.py의 현재 데모 실행 지원 범위",
+      "target_version": "legacy-demo-gateway-v1",
+      "criteria": {
+        "blocked_functions": [
+          "record_observation",
+          "set_actuator"
+        ],
+        "supported_read_sensors": [
+          "all",
+          "temperature",
+          "voltage"
+        ]
+      },
+      "by_target": {
+        "read_sensor/current": 80,
+        "read_sensor/illuminance": 80,
+        "record_observation": 400,
+        "set_actuator": 400
+      },
+      "rows": 960,
+      "all_training_rows": 3350,
+      "command_rows": 2580,
+      "fraction_of_all_rows": 0.2865671641791045,
+      "fraction_of_command_rows": 0.37209302325581395,
+      "note": "학습 라벨 오류 판정이 아니라 넓은 학습 계약과 제한된 데모 실행 범위의 대조다."
+    }
+  },
+  "development_split": {
+    "training_rows": 3350,
+    "development_rows": 150,
+    "overlap_counts": {
+      "id": 0,
+      "text_hash": 0,
+      "template_group": 0
+    },
+    "exact_overlap_detected": false,
+    "text_comparison": "NFC 및 공백 정규화한 발화의 SHA-256 정확 일치",
+    "warning": "정확 중복 검사이며 의미적 독립성·현장 발화 대표성을 증명하지 않는다."
+  },
+  "manifest_hash_checks": {
+    "train.jsonl": true,
+    "validation.jsonl": true,
+    "system_prompt.txt": true
+  },
+  "preserved_manifest": {
+    "version": "hands-on-command-v2",
+    "revision": "v2-reviewed-r1",
+    "unique_training_count": 3350,
+    "training_exposures": 5160,
+    "optimizer_updates": 645,
+    "validation_count": 150,
+    "fixed_evaluation_used_for_training": false,
+    "start_from": "official base, fresh LoRA; do NOT continue v1 adapter"
+  },
+  "prior_fixed_evaluation_audit": {
+    "fixed_evaluation_rows_excluded": 180,
+    "development_rows_excluded": 150,
+    "new_unique_frames": 180,
+    "new_unique_utterances": 900,
+    "reserved_frame_endings_checked": 11,
+    "exact_id_text_group_overlap": 0,
+    "warning": "Lexical and frame-ending audit, not proof of semantic independence. Assistant semantic review completed; synthetic text, not field audio."
+  },
+  "historical_model_results": {
+    "v1": {
+      "summary_source": {
+        "path": "hands_on_llama_baseline/results/runs/colab_lora_development_150_20261026T032750Z_849681/summary.json",
+        "sha256": "cc6b8513e550b7d6bfb8998d0ca766e0a8f47823f2e6f2229bc7021319c5c9c6",
+        "bytes": 3578
+      },
+      "metrics": {
+        "use": "development_only_not_final_test",
+        "requested_count": 150,
+        "evaluated_count": 150,
+        "schema_valid_count": 144,
+        "action_match_count": 87,
+        "contract_match_count": 87,
+        "action_match_rate": 0.58,
+        "contract_match_rate": 0.58,
+        "complete": true,
+        "text_inference_median_ms": 1745.6765,
+        "text_inference_p95_ms": 2319.559,
+        "fixed_evaluation_used": false,
+        "prompt_profile": "concise",
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+        "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d"
+      },
+      "backend": {
+        "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+        "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "device": "mps",
+        "dtype": "torch.float16",
+        "quantized": false
+      },
+      "adapter_directory": "hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504",
+      "adapter_sha256": "b09f39fd7947672d874127735c00b888b8aadab1fcf5717afd6051f829a82717",
+      "adapter_config_source": {
+        "path": "hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504/adapter_config.json",
+        "sha256": "e2d3cf61241a31fc6e2d7601df47a5c62e879a96655ed30dc3210bdf05a5cad9",
+        "bytes": 904
+      },
+      "import_record_source": {
+        "path": "hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504/import_record.json",
+        "sha256": "eb6fd7af0591bef43452b95a73295a8449fc932ca8487e794972fcc0a7d7c487",
+        "bytes": 526
+      },
+      "export_manifest_source": {
+        "path": "hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504/export_manifest.json",
+        "sha256": "82398e111ce17b37e8d4176f968bd924a3d662bb2f27ec6c8c122b5374656a25",
+        "bytes": 2783
+      },
+      "hash_checks": {
+        "summary_adapter_matches": true,
+        "import_adapter_matches": true,
+        "import_config_matches": true,
+        "import_export_matches": true
+      },
+      "lora_config": {
+        "peft_type": "LORA",
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "v_proj",
+          "q_proj"
+        ],
+        "bias": "none"
+      },
+      "training_config": {
+        "base_repo": "meta-llama/Llama-3.2-1B-Instruct",
+        "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "epochs": 1,
+        "train_count": 2450,
+        "validation_count": 150,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "learning_rate": 0.0001,
+        "micro_batch": 1,
+        "accumulation": 8,
+        "optimizer_steps": 307,
+        "quantized": false,
+        "fixed_evaluation_used": false,
+        "procedure_generation_trained": false,
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c"
+      },
+      "note": "기존 결과 참조이며 이번 감사에서 추론·학습·평가를 실행하지 않았다."
+    },
+    "v2": {
+      "summary_source": {
+        "path": "hands_on_llama_baseline/results/runs/colab_v2_development_150_20261028T042835Z_711425/summary.json",
+        "sha256": "24993ff281fb93e07a91254046193ff9a4c7f67be4eff4663d7212314db040bf",
+        "bytes": 3703
+      },
+      "metrics": {
+        "use": "development_only_not_final_test",
+        "requested_count": 150,
+        "evaluated_count": 150,
+        "schema_valid_count": 140,
+        "action_match_count": 112,
+        "contract_match_count": 96,
+        "action_match_rate": 0.7466666666666667,
+        "contract_match_rate": 0.64,
+        "complete": true,
+        "text_inference_median_ms": 2649.4655000000002,
+        "text_inference_p95_ms": 3547.277,
+        "fixed_evaluation_used": false,
+        "prompt_profile": "concise",
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+        "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d"
+      },
+      "backend": {
+        "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+        "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "device": "mps",
+        "dtype": "torch.float16",
+        "quantized": false
+      },
+      "adapter_directory": "hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+      "adapter_config_source": {
+        "path": "hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1/adapter_config.json",
+        "sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca",
+        "bytes": 904
+      },
+      "import_record_source": {
+        "path": "hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1/import_record.json",
+        "sha256": "52522a691147cf06a8dfc76f1acbd5b1bcd0f6da92d4b38f47e2c5ded89b325c",
+        "bytes": 623
+      },
+      "export_manifest_source": {
+        "path": "hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1/export_manifest.json",
+        "sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+        "bytes": 3143
+      },
+      "hash_checks": {
+        "summary_adapter_matches": true,
+        "import_adapter_matches": true,
+        "import_config_matches": true,
+        "import_export_matches": true
+      },
+      "lora_config": {
+        "peft_type": "LORA",
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "bias": "none"
+      },
+      "training_config": {
+        "base_repo": "meta-llama/Llama-3.2-1B-Instruct",
+        "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "epochs": 1,
+        "train_count": 5160,
+        "unique_training_count": 3350,
+        "validation_count": 150,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "learning_rate": 0.0001,
+        "micro_batch": 1,
+        "accumulation": 8,
+        "optimizer_steps": 645,
+        "quantized": false,
+        "fixed_evaluation_used": false,
+        "procedure_generation_trained": false,
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c"
+      },
+      "note": "기존 결과 참조이며 이번 감사에서 추론·학습·평가를 실행하지 않았다."
+    },
+    "v3": {
+      "summary_source": {
+        "path": "hands_on_llama_baseline/results/runs/colab_v3_development_150_20261028T064253Z_eed201/summary.json",
+        "sha256": "d9476b16fbf4844c1e4c17a4c84653c4db7868b35fef428f69d0b84d0c1ae62b",
+        "bytes": 3689
+      },
+      "metrics": {
+        "use": "development_only_not_final_test",
+        "requested_count": 150,
+        "evaluated_count": 150,
+        "schema_valid_count": 142,
+        "action_match_count": 105,
+        "contract_match_count": 99,
+        "action_match_rate": 0.7,
+        "contract_match_rate": 0.66,
+        "complete": true,
+        "text_inference_median_ms": 1534.2069999999999,
+        "text_inference_p95_ms": 1774.297,
+        "fixed_evaluation_used": false,
+        "prompt_profile": "concise",
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+        "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d"
+      },
+      "backend": {
+        "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+        "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "device": "mps",
+        "dtype": "torch.float16",
+        "quantized": false
+      },
+      "adapter_directory": "hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1",
+      "adapter_sha256": "1a92cd8fddc29e1e48cb527e2593d77e1b23dec4ec6739286e66bd4d3d64b448",
+      "adapter_config_source": {
+        "path": "hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1/adapter_config.json",
+        "sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca",
+        "bytes": 904
+      },
+      "import_record_source": {
+        "path": "hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1/import_record.json",
+        "sha256": "694d77e527e1af142979ae5e83873d1772376067c587e27c81e3774743595e44",
+        "bytes": 623
+      },
+      "export_manifest_source": {
+        "path": "hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1/export_manifest.json",
+        "sha256": "a1f6fc20533a36edf5f322ad95a365a9eca5b2f3dcdecaf3fe3cbee45e7d9021",
+        "bytes": 3143
+      },
+      "hash_checks": {
+        "summary_adapter_matches": true,
+        "import_adapter_matches": true,
+        "import_config_matches": true,
+        "import_export_matches": true
+      },
+      "lora_config": {
+        "peft_type": "LORA",
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "bias": "none"
+      },
+      "training_config": {
+        "base_repo": "meta-llama/Llama-3.2-1B-Instruct",
+        "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "epochs": 1,
+        "train_count": 5512,
+        "unique_training_count": 3590,
+        "validation_count": 150,
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "learning_rate": 0.0001,
+        "micro_batch": 1,
+        "accumulation": 8,
+        "optimizer_steps": 689,
+        "quantized": false,
+        "fixed_evaluation_used": false,
+        "procedure_generation_trained": false,
+        "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c"
+      },
+      "note": "기존 결과 참조이며 이번 감사에서 추론·학습·평가를 실행하지 않았다."
+    }
+  },
+  "checks": {
+    "expected_reviewed_v2_3350_rows": true,
+    "expected_development_150_rows": true,
+    "manifest_files_match": true,
+    "no_development_exact_overlap": true,
+    "historical_adapter_hashes_match": true
+  },
+  "passed": true,
+  "limitations": [
+    "고정 평가 원문을 새로 실행하거나 재채점하지 않음; 기존 exclusion 감사 기록을 참조함.",
+    "모델·GPU·음성·실물 장치 미사용; 앱 실행 성공률·현장 안전성을 측정하지 않음.",
+    "960개 실행 미지원 집계는 보존된 legacy gateway의 범위와 학습 대상의 대조임.",
+    "학습 계약을 데모 범위에 맞추려고 예문·정답·기존 결과를 삭제하거나 수정하지 않음."
+  ]
+}

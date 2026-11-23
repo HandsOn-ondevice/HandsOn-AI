@@ -1,0 +1,32 @@
+{
+  "revision": "v4-reviewed-r1",
+  "status": "reviewed",
+  "reviewer": "Claude assistant",
+  "scope": "480 new utterance/context/target triples: neutral distractor background + one core request",
+  "row_count": 480,
+  "intent_counts": {
+    "start": 80,
+    "pause": 90,
+    "complete": 90,
+    "undo_complete": 60,
+    "repeat": 50,
+    "ambiguous_action": 50,
+    "validate": 24,
+    "record": 24,
+    "previous": 12
+  },
+  "rules": {
+    "start": "선택한 절차의 작업 시작 요청이다. 배경 문장의 확인·준비 표현은 센서 검증 요청이 아니다.",
+    "pause": "진행 위치를 유지한 일시정지 요청이다. '저장'은 진행 상태 보존을 뜻하며 관찰 기록이나 종료가 아니다.",
+    "complete": "작업자의 현재 단계 완료 보고다. 다음 단계 진행 언급은 이전 단계 조회가 아니다.",
+    "undo_complete": "직전 완료 표시의 철회다. 이전 단계 조회나 센서 조회가 아니다.",
+    "repeat": "방금 읽은 안내의 재생 요청이다. 단계 이름 속 센서 단어는 센서 조회 요청이 아니다.",
+    "ambiguous_action": "원하는 동작이 드러나지 않은 짧은 요청이다. 미완료 진술이 없으므로 not_done이 아니다.",
+    "validate_current_step": "현재 단계의 센서 기준 검증 요청이다(보호용 예문).",
+    "record_observation": "관찰 문장을 그대로 기록하는 요청이다(보호용 예문).",
+    "previous": "완료 상태를 바꾸지 않는 이전 단계 안내 조회다(보호용 예문)."
+  },
+  "motivation": "v2 development-150 errors followed incidental words; v2 labels skewed toward validate/record_observation",
+  "parent_rows": "3350 original v2 rows preserved byte-for-byte",
+  "limitations": "Assistant-authored synthetic text plus programmatic checks. Not independent human annotation or recorded speech."
+}

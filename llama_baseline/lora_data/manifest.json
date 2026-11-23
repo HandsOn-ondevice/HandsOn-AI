@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-10-24T07:51:35.726532+00:00",
+  "version": "hands-on-command-lora-v1",
+  "train_count": 2450,
+  "validation_count": 150,
+  "fixed_evaluation_count_excluded": 180,
+  "procedure_training_count_excluded": 400,
+  "validation_usage": "validation only; never backpropagation",
+  "prompt_profile": "concise, zero-shot",
+  "loss": "assistant response including end-of-turn only; system/user masked -100",
+  "max_length": 1024,
+  "truncation": false,
+  "statistics": {
+    "train": {
+      "count": 2450,
+      "min_tokens": 544,
+      "max_tokens": 636,
+      "assistant_tokens": 70120,
+      "labels": {
+        "clarification/ambiguous_action": 10,
+        "clarification/ambiguous_cancel": 10,
+        "clarification/ambiguous_confirmation": 10,
+        "clarification/missing_actuator": 10,
+        "clarification/missing_history": 10,
+        "clarification/missing_observation": 10,
+        "clarification/missing_procedure": 10,
+        "clarification/missing_sensor": 10,
+        "clarification/multiple_commands": 10,
+        "no_op/bypass_requested": 10,
+        "no_op/conditional": 10,
+        "no_op/negated": 10,
+        "no_op/not_done": 20,
+        "no_op/out_of_scope": 10,
+        "no_op/quoted": 10,
+        "no_op/unsupported_device": 10,
+        "read_sensor/all": 80,
+        "read_sensor/current": 80,
+        "read_sensor/illuminance": 80,
+        "read_sensor/temperature": 80,
+        "read_sensor/voltage": 80,
+        "record_observation/record": 400,
+        "session_control/end": 100,
+        "session_control/pause": 80,
+        "session_control/resume": 80,
+        "session_control/start": 80,
+        "set_actuator/off": 200,
+        "set_actuator/on": 200,
+        "step_control/complete": 60,
+        "step_control/help": 80,
+        "step_control/previous": 80,
+        "step_control/repeat": 60,
+        "step_control/undo_complete": 60,
+        "validate_current_step/retry": 400
+      }
+    },
+    "validation": {
+      "count": 150,
+      "min_tokens": 566,
+      "max_tokens": 615,
+      "assistant_tokens": 3900,
+      "labels": {
+        "clarification/ambiguous_action": 10,
+        "no_op/negated": 10,
+        "no_op/not_done": 10,
+        "session_control/pause": 20,
+        "session_control/resume": 20,
+        "session_control/start": 20,
+        "step_control/complete": 20,
+        "step_control/repeat": 20,
+        "step_control/undo_complete": 20
+      }
+    }
+  },
+  "base_repo": "meta-llama/Llama-3.2-1B-Instruct",
+  "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "base_files": {
+    "LICENSE.txt": "0b4284c1f87029e67654c7953afa16279961632cf73dcfe33374c4c2f298fa35",
+    "USE_POLICY.md": "40e2777d7faa6beaf98400654170f414d8ab29b921b5163ad4ea0a1d39894201",
+    "config.json": "2febf68cea25bf4611be02b7536f2488a5ba523bb1134986e3610152abe74fdb",
+    "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+    "model.safetensors": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+  },
+  "sources": {
+    "hands_on_llama_baseline/development/train_commands_remaining.csv": "bdbd29fe7411cd1ebe919e259ec9de391b389161e18ff738e0d99c8ad2df484a",
+    "hands_on_llama_baseline/development/development_reserved_150.csv": "bc50fb247dd7f9e649d8a251bb02b84fdcffe57cd2dbeaa39413954963bae821",
+    "hands_on_llama_baseline/development/manifest.json": "0363d6c5b30304f2ca99bb6e170c09970cc60ede45c70f38d4ceefe64aa53db0",
+    "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/eval_commands.csv": "722ab708d29ae1782063af1f67fa79f7079b6325a787a8477cce9f9d180b87c5",
+    "outputs/01a0f613-aa16-7462-8e47-4c093273a793/hands_on_dataset_20261015/eval_procedures.csv": "c53d34124a293a37203cb00cf540aac8d6ac03557aa35f72583400dbeba3c94e"
+  },
+  "files": {
+    "train.jsonl": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+    "system_prompt.txt": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "validation.jsonl": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d"
+  },
+  "warning": "Synthetic template data; team content review pending. Not a production safety qualification."
+}

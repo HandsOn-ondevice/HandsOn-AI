@@ -1,0 +1,108 @@
+{
+  "started_at": "2026-10-28T07:09:35.805110+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 5734.828,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1",
+    "adapter_sha256": "1a92cd8fddc29e1e48cb527e2593d77e1b23dec4ec6739286e66bd4d3d64b448"
+  },
+  "suite": "supplement_240",
+  "training_performed": false,
+  "adapter_previously_trained": true,
+  "use": "training_fit_only_not_generalization",
+  "few_shot_examples": 0,
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "sample_file_sha256": "49a3003da4ecc4288fe5934c1fc9a71008d98aadddaed8bb59b38aa7fd925fc6",
+  "v3_training_sha256": "cfaa597e43c87b2a1347d422d5c4c4e06ca7e82001ef999735e6ef3550fd3708",
+  "all_cases_confirmed_in_actual_v3_schedule": true,
+  "adapter_import": {
+    "imported_at": "2026-10-28T06:39:26.142805+00:00",
+    "source_zip_sha256": "de93b925bdcfaa62b0806a9299878b522390691c74d49ebdd3c9e31b74903d21",
+    "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+    "v3_data_manifest_sha256": "6b8be85590231a08977679e6af979e260fa443359a687821e5ce25f670ae89ff",
+    "export_manifest_sha256": "a1f6fc20533a36edf5f322ad95a365a9eca5b2f3dcdecaf3fe3cbee45e7d9021",
+    "adapter_sha256": "1a92cd8fddc29e1e48cb527e2593d77e1b23dec4ec6739286e66bd4d3d64b448",
+    "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+  },
+  "fixed_evaluation_used": false,
+  "development_evaluation_used": false,
+  "comparison_v2_run": null,
+  "finished_at": "2026-10-28T07:18:27.227947+00:00",
+  "requested_count": 240,
+  "evaluated_count": 240,
+  "complete": true,
+  "schema_valid_count": 237,
+  "action_match_count": 226,
+  "contract_match_count": 225,
+  "action_match_rate": 0.9416666666666667,
+  "contract_match_rate": 0.9375,
+  "text_inference_median_ms": 2049.1405,
+  "text_inference_p95_ms": 3129.713,
+  "first_case_latency_included": true,
+  "truncated_output_count": 0,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "ambiguous_history": {
+      "count": 8,
+      "action_matched": 8,
+      "contract_matched": 7
+    },
+    "ambiguous_multiple": {
+      "count": 8,
+      "action_matched": 5,
+      "contract_matched": 5
+    },
+    "ambiguous_procedure": {
+      "count": 16,
+      "action_matched": 16,
+      "contract_matched": 16
+    },
+    "complete_validate": {
+      "count": 48,
+      "action_matched": 46,
+      "contract_matched": 46
+    },
+    "not_done_negated": {
+      "count": 32,
+      "action_matched": 32,
+      "contract_matched": 32
+    },
+    "pause_record": {
+      "count": 40,
+      "action_matched": 39,
+      "contract_matched": 39
+    },
+    "repeat_help": {
+      "count": 40,
+      "action_matched": 39,
+      "contract_matched": 39
+    },
+    "start_validate": {
+      "count": 24,
+      "action_matched": 23,
+      "contract_matched": 23
+    },
+    "undo_previous": {
+      "count": 24,
+      "action_matched": 18,
+      "contract_matched": 18
+    }
+  }
+}

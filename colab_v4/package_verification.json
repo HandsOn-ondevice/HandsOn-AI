@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "ccd7214793f57f2f2cfb2968350a26367a7a9213f683d972f69c12f86e936fc1",
+  "archive_bytes": 256768,
+  "notebook_sha256": "87fb1540ada9ec0d4d9ce8821d6791f22ca5bfbb81a28bf17b4df6c99ad91029",
+  "train": 3830,
+  "supplement": 480,
+  "validation_only": 150,
+  "exposures": 6020,
+  "updates": 753,
+  "lora_targets": [
+    "qv",
+    "all"
+  ],
+  "fixed_evaluation_included": false,
+  "gpu_training_executed": false
+}

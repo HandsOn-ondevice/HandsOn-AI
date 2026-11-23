@@ -1,0 +1,7 @@
+{
+  "path": "results/runs/v1_training_fit_90_20261026T034156Z_115992",
+  "summary_sha256": "6b58396268e1a1288939c9161aa41ae36dbca0da05eb79785517af5d2a8feab7",
+  "complete": true,
+  "v1_preserved": true,
+  "generalization_score": false
+}

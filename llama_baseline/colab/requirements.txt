@@ -1,0 +1,6 @@
+# Keep Colab's installed CUDA-enabled torch. Do not install the Mac lock file.
+transformers==4.57.6
+peft==0.17.1
+accelerate==1.10.1
+huggingface_hub==0.36.2
+safetensors==0.8.0

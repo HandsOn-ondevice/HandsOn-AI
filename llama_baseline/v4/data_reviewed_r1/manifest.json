@@ -1,0 +1,37 @@
+{
+  "version": "hands-on-command-v4",
+  "revision": "v4-reviewed-r1",
+  "created_at": "2026-11-18T05:16:00.483904+00:00",
+  "parent_training_count": 3350,
+  "supplement_count": 480,
+  "unique_training_count": 3830,
+  "training_exposures": 6020,
+  "optimizer_updates": 753,
+  "type_exposures": {
+    "command": 3010,
+    "no_op": 1505,
+    "clarification": 1505
+  },
+  "validation_count": 150,
+  "parent_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "max_tokens": 636,
+  "padding_length": 640,
+  "fixed_evaluation_used_for_training": false,
+  "start_from": "official base, fresh LoRA; no adapter continuation",
+  "raw_type_counts": {
+    "command": 3010,
+    "no_op": 480,
+    "clarification": 340
+  },
+  "files": {
+    "train.jsonl": "9f61157a9c1d16ace7844bec2e69e334fb18d79eb5ea2fd9d765432a5d045480",
+    "supplement_480.jsonl": "c1863d2435a8e15965c96bcb8270d4b7ce55d4d5c5d5c2a7b0333061a3384e34",
+    "validation.jsonl": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+    "system_prompt.txt": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "parent_v2_manifest.json": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+    "training_plan.json": "98f15e664226dd9c09e91e45ad1aed436b30a45f257088083968bb76132b5e89",
+    "review_report.json": "6cc63f43ed1a1afe29392214d9dae5ea753b2d009f50e9b4667864d1289ca5b9",
+    "leakage_audit.json": "92f66479d09207c68873a18991b85d1c8e6c8a3dbfa038152c6284559548d0d7"
+  }
+}

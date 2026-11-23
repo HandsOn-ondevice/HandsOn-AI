@@ -1,0 +1,119 @@
+{
+  "started_at": "2026-10-26T03:41:56.235702+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 2594.32,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504",
+    "adapter_sha256": "b09f39fd7947672d874127735c00b888b8aadab1fcf5717afd6051f829a82717"
+  },
+  "training_performed": false,
+  "adapter_previously_trained": true,
+  "use": "training_fit_only_not_generalization",
+  "sample_file_sha256": "dc05b35c408a2d16239c5e2239d13ce8fef99d3b7d99e4c4fa5f4df906719546",
+  "few_shot_examples": 0,
+  "source_training_sha256": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "fixed_evaluation_used": false,
+  "finished_at": "2026-10-26T03:44:48.008905+00:00",
+  "requested_count": 90,
+  "evaluated_count": 90,
+  "complete": true,
+  "schema_valid_count": 90,
+  "action_match_count": 60,
+  "contract_match_count": 58,
+  "action_match_rate": 0.6666666666666666,
+  "contract_match_rate": 0.6444444444444445,
+  "text_inference_median_ms": 1850.4295,
+  "text_inference_p95_ms": 2576.054,
+  "first_case_latency_included": true,
+  "truncated_output_count": 0,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "clarification/ambiguous_action": {
+      "count": 10,
+      "action_matched": 0,
+      "contract_matched": 0
+    },
+    "no_op/negated": {
+      "count": 10,
+      "action_matched": 1,
+      "contract_matched": 0
+    },
+    "no_op/not_done": {
+      "count": 10,
+      "action_matched": 3,
+      "contract_matched": 2
+    },
+    "read_sensor/current": {
+      "count": 1,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "read_sensor/temperature": {
+      "count": 2,
+      "action_matched": 2,
+      "contract_matched": 2
+    },
+    "record_observation/record": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    },
+    "session_control/pause": {
+      "count": 8,
+      "action_matched": 7,
+      "contract_matched": 7
+    },
+    "session_control/resume": {
+      "count": 8,
+      "action_matched": 7,
+      "contract_matched": 7
+    },
+    "session_control/start": {
+      "count": 8,
+      "action_matched": 8,
+      "contract_matched": 8
+    },
+    "set_actuator/off": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    },
+    "step_control/complete": {
+      "count": 8,
+      "action_matched": 8,
+      "contract_matched": 8
+    },
+    "step_control/repeat": {
+      "count": 8,
+      "action_matched": 6,
+      "contract_matched": 6
+    },
+    "step_control/undo_complete": {
+      "count": 8,
+      "action_matched": 8,
+      "contract_matched": 8
+    },
+    "validate_current_step/retry": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    }
+  }
+}

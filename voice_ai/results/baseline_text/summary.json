@@ -1,0 +1,56 @@
+{
+  "run_at": "2026-10-15T06:10:04.952973+00:00",
+  "evaluation_kind": "text_intent_only",
+  "count": 67,
+  "backend_names": [
+    "rule_baseline"
+  ],
+  "schema_valid": 67,
+  "semantic_matches": 63,
+  "semantic_match_rate": 0.9402985074626866,
+  "per_field_rate": {
+    "type": 0.9701492537313433,
+    "function": 0.9701492537313433,
+    "arguments": 0.9552238805970149,
+    "reason": 0.9701492537313433
+  },
+  "median_text_roundtrip_ms": 0.006,
+  "actual_maum_ai_evaluated": false,
+  "actual_stt_evaluated": false,
+  "actual_tts_evaluated": false,
+  "interpretation": "규칙 비교군의 텍스트 결과이며 마음AI 모델 정확도 또는 음성 응답 지연이 아님",
+  "categories": {
+    "모호한 발화": {
+      "total": 20,
+      "matched": 19
+    },
+    "반복": {
+      "total": 4,
+      "matched": 3
+    },
+    "부정·미완료·무관": {
+      "total": 20,
+      "matched": 20
+    },
+    "시작": {
+      "total": 5,
+      "matched": 5
+    },
+    "완료": {
+      "total": 4,
+      "matched": 4
+    },
+    "일시정지": {
+      "total": 5,
+      "matched": 5
+    },
+    "재개": {
+      "total": 5,
+      "matched": 3
+    },
+    "직전 완료 취소": {
+      "total": 4,
+      "matched": 4
+    }
+  }
+}

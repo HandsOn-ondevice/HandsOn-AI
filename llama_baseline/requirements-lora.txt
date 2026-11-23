@@ -1,0 +1,5 @@
+# Preserve the already-tested baseline environment; add only training dependencies.
+-r requirements.lock.txt
+peft==0.17.1
+accelerate==1.10.1
+psutil==7.1.0

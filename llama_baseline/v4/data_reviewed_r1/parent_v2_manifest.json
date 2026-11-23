@@ -1,0 +1,59 @@
+{
+  "version": "hands-on-command-v2",
+  "revision": "v2-reviewed-r1",
+  "created_at": "2026-10-28T02:39:46.663684+00:00",
+  "original_training_count": 2450,
+  "supplement_count": 900,
+  "unique_training_count": 3350,
+  "training_exposures": 5160,
+  "optimizer_updates": 645,
+  "type_exposures": {
+    "command": 2580,
+    "no_op": 1290,
+    "clarification": 1290
+  },
+  "validation_count": 150,
+  "diagnostic_result": {
+    "path": "results/runs/v1_training_fit_90_20261026T034156Z_115992",
+    "summary_sha256": "6b58396268e1a1288939c9161aa41ae36dbca0da05eb79785517af5d2a8feab7",
+    "complete": true,
+    "v1_preserved": true,
+    "generalization_score": false
+  },
+  "v1_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+  "v1_training_sha256": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+  "v1_validation_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+  "max_tokens": 636,
+  "padding_length": 640,
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "fixed_evaluation_used_for_training": false,
+  "augmentation": {
+    "no_op/not_done": 200,
+    "no_op/negated": 200,
+    "clarification/ambiguous_action": 200,
+    "session_control/start": 50,
+    "session_control/pause": 50,
+    "session_control/resume": 50,
+    "step_control/complete": 50,
+    "step_control/repeat": 50,
+    "step_control/undo_complete": 50
+  },
+  "raw_type_counts": {
+    "command": 2580,
+    "no_op": 480,
+    "clarification": 290
+  },
+  "start_from": "official base, fresh LoRA; do NOT continue v1 adapter",
+  "epochs": "one pass through the 5160-exposure balanced schedule",
+  "review_status": "assistant semantic review complete; structural checks passed; synthetic text data",
+  "files": {
+    "train.jsonl": "3e53ed56abcc4ff7f916329944182bcc3d587f9235c693228a68332674e880f2",
+    "supplement_review.csv": "e5ca4a69c8ab21bf1038ecf5bd463336b053dc008f67158ba081f3782459e2c0",
+    "system_prompt.txt": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "validation.jsonl": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+    "training_plan.json": "4df6add31139dbae650a159869cf6bdcca01c897a7266ad9f4d75fe0b77d652b",
+    "supplement_900.jsonl": "98fb88448967d959cf24db1105357626a6d0f96255fa2777b23af59850cf61ac",
+    "review_report.json": "d39c1c0eadc1bed42f25b6fc7a43a0c8d0f3a31b984acbb1b76f6509420f3087",
+    "leakage_audit.json": "eca70b97c0a3dd3ae392f0b98da1ea5a7fc4e05b01716e912006b1a9705f2421"
+  }
+}

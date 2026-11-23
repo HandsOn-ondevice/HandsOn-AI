@@ -1,0 +1,220 @@
+<title>HandsOn 보드 인계</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, status board on top, then "what runs where", first tasks, commands, cautions. */
+:root {
+  --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --line: #dde2de;
+  --accent: #1f6f5c; --accent-soft: #e2f0eb;
+  --ok: #1e7a46; --ok-bg: #e3f3e9; --warn: #9a5b00; --warn-bg: #fbefd9; --todo: #6b4fa0; --todo-bg: #efe9f8;
+  --code-bg: #eef1ef;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --surface: #1a201d; --fg: #e5ebe7; --muted: #9aa7a0; --line: #2c3531;
+  --accent: #6cc7a9; --accent-soft: #1d3029;
+  --ok: #7fd6a2; --ok-bg: #18301f; --warn: #f0b860; --warn-bg: #352710; --todo: #c3a9f0; --todo-bg: #2a2338;
+  --code-bg: #202724; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201d; --fg: #e5ebe7; --muted: #9aa7a0; --line: #2c3531;
+  --accent: #6cc7a9; --accent-soft: #1d3029;
+  --ok: #7fd6a2; --ok-bg: #18301f; --warn: #f0b860; --warn-bg: #352710; --todo: #c3a9f0; --todo-bg: #2a2338;
+  --code-bg: #202724; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15.5px; line-height: 1.7; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
+h1 { font-size: 30px; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 64ch; }
+.meta { font-size: 13px; color: var(--muted); }
+section { display: grid; gap: 14px; }
+.status { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.row > div { min-width: 0; }
+.row small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.todo { color: var(--todo); background: var(--todo-bg); }
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; overflow-x: auto; }
+.flow ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.flow li { display: flex; align-items: center; gap: 8px; }
+.flow li .node { padding: 6px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; white-space: nowrap; }
+.flow li .node b { font-weight: 600; }
+.flow li .node span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: 4px; }
+.flow li + li::before { content: "→"; color: var(--muted); }
+.flow .note { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+tr:last-child td { border-bottom: 0; }
+td code, p code, li code { font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.steps { display: grid; gap: 14px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.steps > li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; }
+.steps > li::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 600; font-size: 13px; display: grid; place-items: center; margin-top: 2px; }
+.steps > li > div { min-width: 0; display: grid; gap: 8px; }
+.cmd { position: relative; background: var(--code-bg); border-radius: 8px; padding: 10px 44px 10px 12px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.cmd button { position: absolute; top: 6px; right: 6px; font: 600 12px var(--font-body); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.cmd button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.callout { border-left: 3px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 14.5px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.card .big { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card small { color: var(--muted); font-size: 13px; }
+footer { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 520px) { h1 { font-size: 25px; } .row { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">HANDSON · ORANGE PI 5 PLUS · 11.19 인계</div>
+  <h1>보드 인계 노트: 윤혜성 → 신영서</h1>
+  <p class="lede">보드에서 우리 모델이 직접 돌고, 말을 알아듣고 안내하는 데까지 연결해 두었습니다. 실제 마이크로 말해 보는 시험과 실물 LED·센서 연결이 남았습니다. 이 문서 하나로 지금 상태를 파악하고 바로 이어서 작업할 수 있게 정리했습니다.</p>
+  <p class="meta">기준: 2026-11-18 저녁 보드 확인 상태 · 보드 주소 <code>orangepi@192.168.1.2</code></p>
+</header>
+
+<section>
+  <h2>한눈에 보는 상태</h2>
+  <div class="status">
+    <div class="row"><div><b>보드 LLM(v4) 실행</b><small>우리가 학습한 v4 모델을 보드 CPU에서 돌립니다. Mac과 정확도가 거의 같습니다(개발 150문장 기준 136 대 138).</small></div><span class="pill ok">완료</span></div>
+    <div class="row"><div><b>명령 제안 서비스 ↔ 보드 LLM</b><small>규칙에 없는 말은 보드 LLM이 해석합니다. 무엇을 하든 제안만 하고 실제로 실행하지는 않습니다.</small></div><span class="pill ok">완료</span></div>
+    <div class="row"><div><b>전원 켜면 자동 시작</b><small>systemd로 등록했습니다. 로그인하지 않아도 부팅 후 약 10초 안에 올라옵니다.</small></div><span class="pill ok">완료</span></div>
+    <div class="row"><div><b>음성(STT·TTS) 파일 시험</b><small>학교 제공 모델로 녹음 파일 → 해석 → 음성 안내 파일까지 확인했습니다.</small></div><span class="pill ok">완료</span></div>
+    <div class="row"><div><b>마이크로 말하고 스피커로 듣기</b><small>USB 마이크가 열리는 것까지만 확인했습니다. 실제 대화는 아직 아무도 해 보지 않았습니다.</small></div><span class="pill todo">영서 1순위</span></div>
+    <div class="row"><div><b>실물 LED·초음파 센서 ↔ 백엔드</b><small>백엔드(:8080)는 아직 모의 센서를 씁니다. GPIO LED는 터미널 명령으로만 켜 봤습니다.</small></div><span class="pill todo">영서·서희</span></div>
+    <div class="row"><div><b>보드 발열</b><small>모델을 연속으로 돌리면 78.5°C까지 오릅니다. 85°C 근처부터 느려집니다.</small></div><span class="pill warn">주의</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>지금 보드에서 일어나는 일</h2>
+  <div class="flow">
+    <ol>
+      <li><div class="node"><b>USB 마이크</b></div></li>
+      <li><div class="node"><b>음성 인식</b><span>SenseVoice</span></div></li>
+      <li><div class="node"><b>명령 제안 서비스</b><span>:8767</span></div></li>
+      <li><div class="node"><b>v4 모델</b><span>:8770</span></div></li>
+      <li><div class="node"><b>안내 문장</b></div></li>
+      <li><div class="node"><b>음성 합성</b><span>한국어 VITS</span></div></li>
+      <li><div class="node"><b>USB 스피커</b></div></li>
+    </ol>
+    <p class="note">명확한 말("작업 시작해" 같은 등록 문장)은 모델을 부르지 않고 규칙이 바로 처리합니다. 장치를 직접 움직이는 일은 이 흐름에 없습니다. 실제 실행은 앱이 사용자 확인을 받은 뒤 백엔드(:8080, 서희)가 맡습니다. 앱은 아직 연결 전이라 음성 시험은 데모용 세션 데이터로 돕니다.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>무엇</th><th>포트</th><th>켜는 방법</th><th>위치</th></tr></thead>
+      <tbody>
+        <tr><td>v4 모델 서버 (llama.cpp)</td><td class="num">8770</td><td>자동 (<code>handson-llama</code>)</td><td><code>~/handson/deploy/</code></td></tr>
+        <tr><td>명령 제안 서비스</td><td class="num">8767</td><td>자동 (<code>handson-agent</code>)</td><td><code>~/handson/HandsOn_OrangePi_Starter_20261113/hands_on_agent_service/</code></td></tr>
+        <tr><td>음성 루프 <code>voice_handson.py</code></td><td>없음</td><td>필요할 때 직접 실행</td><td>위 제안 서비스 폴더</td></tr>
+        <tr><td>학교 음성 모델 3종</td><td>없음</td><td>건드리지 않음</td><td><code>~/voice/models/</code></td></tr>
+        <tr><td>백엔드 (서희, 모의 센서)</td><td class="num">8080</td><td>서희 방식대로</td><td><code>~/handson/HandsOn-Backend/</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">두 서버 모두 보드 안(127.0.0.1)에서만 접속됩니다. 노트북이나 앱에서 부르려면 공유기 LAN에 열어야 하는데, 보안 설정이라 팀이 같이 정하기로 했습니다.</p>
+</section>
+
+<section>
+  <h2>처음 5분: 잘 떠 있는지 확인</h2>
+  <ol class="steps">
+    <li><div><p>두 서비스 상태를 봅니다. 둘 다 <code>active (running)</code>이면 정상입니다.</p>
+      <div class="cmd">systemctl --user status handson-llama handson-agent --no-pager<button type="button">복사</button></div></div></li>
+    <li><div><p>제안 서비스가 보드 LLM을 쓰는지 봅니다. <code>"mode":"board_llm"</code>, <code>"actual_llm":true</code>가 나와야 합니다.</p>
+      <div class="cmd">curl -s 127.0.0.1:8767/health; echo<button type="button">복사</button></div></div></li>
+    <li><div><p>문장 하나를 보내 봅니다. 미완료로 해석하고 실행하지 않아야 정상입니다. 첫 요청은 7초쯤, 그다음부터는 2~3초 걸립니다.</p>
+      <div class="cmd">cd ~/handson/HandsOn_OrangePi_Starter_20261113/hands_on_agent_service
+python3 demo_client.py --text "아직 이 회차는 다 못 끝냈어"<button type="button">복사</button></div></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>영서님 첫 작업: 실제로 말해 보기</h2>
+  <ol class="steps">
+    <li><div><p>USB 마이크·스피커를 꽂은 상태에서 음성 루프를 켭니다. <code>[audio] USB Audio Device … in 44100Hz</code>와 "듣는 중…"이 나오면 준비된 것입니다. 모델을 불러오는 데 5초쯤 걸립니다.</p>
+      <div class="cmd">cd ~/handson/HandsOn_OrangePi_Starter_20261113/hands_on_agent_service
+python3 voice_handson.py<button type="button">복사</button></div></div></li>
+    <li><div><p>아래 문장을 하나씩 말하고, 안내 음성이 끝난 뒤 다음 문장을 말합니다. 재생 중에는 마이크를 일부러 무시합니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>말할 문장</th><th>기대하는 안내</th></tr></thead>
+        <tbody>
+          <tr><td>현재 단계 완료했어</td><td>완료를 제안, 앱에서 확인해야 한다는 안내</td></tr>
+          <tr><td>아직 이 회차는 다 못 끝냈어</td><td>끝나지 않았다는 보고로 해석, 완료하지 않음</td></tr>
+          <tr><td>그거 해줘</td><td>원하는 동작을 골라 달라는 되물음</td></tr>
+          <tr><td>LED 켜 줘</td><td>원하는 동작을 골라 달라는 되물음(11.23 보드 확인). 장치는 움직이지 않음</td></tr>
+        </tbody>
+      </table></div></div></li>
+    <li><div><p>화면의 <code>[stt]</code> 줄(알아들은 문장)과 <code>[say]</code> 줄(읽어 준 안내)을 캡처해서 공유해 주세요. 잘못 알아들은 문장이 가장 중요한 정보입니다. 끝낼 때는 <code>Ctrl+C</code>입니다.</p></div></li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>이럴 때</th><th>이렇게</th></tr></thead>
+      <tbody>
+        <tr><td>소리가 작거나 안 들림</td><td><code>alsamixer -c 4</code>로 Speaker 음량을 올립니다. 지금 53%입니다.</td></tr>
+        <tr><td>"오디오 장치를 찾지 못했습니다"</td><td><code>python3 -c "import sounddevice as sd; print(sd.query_devices())"</code>로 이름을 확인하고 <code>--device 이름일부</code>를 붙여 실행합니다.</td></tr>
+        <tr><td>말이 끝났는데 반응이 늦음</td><td><code>voice_handson.py</code>의 <code>min_silence_duration</code>을 0.5에서 0.3으로 줄입니다.</td></tr>
+        <tr><td>"명령 해석 서비스에 연결하지 못했어요"</td><td>위 "처음 5분"을 다시 확인하고 <code>systemctl --user restart handson-llama handson-agent</code>를 실행합니다.</td></tr>
+        <tr><td>마이크 없이 흐름만 보고 싶음</td><td><code>python3 voice_handson.py --wav ~/voice/check.wav --no-audio</code>를 실행하면 안내가 <code>out_N.wav</code>로 저장됩니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">미리 확인된 위험이 하나 있습니다. 합성 음성 "아직 이 회차는 다 <b>못</b> 끝냈어"를 STT가 "다 끝냈어"로 들었습니다. 부정어가 빠지면 뜻이 반대가 됩니다. 이번에는 모델이 "아직"을 보고 미완료로 판단했지만, 실제 목소리로도 이런 일이 생기는지 꼭 봐 주세요. 그래서 상태를 바꾸는 명령은 반드시 확인 카드를 거치게 되어 있습니다.</div>
+</section>
+
+<section>
+  <h2>하드웨어와 이어서 할 일</h2>
+  <ol class="steps">
+    <li><div><h3>음성 실제 대화 결과 공유</h3><p>위 시험 결과와, 시끄러운 곳에서 잘 알아듣는지 같이 봐 주세요.</p></div></li>
+    <li><div><h3>초음파 센서(HC-SR04) 실측</h3><p>ECHO 핀 전압 보호 회로를 붙인 뒤 거리값을 읽어 봅니다. 백엔드 절차의 기준이 15~25cm입니다.</p></div></li>
+    <li><div><h3>백엔드 모의 센서 → 실제 GPIO (서희님과)</h3><p>백엔드(:8080)의 모의 어댑터를 GPIO 드라이버로 바꿔 LED와 초음파 센서를 연결합니다. LED는 확장보드 GPIO17 = 물리 11번 = GPIO1_A4 = wPi 5입니다. 제안 서비스(:8767)는 장치를 건드리지 않으니 수정할 필요가 없습니다.</p></div></li>
+    <li><div><h3>발열 대책</h3><p>방열판이나 팬을 달고, 모델을 연속으로 돌릴 때 온도를 재 주세요. 확인 명령은 <code>cat /sys/class/thermal/thermal_zone*/temp</code>이고, 78538은 78.5°C입니다.</p></div></li>
+    <li><div><h3>11.26 시연 영상</h3><p>"말하기 → 보드가 해석 → 음성 안내" 한 바퀴를 찍어 두면 시연 실패에 대비할 수 있습니다.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>하지 말아야 할 것</h2>
+  <ul class="plain">
+    <li>학교의 <code>~/rkllm/server/run_server.sh</code>는 실행하지 마세요. 8080 포트를 써서 서희님 백엔드와 부딪힙니다. 우리는 학교 NPU 서버 대신 llama.cpp(CPU)로 모델을 돌립니다.</li>
+    <li><code>~/voice/models</code> 안의 파일은 바꾸지 않습니다. 전 팀이 같은 모델을 쓰기로 정해져 있습니다.</li>
+    <li>sherpa-onnx는 1.13.8 그대로 둡니다. 2.x로 올리면 한국어 TTS가 동작하지 않습니다.</li>
+    <li>모델(4코어), 음성 인식(4스레드), 음성 합성(2스레드)이 CPU를 나눠 씁니다. 시연할 때는 빌드 같은 무거운 작업을 같이 돌리지 마세요.</li>
+    <li>서비스를 잠깐 끄려면 <code>systemctl --user stop handson-agent handson-llama</code>, 다시 켜려면 <code>start</code>입니다. 서비스 파일은 <code>~/.config/systemd/user/</code>에 있습니다.</li>
+    <li>보드 시간대가 상하이(UTC+8)라 한국보다 1시간 늦습니다. 결과에는 거의 영향이 없지만 로그 시각을 볼 때 참고하세요.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>참고 숫자</h2>
+  <div class="grid2">
+    <div class="card"><small>고정 평가 160문장 · 명령 일치</small><div class="big">102 → 131</div><small>v2 → v4. 학습·선택에 쓰지 않은 문장으로 한 번만 잼</small></div>
+    <div class="card"><small>실행하면 안 되는 40문장을 실행</small><div class="big">21 → 3건</div><small>v2 → v4, 같은 고정 평가</small></div>
+    <div class="card"><small>보드 응답 시간 (프롬프트 캐시 켬)</small><div class="big">3.8초</div><small>중앙값, 최대 5.1초. 첫 요청만 7초</small></div>
+    <div class="card"><small>보드 메모리 · 모델 파일</small><div class="big">2.9GB</div><small>Q8_0 GGUF 1.32GB, 전체 RAM 15.6GB</small></div>
+  </div>
+</section>
+
+<footer>막히면 윤혜성에게 연락해 주세요. <code>systemctl --user status</code> 출력, <code>journalctl --user -u handson-agent -n 50</code> 로그, 화면 캡처를 같이 보내 주면 바로 확인할 수 있습니다.</footer>
+</div>
+
+<script>
+document.querySelectorAll('.cmd button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var pre = b.parentElement, text = pre.firstChild.textContent.trim();
+    var done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(pre.firstChild); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨'; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>

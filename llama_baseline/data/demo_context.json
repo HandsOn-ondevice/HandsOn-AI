@@ -1,0 +1,16 @@
+{
+  "selected_procedure": {
+    "id": "demo-not-evaluation",
+    "title": "센서 연결 확인",
+    "status": "approved"
+  },
+  "session_state": "ready",
+  "current_step": null,
+  "last_completed_step": null,
+  "last_assistant_prompt": "작업 시작 대기",
+  "configured_sensors": [
+    "temperature",
+    "voltage",
+    "current"
+  ]
+}

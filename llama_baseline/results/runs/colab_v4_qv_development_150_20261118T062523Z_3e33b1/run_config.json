@@ -1,0 +1,42 @@
+{
+  "started_at": "2026-11-18T06:25:23.616565+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 1731.06,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v4/imports/import_20261118T062511Z_b06b29",
+    "adapter_sha256": "33cdbaa35be7ef0ed12572cfbe8639a3e97900901f0121bea55a7f815a377618"
+  },
+  "training_performed": true,
+  "training_location": "Colab CUDA v4",
+  "evaluation_location": "local Mac MPS",
+  "suite": "150",
+  "use": "development_only_not_final_test",
+  "few_shot_examples": 0,
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+  "adapter_import": {
+    "imported_at": "2026-11-18T06:25:11.968774+00:00",
+    "source_zip_sha256": "56502db09f184a1883063234a09040f47163d7039ac2c70d287ebbb3559a59e9",
+    "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+    "v4_data_manifest_sha256": "97e567a3258462924feb77ff0397f1220077b5f73711a3ef25bb4a92bc8a3d73",
+    "export_manifest_sha256": "84eb2293c4f94c3e63346134a796d97e8c1b75adbdd41d90e4ad2dabdc367a35",
+    "adapter_sha256": "33cdbaa35be7ef0ed12572cfbe8639a3e97900901f0121bea55a7f815a377618",
+    "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+  },
+  "fixed_67_re_evaluated": false,
+  "fixed_evaluation_used": false
+}

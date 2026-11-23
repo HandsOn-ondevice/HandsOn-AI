@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-10-28T04:46:13.482340+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 2009.49,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+  },
+  "training_performed": false,
+  "adapter_previously_trained": true,
+  "use": "training_fit_only_not_generalization",
+  "few_shot_examples": 0,
+  "sample_file_sha256": "dc05b35c408a2d16239c5e2239d13ce8fef99d3b7d99e4c4fa5f4df906719546",
+  "source_training_sha256": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+  "v2_training_sha256": "3e53ed56abcc4ff7f916329944182bcc3d587f9235c693228a68332674e880f2",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "all_90_confirmed_in_actual_v2_schedule": true,
+  "adapter_import": {
+    "imported_at": "2026-10-28T04:25:51.945474+00:00",
+    "source_zip_sha256": "727fdfa5883480fda68e752222f18d862336ca78d9f15967ff084bab5b3d92f0",
+    "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+    "v2_data_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+    "export_manifest_sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+    "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+  },
+  "fixed_evaluation_used": false,
+  "development_evaluation_used": false,
+  "comparison_v1_run": "<project>/hands_on_llama_baseline/results/runs/v1_training_fit_90_20261026T034156Z_115992"
+}

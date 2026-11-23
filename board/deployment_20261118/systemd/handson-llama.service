@@ -1,0 +1,12 @@
+[Unit]
+Description=HandsOn v4 command model (llama-server, GGUF Q8_0, 127.0.0.1:8770)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/orangepi/handson/deploy/src/llama.cpp-9fba51d/build/bin/llama-server -m /home/orangepi/handson/deploy/releases/v4-all-20261118-r1/gguf/handson-v4-all-q8_0.gguf --host 127.0.0.1 --port 8770 -c 5120 -t 4 --seed 42 --no-webui
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

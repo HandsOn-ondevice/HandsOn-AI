@@ -1,0 +1,312 @@
+[
+  {
+    "case_id": "HTR0006",
+    "category": "시작",
+    "text": "승인된 매뉴얼을 선택해 뒀어 실험 보드 전원 점검 절차를 지금 시작해줘",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_bb4728b1",
+        "title": "실험 보드 전원 점검",
+        "status": "approved"
+      },
+      "session_state": "ready",
+      "current_step": null,
+      "last_completed_step": null,
+      "last_assistant_prompt": "시작 요청 대기",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "start"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "SC_train_start_0"
+  },
+  {
+    "case_id": "HTR0460",
+    "category": "완료",
+    "text": "매뉴얼에 나온 순서를 지켰어 방금 입력 전압 측정 작업 완료했어",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_ebc33f91",
+        "title": "센서 케이블 연결 점검",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "입력 전압 측정"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "센서 위치 고정"
+      },
+      "last_assistant_prompt": "현재 단계 안내 완료",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "ST_train_complete_5"
+  },
+  {
+    "case_id": "HTR0505",
+    "category": "반복",
+    "text": "안내 소리가 작게 들렸어 잘 못 들었으니 온도 갱신 확인 안내 반복해줘",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_a6def969",
+        "title": "아이투씨 센서 주소 점검",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "온도 갱신 확인"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "소비전류 확인"
+      },
+      "last_assistant_prompt": "현재 단계 안내 완료",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "repeat"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "ST_train_repeat_2"
+  },
+  {
+    "case_id": "HTR0657",
+    "category": "직전 완료 취소",
+    "text": "앞선 모든 이력은 유지할 거야 직전 온도 갱신 확인을 다 했다고 말한 걸 되돌릴게",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_b1a305a9",
+        "title": "엘이디 모듈 동작 점검",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "엘이디 점등 확인"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "온도 갱신 확인"
+      },
+      "last_assistant_prompt": "현재 단계 안내 완료",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "step_control",
+      "arguments": {
+        "action": "undo_complete"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "ST_train_undo_complete_1"
+  },
+  {
+    "case_id": "HTR0110",
+    "category": "일시정지",
+    "text": "손을 잠깐 쉬고 돌아올 거야 실험 종료 전 정리 진행을 잠시 멈춰줘",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_1dfe32d7",
+        "title": "실험 종료 전 정리",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "배선 상태 확인"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "전원 차단 확인"
+      },
+      "last_assistant_prompt": "현재 단계 안내 완료",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "pause"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "SC_train_pause_0"
+  },
+  {
+    "case_id": "HTR0263",
+    "category": "재개",
+    "text": "케이블 정리를 마쳤어 반복 측정 장치 배치 잠깐 멈춘 거 이제 계속할게",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_d69714bf",
+        "title": "반복 측정 장치 배치",
+        "status": "approved"
+      },
+      "session_state": "paused",
+      "current_step": {
+        "order": 3,
+        "title": "센서 케이블 연결"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "전원 차단 확인"
+      },
+      "last_assistant_prompt": "현재 단계 안내 완료",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "command",
+      "function": "session_control",
+      "arguments": {
+        "action": "resume"
+      },
+      "reason": null,
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "SC_train_resume_6"
+  },
+  {
+    "case_id": "HTR2401",
+    "category": "부정·미완료",
+    "text": "준비물 확인은 아직 안 끝났어",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_6b84f84a",
+        "title": "센서 실험 장치 사전 점검",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "준비물 확인"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "전원 차단 확인"
+      },
+      "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "no_op",
+      "function": null,
+      "arguments": {},
+      "reason": "not_done",
+      "question": null
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "EX_train_0"
+  },
+  {
+    "case_id": "HTR2510",
+    "category": "모호한 발화",
+    "text": "실험 종료 전 정리 그거 해줘",
+    "context": {
+      "selected_procedure": {
+        "id": "mock_1dfe32d7",
+        "title": "실험 종료 전 정리",
+        "status": "approved"
+      },
+      "session_state": "running",
+      "current_step": {
+        "order": 3,
+        "title": "배선 상태 확인"
+      },
+      "last_completed_step": {
+        "order": 2,
+        "title": "전원 차단 확인"
+      },
+      "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+      "configured_sensors": [
+        "temperature",
+        "voltage",
+        "current",
+        "illuminance"
+      ]
+    },
+    "expected": {
+      "type": "clarification",
+      "function": null,
+      "arguments": {},
+      "reason": "ambiguous_action",
+      "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+    },
+    "source_split": "train",
+    "usage": "development_only",
+    "template_group": "EX_train_10"
+  }
+]

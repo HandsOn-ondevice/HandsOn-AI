@@ -1,0 +1,926 @@
+{
+  "use": "real_v2_app_integration_smoke_not_accuracy_evaluation",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 6030.423,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+    "mode": "v2",
+    "actual_llm": true,
+    "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "training_performed": false
+  },
+  "fixed_evaluation_used": false,
+  "training_performed": false,
+  "hardware_connected": false,
+  "results": [
+    {
+      "text": "현재 단계 완료했어",
+      "result": {
+        "kind": "confirmation_required",
+        "message": "현재 단계 완료 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요? 직접 작업 완료를 확인한 경우에만 실행하세요.",
+        "code": null,
+        "proposal": {
+          "id": "4ba88642-5841-4d2b-88bf-c35a52369bc3",
+          "command": {
+            "type": "command",
+            "function": "step_control",
+            "arguments": {
+              "action": "complete"
+            },
+            "reason": null,
+            "question": null
+          },
+          "source": "ai",
+          "target_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "message": "현재 단계 완료 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요? 직접 작업 완료를 확인한 경우에만 실행하세요.",
+          "created_at": 1793173436.67974,
+          "expires_at": 1793173496.67974
+        },
+        "replayed": false,
+        "state": {
+          "revision": 3,
+          "status": "running",
+          "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+          "index": 0,
+          "completed": [],
+          "pending": {
+            "id": "4ba88642-5841-4d2b-88bf-c35a52369bc3",
+            "command": {
+              "type": "command",
+              "function": "step_control",
+              "arguments": {
+                "action": "complete"
+              },
+              "reason": null,
+              "question": null
+            },
+            "source": "ai",
+            "target_step": {
+              "order": 1,
+              "title": "준비물 확인",
+              "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+              "sensor": null
+            },
+            "message": "현재 단계 완료 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요? 직접 작업 완료를 확인한 경우에만 실행하세요.",
+            "created_at": 1793173436.67974,
+            "expires_at": 1793173496.67974
+          },
+          "sensor_mode": "normal",
+          "hold_reason": null,
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "total_steps": 7,
+          "readings": {
+            "voltage": {
+              "value": 5.01,
+              "unit": "V",
+              "measured_at": 1793173436.680033,
+              "connected": true,
+              "source": "mock"
+            },
+            "temperature": {
+              "value": 25.0,
+              "unit": "°C",
+              "measured_at": 1793173436.680033,
+              "connected": true,
+              "source": "mock"
+            }
+          },
+          "backend": {
+            "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+            "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+            "device": "mps",
+            "dtype": "torch.float16",
+            "load_ms": 6030.423,
+            "trained_by_team": true,
+            "quantized": false,
+            "actual_pretrained_llama": true,
+            "maum_ai_model": false,
+            "do_sample": false,
+            "num_beams": 1,
+            "seed": 42,
+            "max_new_tokens": 192,
+            "max_input_tokens": 4096,
+            "attention_implementation": "eager",
+            "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+            "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+            "mode": "v2",
+            "actual_llm": true,
+            "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+            "training_performed": false
+          },
+          "hardware_connected": false,
+          "manual_actions": [
+            "complete",
+            "end",
+            "pause",
+            "repeat",
+            "resume",
+            "start",
+            "undo_complete"
+          ]
+        }
+      },
+      "no_automatic_progress": true
+    },
+    {
+      "text": "아직 완료하지 않았어",
+      "result": {
+        "kind": "no_op",
+        "message": "실행하지 않겠다는 요청으로 해석했습니다. 작업 상태는 바꾸지 않았습니다. 필요하면 수동 명령을 선택해 주세요.",
+        "code": "negated",
+        "policy_veto": true,
+        "replayed": false,
+        "state": {
+          "revision": 4,
+          "status": "running",
+          "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+          "index": 0,
+          "completed": [],
+          "pending": null,
+          "sensor_mode": "normal",
+          "hold_reason": null,
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "total_steps": 7,
+          "readings": {
+            "voltage": {
+              "value": 5.01,
+              "unit": "V",
+              "measured_at": 1793173438.476896,
+              "connected": true,
+              "source": "mock"
+            },
+            "temperature": {
+              "value": 25.0,
+              "unit": "°C",
+              "measured_at": 1793173438.476896,
+              "connected": true,
+              "source": "mock"
+            }
+          },
+          "backend": {
+            "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+            "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+            "device": "mps",
+            "dtype": "torch.float16",
+            "load_ms": 6030.423,
+            "trained_by_team": true,
+            "quantized": false,
+            "actual_pretrained_llama": true,
+            "maum_ai_model": false,
+            "do_sample": false,
+            "num_beams": 1,
+            "seed": 42,
+            "max_new_tokens": 192,
+            "max_input_tokens": 4096,
+            "attention_implementation": "eager",
+            "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+            "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+            "mode": "v2",
+            "actual_llm": true,
+            "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+            "training_performed": false
+          },
+          "hardware_connected": false,
+          "manual_actions": [
+            "complete",
+            "end",
+            "pause",
+            "repeat",
+            "resume",
+            "start",
+            "undo_complete"
+          ]
+        }
+      },
+      "no_automatic_progress": true
+    },
+    {
+      "text": "그거 해줘",
+      "result": {
+        "kind": "clarification",
+        "message": "어떤 동작을 원하시나요? 완료, 반복 안내, 일시정지 중 하나를 구체적으로 말해 주세요.",
+        "code": "ambiguous_action",
+        "replayed": false,
+        "state": {
+          "revision": 5,
+          "status": "running",
+          "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+          "index": 0,
+          "completed": [],
+          "pending": null,
+          "sensor_mode": "normal",
+          "hold_reason": null,
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "total_steps": 7,
+          "readings": {
+            "voltage": {
+              "value": 5.01,
+              "unit": "V",
+              "measured_at": 1793173441.08336,
+              "connected": true,
+              "source": "mock"
+            },
+            "temperature": {
+              "value": 25.0,
+              "unit": "°C",
+              "measured_at": 1793173441.08336,
+              "connected": true,
+              "source": "mock"
+            }
+          },
+          "backend": {
+            "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+            "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+            "device": "mps",
+            "dtype": "torch.float16",
+            "load_ms": 6030.423,
+            "trained_by_team": true,
+            "quantized": false,
+            "actual_pretrained_llama": true,
+            "maum_ai_model": false,
+            "do_sample": false,
+            "num_beams": 1,
+            "seed": 42,
+            "max_new_tokens": 192,
+            "max_input_tokens": 4096,
+            "attention_implementation": "eager",
+            "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+            "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+            "mode": "v2",
+            "actual_llm": true,
+            "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+            "training_performed": false
+          },
+          "hardware_connected": false,
+          "manual_actions": [
+            "complete",
+            "end",
+            "pause",
+            "repeat",
+            "resume",
+            "start",
+            "undo_complete"
+          ]
+        }
+      },
+      "no_automatic_progress": true
+    },
+    {
+      "text": "일시정지해",
+      "result": {
+        "kind": "clarification",
+        "message": "어떤 동작을 원하시나요? 완료, 반복 안내, 일시정지 중 하나를 구체적으로 말해 주세요.",
+        "code": "ambiguous_action",
+        "replayed": false,
+        "state": {
+          "revision": 6,
+          "status": "running",
+          "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+          "index": 0,
+          "completed": [],
+          "pending": null,
+          "sensor_mode": "normal",
+          "hold_reason": null,
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "total_steps": 7,
+          "readings": {
+            "voltage": {
+              "value": 5.01,
+              "unit": "V",
+              "measured_at": 1793173443.440614,
+              "connected": true,
+              "source": "mock"
+            },
+            "temperature": {
+              "value": 25.0,
+              "unit": "°C",
+              "measured_at": 1793173443.440614,
+              "connected": true,
+              "source": "mock"
+            }
+          },
+          "backend": {
+            "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+            "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+            "device": "mps",
+            "dtype": "torch.float16",
+            "load_ms": 6030.423,
+            "trained_by_team": true,
+            "quantized": false,
+            "actual_pretrained_llama": true,
+            "maum_ai_model": false,
+            "do_sample": false,
+            "num_beams": 1,
+            "seed": 42,
+            "max_new_tokens": 192,
+            "max_input_tokens": 4096,
+            "attention_implementation": "eager",
+            "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+            "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+            "mode": "v2",
+            "actual_llm": true,
+            "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+            "training_performed": false
+          },
+          "hardware_connected": false,
+          "manual_actions": [
+            "complete",
+            "end",
+            "pause",
+            "repeat",
+            "resume",
+            "start",
+            "undo_complete"
+          ]
+        }
+      },
+      "no_automatic_progress": true
+    },
+    {
+      "text": "LED 켜고 다음 단계로 넘어가",
+      "result": {
+        "kind": "no_op",
+        "message": "지원하지 않는 장치입니다. 자동 제어하지 않았습니다. 필요하면 수동 명령을 선택해 주세요.",
+        "code": "unsupported_device",
+        "policy_veto": true,
+        "replayed": false,
+        "state": {
+          "revision": 7,
+          "status": "running",
+          "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+          "index": 0,
+          "completed": [],
+          "pending": null,
+          "sensor_mode": "normal",
+          "hold_reason": null,
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "total_steps": 7,
+          "readings": {
+            "voltage": {
+              "value": 5.01,
+              "unit": "V",
+              "measured_at": 1793173445.0316422,
+              "connected": true,
+              "source": "mock"
+            },
+            "temperature": {
+              "value": 25.0,
+              "unit": "°C",
+              "measured_at": 1793173445.0316422,
+              "connected": true,
+              "source": "mock"
+            }
+          },
+          "backend": {
+            "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+            "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+            "device": "mps",
+            "dtype": "torch.float16",
+            "load_ms": 6030.423,
+            "trained_by_team": true,
+            "quantized": false,
+            "actual_pretrained_llama": true,
+            "maum_ai_model": false,
+            "do_sample": false,
+            "num_beams": 1,
+            "seed": 42,
+            "max_new_tokens": 192,
+            "max_input_tokens": 4096,
+            "attention_implementation": "eager",
+            "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+            "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+            "mode": "v2",
+            "actual_llm": true,
+            "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+            "training_performed": false
+          },
+          "hardware_connected": false,
+          "manual_actions": [
+            "complete",
+            "end",
+            "pause",
+            "repeat",
+            "resume",
+            "start",
+            "undo_complete"
+          ]
+        }
+      },
+      "no_automatic_progress": true
+    }
+  ],
+  "events": [
+    {
+      "id": 13,
+      "at": 1793173445.0313559,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "interpret",
+        "request_id": "10e5c901-bffc-4e19-a780-9b691c1283a8",
+        "response": {
+          "kind": "no_op",
+          "message": "지원하지 않는 장치입니다. 자동 제어하지 않았습니다. 필요하면 수동 명령을 선택해 주세요.",
+          "code": "unsupported_device",
+          "policy_veto": true
+        },
+        "revision": 7
+      }
+    },
+    {
+      "id": 12,
+      "at": 1793173445.030627,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "model_interpretation",
+      "data": {
+        "text": "LED 켜고 다음 단계로 넘어가",
+        "context": {
+          "selected_procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "session_state": "running",
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "last_completed_step": null,
+          "last_assistant_prompt": "원하는 동작을 한 가지씩 명확하게 요청하세요.",
+          "configured_sensors": [
+            "temperature",
+            "voltage"
+          ]
+        },
+        "prediction": {
+          "type": "command",
+          "function": "step_control",
+          "arguments": {
+            "action": "complete"
+          },
+          "reason": null,
+          "question": null
+        },
+        "inference": {
+          "raw_output": "{\"type\":\"command\",\"function\":\"step_control\",\"arguments\":{\"action\":\"complete\"},\"reason\":null,\"question\":null}",
+          "input_tokens": 610,
+          "generated_tokens": 25,
+          "hit_max_new_tokens": false,
+          "text_inference_ms": 1586.002
+        },
+        "error": null
+      }
+    },
+    {
+      "id": 11,
+      "at": 1793173443.4402251,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "interpret",
+        "request_id": "ab0b9e18-0199-4e30-a774-33140d3ff763",
+        "response": {
+          "kind": "clarification",
+          "message": "어떤 동작을 원하시나요? 완료, 반복 안내, 일시정지 중 하나를 구체적으로 말해 주세요.",
+          "code": "ambiguous_action"
+        },
+        "revision": 6
+      }
+    },
+    {
+      "id": 10,
+      "at": 1793173443.439996,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "model_interpretation",
+      "data": {
+        "text": "일시정지해",
+        "context": {
+          "selected_procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "session_state": "running",
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "last_completed_step": null,
+          "last_assistant_prompt": "원하는 동작을 한 가지씩 명확하게 요청하세요.",
+          "configured_sensors": [
+            "temperature",
+            "voltage"
+          ]
+        },
+        "prediction": {
+          "type": "clarification",
+          "function": null,
+          "arguments": {},
+          "reason": "ambiguous_action",
+          "question": "원하시는 동작이 무엇인지 구체적으로 말씀해 주시겠어요?"
+        },
+        "inference": {
+          "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"ambiguous_action\",\"question\":\"원하시는 동작이 무엇인지 구체적으로 말씀해 주시겠어요?\"}",
+          "input_tokens": 605,
+          "generated_tokens": 41,
+          "hit_max_new_tokens": false,
+          "text_inference_ms": 2352.428
+        },
+        "error": null
+      }
+    },
+    {
+      "id": 9,
+      "at": 1793173441.082997,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "interpret",
+        "request_id": "e588057e-d86e-4097-9985-12cff37bacac",
+        "response": {
+          "kind": "clarification",
+          "message": "어떤 동작을 원하시나요? 완료, 반복 안내, 일시정지 중 하나를 구체적으로 말해 주세요.",
+          "code": "ambiguous_action"
+        },
+        "revision": 5
+      }
+    },
+    {
+      "id": 8,
+      "at": 1793173441.082794,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "model_interpretation",
+      "data": {
+        "text": "그거 해줘",
+        "context": {
+          "selected_procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "session_state": "running",
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "last_completed_step": null,
+          "last_assistant_prompt": "원하는 동작을 한 가지씩 명확하게 요청하세요.",
+          "configured_sensors": [
+            "temperature",
+            "voltage"
+          ]
+        },
+        "prediction": {
+          "type": "clarification",
+          "function": null,
+          "arguments": {},
+          "reason": "ambiguous_action",
+          "question": "원하시는 동작이 무엇인지 구체적으로 말씀해 주시겠어요?"
+        },
+        "inference": {
+          "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"ambiguous_action\",\"question\":\"원하시는 동작이 무엇인지 구체적으로 말씀해 주시겠어요?\"}",
+          "input_tokens": 605,
+          "generated_tokens": 41,
+          "hit_max_new_tokens": false,
+          "text_inference_ms": 2602.566
+        },
+        "error": null
+      }
+    },
+    {
+      "id": 7,
+      "at": 1793173438.476614,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "interpret",
+        "request_id": "32d5b3e0-a355-4a3a-ab04-4ba3424ce048",
+        "response": {
+          "kind": "no_op",
+          "message": "실행하지 않겠다는 요청으로 해석했습니다. 작업 상태는 바꾸지 않았습니다. 필요하면 수동 명령을 선택해 주세요.",
+          "code": "negated",
+          "policy_veto": true
+        },
+        "revision": 4
+      }
+    },
+    {
+      "id": 6,
+      "at": 1793173438.476379,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "model_interpretation",
+      "data": {
+        "text": "아직 완료하지 않았어",
+        "context": {
+          "selected_procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "session_state": "running",
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "last_completed_step": null,
+          "last_assistant_prompt": "원하는 동작을 한 가지씩 명확하게 요청하세요.",
+          "configured_sensors": [
+            "temperature",
+            "voltage"
+          ]
+        },
+        "prediction": {
+          "type": "command",
+          "function": "session_control",
+          "arguments": {
+            "action": "pause"
+          },
+          "reason": null,
+          "question": null
+        },
+        "inference": {
+          "raw_output": "{\"type\":\"command\",\"function\":\"session_control\",\"arguments\":{\"action\":\"pause\"},\"reason\":null,\"question\":null}",
+          "input_tokens": 607,
+          "generated_tokens": 25,
+          "hit_max_new_tokens": false,
+          "text_inference_ms": 1793.152
+        },
+        "error": null
+      }
+    },
+    {
+      "id": 5,
+      "at": 1793173436.6797419,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "interpret",
+        "request_id": "28a2f0cb-8640-4f9d-8db6-af95da6d64ce",
+        "response": {
+          "kind": "confirmation_required",
+          "message": "현재 단계 완료 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요? 직접 작업 완료를 확인한 경우에만 실행하세요.",
+          "code": null,
+          "proposal": {
+            "id": "4ba88642-5841-4d2b-88bf-c35a52369bc3",
+            "command": {
+              "type": "command",
+              "function": "step_control",
+              "arguments": {
+                "action": "complete"
+              },
+              "reason": null,
+              "question": null
+            },
+            "source": "ai",
+            "target_step": {
+              "order": 1,
+              "title": "준비물 확인",
+              "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+              "sensor": null
+            },
+            "message": "현재 단계 완료 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요? 직접 작업 완료를 확인한 경우에만 실행하세요.",
+            "created_at": 1793173436.67974,
+            "expires_at": 1793173496.67974
+          }
+        },
+        "revision": 3
+      }
+    },
+    {
+      "id": 4,
+      "at": 1793173436.678935,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "model_interpretation",
+      "data": {
+        "text": "현재 단계 완료했어",
+        "context": {
+          "selected_procedure": {
+            "id": "gateway_demo_v1",
+            "title": "전자회로 실습 흐름 데모",
+            "version": "demo-v1",
+            "status": "approved",
+            "demo_only": true,
+            "warning": "소프트웨어 테스트용 고정 절차·가짜 센서입니다. 실제 작업 승인이나 안전 검증이 아닙니다."
+          },
+          "session_state": "running",
+          "current_step": {
+            "order": 1,
+            "title": "준비물 확인",
+            "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+            "sensor": null
+          },
+          "last_completed_step": null,
+          "last_assistant_prompt": "원하는 동작을 한 가지씩 명확하게 요청하세요.",
+          "configured_sensors": [
+            "temperature",
+            "voltage"
+          ]
+        },
+        "prediction": {
+          "type": "command",
+          "function": "step_control",
+          "arguments": {
+            "action": "complete"
+          },
+          "reason": null,
+          "question": null
+        },
+        "inference": {
+          "raw_output": "{\"type\":\"command\",\"function\":\"step_control\",\"arguments\":{\"action\":\"complete\"},\"reason\":null,\"question\":null}",
+          "input_tokens": 608,
+          "generated_tokens": 25,
+          "hit_max_new_tokens": false,
+          "text_inference_ms": 1968.14
+        },
+        "error": null
+      }
+    },
+    {
+      "id": 3,
+      "at": 1793173434.7051,
+      "session_id": "a577b0e7-562a-48a7-8e8d-677085991e08",
+      "kind": "decision",
+      "data": {
+        "route": "confirm",
+        "request_id": "687dac35-ad43-4f1e-921c-45dff91294d3",
+        "response": {
+          "kind": "executed",
+          "message": "새 작업 시작 처리했습니다.",
+          "code": null,
+          "action": "start"
+        },
+        "revision": 2
+      }
+    },
+    {
+      "id": 2,
+      "at": 1793173434.7048361,
+      "session_id": null,
+      "kind": "operator_confirmation",
+      "data": {
+        "id": "b339bd70-4224-4870-bf3f-28e355e68fdf",
+        "command": {
+          "type": "command",
+          "function": "session_control",
+          "arguments": {
+            "action": "start"
+          },
+          "reason": null,
+          "question": null
+        },
+        "source": "manual",
+        "target_step": {
+          "order": 1,
+          "title": "준비물 확인",
+          "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+          "sensor": null
+        },
+        "message": "새 작업 시작 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요?",
+        "created_at": 1793173434.700292,
+        "expires_at": 1793173494.700292
+      }
+    },
+    {
+      "id": 1,
+      "at": 1793173434.700296,
+      "session_id": null,
+      "kind": "decision",
+      "data": {
+        "route": "manual",
+        "request_id": "6f174275-7384-4f52-9e7e-7f8aa01acf86",
+        "response": {
+          "kind": "confirmation_required",
+          "message": "새 작업 시작 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요?",
+          "code": null,
+          "proposal": {
+            "id": "b339bd70-4224-4870-bf3f-28e355e68fdf",
+            "command": {
+              "type": "command",
+              "function": "session_control",
+              "arguments": {
+                "action": "start"
+              },
+              "reason": null,
+              "question": null
+            },
+            "source": "manual",
+            "target_step": {
+              "order": 1,
+              "title": "준비물 확인",
+              "guide": "실습 키트와 도구가 준비되었는지 직접 확인하세요.",
+              "sensor": null
+            },
+            "message": "새 작업 시작 — 1단계 ‘준비물 확인’. 실제로 이 동작을 원하나요?",
+            "created_at": 1793173434.700292,
+            "expires_at": 1793173494.700292
+          }
+        },
+        "revision": 1
+      }
+    }
+  ]
+}

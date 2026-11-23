@@ -1,0 +1,173 @@
+{
+  "scope": "Read-only NPU, preinstalled runtime files, container image inventory, and AI filenames in previously unreadable directories.",
+  "npu_version": {
+    "argv": [
+      "cat",
+      "/sys/kernel/debug/rknpu/version"
+    ],
+    "returncode": 0,
+    "stdout": "RKNPU driver: v0.9.8\n",
+    "stderr": ""
+  },
+  "library_owners": {
+    "argv": [
+      "dpkg-query",
+      "-S",
+      "/usr/lib/librkllmrt.so",
+      "/usr/lib/librknnrt.so",
+      "/usr/share/rknn_demo/mobilenet_ssd.rknn"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "dpkg-query: no path found matching pattern /usr/lib/librkllmrt.so\ndpkg-query: no path found matching pattern /usr/lib/librknnrt.so\ndpkg-query: no path found matching pattern /usr/share/rknn_demo/mobilenet_ssd.rknn\n"
+  },
+  "docker_images": {
+    "argv": [
+      "docker",
+      "images",
+      "--format",
+      "{{.Repository}}:{{.Tag}} {{.Size}}"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "docker_containers": {
+    "argv": [
+      "docker",
+      "ps",
+      "-a",
+      "--format",
+      "{{.Names}} {{.Image}} {{.Status}}"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "agent_health": {
+    "argv": [
+      "curl",
+      "--max-time",
+      "5",
+      "-fsS",
+      "http://127.0.0.1:8767/health"
+    ],
+    "returncode": 0,
+    "stdout": "{\"status\":\"ok\",\"service\":\"hands_on_agent_service\",\"proposalOnly\":true,\"actual_llm\":false,\"mode\":\"rules_only\",\"executionPerformed\":false,\"contextAuthority\":\"client_snapshot_unverified\",\"requiresWorkflowValidation\":true}",
+    "stderr": ""
+  },
+  "rknn_demo_directory": {
+    "argv": [
+      "ls",
+      "-lh",
+      "/usr/share/rknn_demo"
+    ],
+    "returncode": 0,
+    "stdout": "total 31M\n-rw-rw-r-- 1 root root 76K May 22 16:55 box_priors.txt\n-rw-rw-r-- 1 root root 665 May 22 16:55 coco_labels_list.txt\n-rw-rw-r-- 1 root root 31M May 22 16:55 mobilenet_ssd.rknn\n",
+    "stderr": ""
+  },
+  "runtime_libraries": {
+    "/usr/lib/librkllmrt.so": {
+      "bytes": 6239192,
+      "sha256": "3cef353105c3bfd31f99c4963fce8498d2fac633d845633c904f523b7c3bcd0a",
+      "version_candidates": [
+        "RKLLM SDK (version: 1.1.4 | target: Linux | build: 062531d3 2024-12-11 16:58:37)",
+        "W rkllm: Warning: Your rknpu driver version is too low, please upgrade to %s.",
+        "I rkllm: rkllm-runtime version: %s, rknpu driver version: %s, platform: %s",
+        "show version and build info",
+        "       --version",
+        "--version",
+        "version: %d (%s)",
+        "build_commit: %s",
+        "JSON schema conversion failed:",
+        "WARNING: JSON schema conversion was incomplete: %s",
+        "general.quantization_version",
+        "general.version",
+        "Warning: The model version is too old, please use the latest toolkit to reconvert the model!",
+        "%s: invalid version number",
+        "%s: GGUFv1 is no longer supported. please use a more up-to-date version",
+        "rknn llm lib version: 2.2.2b1 (be4004f5d2@2024-10-18T11:51:03)",
+        "RKLLM model version is ",
+        ", but current librkllmrt.so is support model version <= ",
+        "Current driver version: %d.%d.%d, recommend to upgrade the driver to the new version: >= %d.%d.%d",
+        "This shared library is not supported on the current platform, hw_version = %d",
+        "RKNN Driver Information, version: %d.%d.%d",
+        "librknnrt version: 2.2.2b1 (be4004f5d2@2024-10-18T11:51:03)",
+        "Mismatch driver version, %s requires driver version >= %d.%d.%d, but you have driver version: %d.%d.%d which is incompatible!",
+        "Illegal core num, rknn model version illegal",
+        "failed to check rknpu hardware version: %#x",
+        "DRM_IOCTL_VERSION: %s",
+        ".gnu.version",
+        ".gnu.version_r"
+      ],
+      "semantic_version_strings": [
+        "0.9.7",
+        "1.1.4",
+        "127.0.0.1"
+      ]
+    },
+    "/usr/lib/librknnrt.so": {
+      "bytes": 7259064,
+      "sha256": "73993ed4b440460825f21611731564503cc1d5a0c123746477da6cd574f34885",
+      "version_candidates": [
+        "librknnrt version: 2.3.0 (c949ad889d@2024-11-07T11:35:33)",
+        "NN Compiler/Model Version is %d.%d.%d now",
+        "rknn_set_input_shape is deprecated next version! please call rknn_set_input_shapes()",
+        "rknn_query, info_len(%d) < sizeof(rknn_sdk_version)(%d)!",
+        "rknn_matmul_create_dynamic_shape, driver version is unknown!",
+        "RKNN model version is ",
+        ", but current librknnrt.so is support model version <= ",
+        "RKNN Model Information, version: %d, toolkit version: %s, target: %s, target platform: %s, framework name: %s, framework layout: %s, model inference type: %s",
+        "RKNN Model version: %d.%d.%d not match with rknn runtime version: %d.%d.%d",
+        "version",
+        "(compiler version: ",
+        "Current driver version: %d.%d.%d, recommend to upgrade the driver to the new version: >= %d.%d.%d",
+        "This shared library is not supported on the current platform, hw_version = %d",
+        "RKNN Driver Information, version: %d.%d.%d",
+        "Mismatch driver version, %s requires driver version >= %d.%d.%d, but you have driver version: %d.%d.%d which is incompatible!",
+        "Illegal core num, rknn model version illegal",
+        "wrong version",
+        "failed to check rknpu hardware version: %#x",
+        "Unsupport LayerNormalization! Please lower the OPSET version of the onnx model to below 16.",
+        "Do not support OpenCL version: ",
+        "Parse device version[",
+        "CL_DEVICE_VERSION",
+        "DRM_IOCTL_VERSION: %s",
+        ".gnu.version",
+        ".gnu.version_r"
+      ],
+      "semantic_version_strings": [
+        "1.2.2b0",
+        "2.0.0b11"
+      ]
+    },
+    "/usr/lib/librknn_api.so": {
+      "bytes": 3569000,
+      "sha256": "0ebc1b408f897863a91a1b9ed60f3838a801386c7b1ef7c54d55ead624cd8347",
+      "version_candidates": [
+        "librknnrt version: 1.4.0 (a10f100eb@2022-09-09T09:07:14)",
+        "NN Compiler/Model Version is %d.%d.%d now",
+        "rknn_query, info_len(%d) < sizeof(rknn_sdk_version)(%d)!",
+        "Invalid RKNN model version ",
+        "RKNN Model Information: version: %d, toolkit version: %s, target: %s, target platform: %s, framework name: %s, framework layout: %s",
+        "RKNN Model version: %d.%d.%d not match with rknn runtime version: %d.%d.%d",
+        "version",
+        "(compiler version: ",
+        "This shared library is for RK356X/RK3588 platforms only!, hw_version = %d",
+        "RKNN Driver Information: version: %d.%d.%d",
+        "Mismatch driver version, %s requires driver version >= %d.%d.%d, but you have driver version: %d.%d.%d which is incompatible!",
+        "Current driver version: %d.%d.%d, recommend to upgrade the driver to the new version: >= %d.%d.%d",
+        "wrong version",
+        "failed to check rknpu hardware version: %#x",
+        "Illegal core num, rknn model version illegal",
+        "DRM_IOCTL_VERSION: %s",
+        ".gnu.version",
+        ".gnu.version_r"
+      ],
+      "semantic_version_strings": [
+        "1.2.2b0"
+      ]
+    }
+  },
+  "privileged_ai_filename_matches": []
+}

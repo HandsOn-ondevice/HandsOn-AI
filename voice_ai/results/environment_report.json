@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-10-15T06:09:41.153294+00:00",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.14",
+    "python_executable": "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "packages": {
+    "sherpa_onnx": false,
+    "onnxruntime": false,
+    "torch": false,
+    "transformers": false,
+    "fastapi": false,
+    "uvicorn": false
+  },
+  "commands": {
+    "docker": true,
+    "ffmpeg": false,
+    "cmake": false,
+    "ollama": false
+  },
+  "model_files_in_project_models": [],
+  "maum_sample_code_provided": false,
+  "components": {
+    "stt": {
+      "actual_inference": "not_tested",
+      "blocked_by": [
+        "마음AI 배포 음성 모델 미확보",
+        "현재 Python에 sherpa_onnx 미설치"
+      ]
+    },
+    "llm": {
+      "actual_inference": "not_tested",
+      "blocked_by": [
+        "마음AI 예제 서버 및 학습 모델 미확보",
+        "현재 PC는 RK3588 NPU 장치가 아님"
+      ]
+    },
+    "tts": {
+      "actual_inference": "not_tested",
+      "blocked_by": [
+        "배포 TTS 모델 및 화자 설정 미확보",
+        "현재 Python에 sherpa_onnx 미설치"
+      ]
+    }
+  },
+  "available_now": [
+    "표준 라이브러리 HTTP 모의 서버",
+    "고정 평가 텍스트",
+    "규칙 기반 명령 해석 비교군",
+    "브라우저 녹음과 수동 텍스트 입력",
+    "모의 응답과 세션 상태 연결"
+  ]
+}

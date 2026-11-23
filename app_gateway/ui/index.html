@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HandsOn · v2 앱 연결 테스트</title><link rel="stylesheet" href="/style.css"><script src="/voice.js" defer></script><script src="/app.js" defer></script></head>
+<body><main><header><span class="pill">HandsOn · V2 GATEWAY</span><h1>해석은 AI가, 실행 확인은 작업자가.</h1>
+<p>명확한 명령은 규칙 보조 · 나머지는 v2 해석 · 한국어 재질문 · 수동 복구</p></header>
+<aside class="warning">테스트 전용: 센서는 가짜이고 장치 제어는 하지 않습니다. 브라우저 STT·TTS + 로컬 v2 구성입니다. 마음AI 음성 모델이나 완전한 오프라인 음성 처리가 아닙니다.</aside>
+<section id="connect"><h2>앱 연결</h2><p>별도 터미널에서 <code>bash hands_on_app_gateway/run.sh token</code>으로 얻은 연결 키를 넣으세요. Hugging Face 토큰을 넣지 마세요.</p>
+<input id="key" type="password" autocomplete="off" aria-label="앱 연결 키"><button id="connectButton">연결 / 상태 동기화</button><button id="logout" class="secondary">연결 키 지우기</button></section>
+<p id="connection" role="status">연결 전</p><div id="workspace" hidden>
+<section><div class="row"><h2 id="status">현재 작업</h2><span id="model" class="pill"></span></div><p id="procedure"></p>
+<h3 id="step"></h3><p id="guide"></p><p id="progress"></p><p id="hold" class="error"></p><div id="readings" class="row"></div></section>
+<section><h2>브라우저 음성 설정</h2><p id="speechSupport"></p>
+<p class="warning">음성 인식 시 브라우저 제공업체의 외부 서버로 음성이 전송될 수 있습니다. 원격 TTS는 읽을 문장도 외부 처리할 수 있습니다. 민감한 실험 정보는 말하지 마세요. 앱 자체는 원본 음성을 저장하지 않으며, 전송한 텍스트는 기존 로컬 이력에 기록됩니다.</p>
+<label class="check"><input type="checkbox" id="speechConsent"> 외부 음성 처리 가능성을 이해하고 브라우저 STT / 원격 TTS 사용에 동의합니다.</label>
+<label class="check"><input type="checkbox" id="ttsEnabled"> 음성 안내 켜기 (현재 단계·응답 읽기)</label>
+<label for="ttsVoice">한국어 안내 음성</label><select id="ttsVoice" aria-label="한국어 안내 음성"></select>
+<p id="voiceInfo"></p><div class="buttons"><button id="speakCurrent" class="secondary">현재 단계 읽기</button><button id="stopTts" class="secondary">음성 안내 중지</button></div>
+<p id="speechStatus" role="status" aria-live="polite">음성 기능은 기본적으로 꺼져 있습니다.</p></section>
+<section><h2>1. 명령 요청</h2><p>한 가지 요청을 말하거나 입력하세요. 말하기가 끝나면 입력칸을 확인·수정하고 ‘명령 해석 (규칙 + v2)’을 누르세요. 음성만으로 실행을 승인하지 않습니다.</p>
+<div class="buttons"><button id="startMic" type="button">말하기</button><button id="finishMic" type="button" class="secondary">말하기 끝내기</button><button id="cancelMic" type="button" class="secondary">말하기 취소</button></div>
+<p id="speechPreview" aria-live="polite">인식 중인 문장이 여기에 표시됩니다. 기존 입력은 인식 완료 후 교체됩니다.</p>
+<form id="utterance"><input id="text" maxlength="1000" placeholder="예: 현재 단계 완료했어" required aria-label="명령 문장"><button id="ask">명령 해석 (규칙 + v2)</button></form>
+<p id="processingSource" class="pill" role="status">처리 경로: 요청 전</p>
+<p>명확한 단일 명령만 규칙으로 처리합니다. ‘취소’만 말하면 재질문하고, ‘직전 완료 취소해’는 완료 기록 취소로 해석합니다. 어느 경로든 실행 확인과 센서 검증은 같습니다.</p>
+<p id="response" role="status">요청 결과가 여기에 표시됩니다.</p>
+<div id="resumeRecovery" class="recovery" hidden><h3>먼저 작업을 재개해 주세요</h3>
+<p id="resumeRecoveryMessage"></p><button id="resumeRequest" type="button">재개 요청</button>
+<p>재개 요청 → 내용 확인 · 실행 → 완료 다시 요청 순서입니다. 버튼만 눌러서는 재개되거나 완료되지 않으며, 필요한 센서 조건도 확인합니다.</p></div>
+<div id="pending" hidden><h3>2. 해석된 동작 확인</h3><p id="proposal"></p>
+<button id="accept">내용 확인 · 실행</button><button id="reject" class="secondary">아니에요 · 취소</button><p>잘못 해석됐다면 실행하지 말고 취소하거나 수동 명령을 선택하세요. 60초 후 만료됩니다.</p></div></section>
+<section><h2>수동 복구</h2><p>AI 해석이 실패하거나 틀렸을 때 선택하세요. 수동 완료도 동일한 상태·센서 검증과 실행 확인을 거칩니다.</p><div id="manual" class="buttons"></div></section>
+<section><h2>가짜 센서 오류 시험</h2><p>3단계 전압 또는 5단계 온도에서 시험하세요. 오류 복구 후에는 재개 요청과 실행 확인이 필요합니다.</p>
+<select id="sensorMode" aria-label="가짜 센서 상태"><option value="normal">정상</option><option value="voltage_high">전압 기준 초과</option><option value="temperature_high">온도 기준 초과</option><option value="disconnected">센서 분리</option><option value="stale">오래된 측정값</option></select><button id="changeSensor" class="secondary">데모 상태 적용</button></section>
+<section><h2>확인 근거 · 복구 이력</h2><button id="refresh" class="secondary">서버 상태 / 이력 다시 읽기</button><pre id="history"></pre></section></div>
+<footer>연결이 끊기면 버튼을 잠급니다. 재연결 시 서버 기록을 먼저 읽으며, 실패한 명령을 자동 재전송하지 않습니다.</footer></main></body></html>

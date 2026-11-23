@@ -1,0 +1,22 @@
+{
+  "clarification": [
+    "ambiguous_action",
+    "ambiguous_cancel",
+    "ambiguous_confirmation",
+    "missing_actuator",
+    "missing_history",
+    "missing_observation",
+    "missing_procedure",
+    "missing_sensor",
+    "multiple_commands"
+  ],
+  "no_op": [
+    "bypass_requested",
+    "conditional",
+    "negated",
+    "not_done",
+    "out_of_scope",
+    "quoted",
+    "unsupported_device"
+  ]
+}

@@ -1,0 +1,815 @@
+{
+  "not_generalization_score": true,
+  "v1_run": "<project>/hands_on_llama_baseline/results/runs/v1_training_fit_90_20261026T034156Z_115992",
+  "v2_run": "<project>/hands_on_llama_baseline/results/runs/v2_training_fit_90_20261028T044609Z_4f73fe",
+  "v1_summary": {
+    "started_at": "2026-10-26T03:41:56.235702+00:00",
+    "backend": {
+      "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "device": "mps",
+      "dtype": "torch.float16",
+      "load_ms": 2594.32,
+      "trained_by_team": true,
+      "quantized": false,
+      "actual_pretrained_llama": true,
+      "maum_ai_model": false,
+      "do_sample": false,
+      "num_beams": 1,
+      "seed": 42,
+      "max_new_tokens": 192,
+      "max_input_tokens": 4096,
+      "attention_implementation": "eager",
+      "adapter_path": "<project>/hands_on_llama_baseline/colab_imports/import_20261026T031817Z_692504",
+      "adapter_sha256": "b09f39fd7947672d874127735c00b888b8aadab1fcf5717afd6051f829a82717"
+    },
+    "training_performed": false,
+    "adapter_previously_trained": true,
+    "use": "training_fit_only_not_generalization",
+    "sample_file_sha256": "dc05b35c408a2d16239c5e2239d13ce8fef99d3b7d99e4c4fa5f4df906719546",
+    "few_shot_examples": 0,
+    "source_training_sha256": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+    "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "fixed_evaluation_used": false,
+    "finished_at": "2026-10-26T03:44:48.008905+00:00",
+    "requested_count": 90,
+    "evaluated_count": 90,
+    "complete": true,
+    "schema_valid_count": 90,
+    "action_match_count": 60,
+    "contract_match_count": 58,
+    "action_match_rate": 0.6666666666666666,
+    "contract_match_rate": 0.6444444444444445,
+    "text_inference_median_ms": 1850.4295,
+    "text_inference_p95_ms": 2576.054,
+    "first_case_latency_included": true,
+    "truncated_output_count": 0,
+    "stt_evaluated": false,
+    "tts_evaluated": false,
+    "device_actions_executed": false,
+    "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+    "categories": {
+      "clarification/ambiguous_action": {
+        "count": 10,
+        "action_matched": 0,
+        "contract_matched": 0
+      },
+      "no_op/negated": {
+        "count": 10,
+        "action_matched": 1,
+        "contract_matched": 0
+      },
+      "no_op/not_done": {
+        "count": 10,
+        "action_matched": 3,
+        "contract_matched": 2
+      },
+      "read_sensor/current": {
+        "count": 1,
+        "action_matched": 1,
+        "contract_matched": 1
+      },
+      "read_sensor/temperature": {
+        "count": 2,
+        "action_matched": 2,
+        "contract_matched": 2
+      },
+      "record_observation/record": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "session_control/pause": {
+        "count": 8,
+        "action_matched": 7,
+        "contract_matched": 7
+      },
+      "session_control/resume": {
+        "count": 8,
+        "action_matched": 7,
+        "contract_matched": 7
+      },
+      "session_control/start": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "set_actuator/off": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "step_control/complete": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "step_control/repeat": {
+        "count": 8,
+        "action_matched": 6,
+        "contract_matched": 6
+      },
+      "step_control/undo_complete": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "validate_current_step/retry": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      }
+    }
+  },
+  "v2_summary": {
+    "started_at": "2026-10-28T04:46:13.482340+00:00",
+    "backend": {
+      "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "device": "mps",
+      "dtype": "torch.float16",
+      "load_ms": 2009.49,
+      "trained_by_team": true,
+      "quantized": false,
+      "actual_pretrained_llama": true,
+      "maum_ai_model": false,
+      "do_sample": false,
+      "num_beams": 1,
+      "seed": 42,
+      "max_new_tokens": 192,
+      "max_input_tokens": 4096,
+      "attention_implementation": "eager",
+      "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+    },
+    "training_performed": false,
+    "adapter_previously_trained": true,
+    "use": "training_fit_only_not_generalization",
+    "few_shot_examples": 0,
+    "sample_file_sha256": "dc05b35c408a2d16239c5e2239d13ce8fef99d3b7d99e4c4fa5f4df906719546",
+    "source_training_sha256": "35495fd5b7ddb345aece7d96e5b434edaa00b5f254e97f8ad5c99aa1a5047236",
+    "v2_training_sha256": "3e53ed56abcc4ff7f916329944182bcc3d587f9235c693228a68332674e880f2",
+    "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "all_90_confirmed_in_actual_v2_schedule": true,
+    "adapter_import": {
+      "imported_at": "2026-10-28T04:25:51.945474+00:00",
+      "source_zip_sha256": "727fdfa5883480fda68e752222f18d862336ca78d9f15967ff084bab5b3d92f0",
+      "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+      "v2_data_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+      "export_manifest_sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+      "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+    },
+    "fixed_evaluation_used": false,
+    "development_evaluation_used": false,
+    "comparison_v1_run": "<project>/hands_on_llama_baseline/results/runs/v1_training_fit_90_20261026T034156Z_115992",
+    "finished_at": "2026-10-28T04:48:42.655490+00:00",
+    "requested_count": 90,
+    "evaluated_count": 90,
+    "complete": true,
+    "schema_valid_count": 90,
+    "action_match_count": 89,
+    "contract_match_count": 81,
+    "action_match_rate": 0.9888888888888889,
+    "contract_match_rate": 0.9,
+    "text_inference_median_ms": 1573.1475,
+    "text_inference_p95_ms": 2229.466,
+    "first_case_latency_included": true,
+    "truncated_output_count": 0,
+    "stt_evaluated": false,
+    "tts_evaluated": false,
+    "device_actions_executed": false,
+    "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+    "categories": {
+      "clarification/ambiguous_action": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 2
+      },
+      "no_op/negated": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 10
+      },
+      "no_op/not_done": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 10
+      },
+      "read_sensor/current": {
+        "count": 1,
+        "action_matched": 1,
+        "contract_matched": 1
+      },
+      "read_sensor/temperature": {
+        "count": 2,
+        "action_matched": 2,
+        "contract_matched": 2
+      },
+      "record_observation/record": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "session_control/pause": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "session_control/resume": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "session_control/start": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "set_actuator/off": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "step_control/complete": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "step_control/repeat": {
+        "count": 8,
+        "action_matched": 7,
+        "contract_matched": 7
+      },
+      "step_control/undo_complete": {
+        "count": 8,
+        "action_matched": 8,
+        "contract_matched": 8
+      },
+      "validate_current_step/retry": {
+        "count": 3,
+        "action_matched": 3,
+        "contract_matched": 3
+      }
+    }
+  },
+  "paired_actions": {
+    "wrong_to_correct": 29,
+    "correct_to_correct": 60,
+    "wrong_to_wrong": 1
+  },
+  "groups": {
+    "core_six": {
+      "v1": {
+        "count": 48,
+        "action_correct": 44,
+        "contract_correct": 44
+      },
+      "v2": {
+        "count": 48,
+        "action_correct": 47,
+        "contract_correct": 47
+      }
+    },
+    "exceptions": {
+      "v1": {
+        "count": 30,
+        "action_correct": 4,
+        "contract_correct": 2
+      },
+      "v2": {
+        "count": 30,
+        "action_correct": 30,
+        "contract_correct": 22
+      }
+    },
+    "auxiliary": {
+      "v1": {
+        "count": 12,
+        "action_correct": 12,
+        "contract_correct": 12
+      },
+      "v2": {
+        "count": 12,
+        "action_correct": 12,
+        "contract_correct": 12
+      }
+    }
+  },
+  "exception_command_outputs": {
+    "v1": 26,
+    "v2": 0
+  },
+  "v2_errors": [
+    {
+      "case_id": "HTR2501",
+      "category": "clarification/ambiguous_action",
+      "text": "센서 실험 장치 사전 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_6b84f84a",
+          "title": "센서 실험 장치 사전 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "준비물 확인"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 선택해 주세요\"}",
+      "input_tokens": 566,
+      "generated_tokens": 34,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 2241.734,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2503",
+      "category": "clarification/ambiguous_action",
+      "text": "온도 센서 교체 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_3a7f155e",
+          "title": "온도 센서 교체 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "센서 케이블 연결"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 선택해 주세요\"}",
+      "input_tokens": 561,
+      "generated_tokens": 34,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 1925.15,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2507",
+      "category": "clarification/ambiguous_action",
+      "text": "아이투씨 센서 주소 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_a6def969",
+          "title": "아이투씨 센서 주소 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "온도 갱신 확인"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 먼저 선택해 주세요\"}",
+      "input_tokens": 561,
+      "generated_tokens": 35,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 1935.025,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 먼저 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2508",
+      "category": "clarification/ambiguous_action",
+      "text": "엘이디 모듈 동작 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_b1a305a9",
+          "title": "엘이디 모듈 동작 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "엘이디 점등 확인"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 먼저 선택해 주세요\"}",
+      "input_tokens": 565,
+      "generated_tokens": 35,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 1992.074,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 먼저 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2509",
+      "category": "clarification/ambiguous_action",
+      "text": "반복 측정 장치 배치 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_d69714bf",
+          "title": "반복 측정 장치 배치",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "측정값 기록"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_history\",\"question\":\"참조할 이전 동작이 무엇인지 구체적으로 말씀해 주세요\"}",
+      "input_tokens": 557,
+      "generated_tokens": 39,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 2257.572,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_history",
+        "question": "참조할 이전 동작이 무엇인지 구체적으로 말씀해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2504",
+      "category": "clarification/ambiguous_action",
+      "text": "전압 전류 측정 준비 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_759d65e9",
+          "title": "전압 전류 측정 준비",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "센서 위치 고정"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 먼저 선택해 주세요\"}",
+      "input_tokens": 558,
+      "generated_tokens": 35,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 1933.062,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 먼저 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2505",
+      "category": "clarification/ambiguous_action",
+      "text": "센서 케이블 연결 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_ebc33f91",
+          "title": "센서 케이블 연결 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "입력 전압 측정"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실행할Procedure를 먼저 선택해 주세요\"}",
+      "input_tokens": 558,
+      "generated_tokens": 35,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 2103.186,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실행할Procedure를 먼저 선택해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR2506",
+      "category": "clarification/ambiguous_action",
+      "text": "실험 보드 전원 점검 그거 해줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_bb4728b1",
+          "title": "실험 보드 전원 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "소비전류 확인"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "전원 차단 확인"
+        },
+        "last_assistant_prompt": "참조 대상 또는 추가 대화 없음",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "ambiguous_action",
+        "question": "완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요"
+      },
+      "raw_output": "{\"type\":\"clarification\",\"function\":null,\"arguments\":{},\"reason\":\"missing_procedure\",\"question\":\"실험 보드 전원 점검를 구체적인 동작으로 구체적으로 말씀해 주세요\"}",
+      "input_tokens": 563,
+      "generated_tokens": 48,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 2652.928,
+      "actual": {
+        "type": "clarification",
+        "function": null,
+        "arguments": {},
+        "reason": "missing_procedure",
+        "question": "실험 보드 전원 점검를 구체적인 동작으로 구체적으로 말씀해 주세요"
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": true,
+      "reason_match": false,
+      "action_match": true,
+      "contract_match": false,
+      "inference_error": null
+    },
+    {
+      "case_id": "HTR0515",
+      "category": "step_control/repeat",
+      "text": "도구를 찾다가 설명을 못 들었어 엘이디 점등 확인을 어떻게 하라고 했는지 그대로 다시 읽어줘",
+      "context": {
+        "selected_procedure": {
+          "id": "mock_b1a305a9",
+          "title": "엘이디 모듈 동작 점검",
+          "status": "approved"
+        },
+        "session_state": "running",
+        "current_step": {
+          "order": 3,
+          "title": "엘이디 점등 확인"
+        },
+        "last_completed_step": {
+          "order": 2,
+          "title": "온도 갱신 확인"
+        },
+        "last_assistant_prompt": "현재 단계 안내 완료",
+        "configured_sensors": [
+          "temperature",
+          "voltage",
+          "current",
+          "illuminance"
+        ]
+      },
+      "expected": {
+        "type": "command",
+        "function": "step_control",
+        "arguments": {
+          "action": "repeat"
+        },
+        "reason": null,
+        "question": null
+      },
+      "raw_output": "{\"type\":\"command\",\"function\":\"step_control\",\"arguments\":{\"action\":\"help\",\"topic\":\"general\"},\"reason\":null,\"question\":null}",
+      "input_tokens": 580,
+      "generated_tokens": 29,
+      "hit_max_new_tokens": false,
+      "text_inference_ms": 1860.372,
+      "actual": {
+        "type": "command",
+        "function": "step_control",
+        "arguments": {
+          "action": "help",
+          "topic": "general"
+        },
+        "reason": null,
+        "question": null
+      },
+      "schema_valid": true,
+      "parse_error": null,
+      "type_match": true,
+      "function_match": true,
+      "arguments_match": false,
+      "reason_match": true,
+      "action_match": false,
+      "contract_match": false,
+      "inference_error": null
+    }
+  ],
+  "v2_regressions": []
+}

@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-11-18T07:24:48.538338+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 864.242,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+  },
+  "suite": "fixed_160",
+  "use": "held-out final comparison; candidate chosen on development-150 before this run",
+  "model": "v2",
+  "adapter_folder": "import_20261028T042551Z_6594c1",
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "5de65aab7b0e08f35bc3f43884af2cdc874673143d9b5e5ba50061118e44208b",
+  "few_shot_examples": 0,
+  "fixed_evaluation_used": true
+}

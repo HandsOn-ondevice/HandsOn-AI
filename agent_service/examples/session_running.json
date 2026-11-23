@@ -1,0 +1,107 @@
+{
+  "sessionId": "session-fixture",
+  "operatorId": "researcher-fixture",
+  "source": "mock",
+  "phase": "running",
+  "revision": 8,
+  "createdAt": "2026-11-09T10:00:00+09:00",
+  "updatedAt": "2026-11-09T10:00:00+09:00",
+  "checks": [],
+  "evidence": [],
+  "events": [],
+  "deviceChecks": [],
+  "procedure": {
+    "procedureId": "mock-led-output",
+    "version": "1.2",
+    "approval": "approved",
+    "title": "LED 특성 측정",
+    "deviceId": "LED-M03",
+    "preparation": [
+      {
+        "id": "materials",
+        "title": "필수 준비물 확인",
+        "guidance": "실습 준비물을 확인해 주세요.",
+        "owner": "operator"
+      }
+    ],
+    "execution": {
+      "provenance": "mock-draft",
+      "profileVersion": "led-draft-1",
+      "settlingSeconds": 5,
+      "conditions": [
+        {
+          "id": "output-50",
+          "label": "50%",
+          "repetitions": 3
+        }
+      ]
+    },
+    "deviceCheck": {
+      "deviceId": "mock-orange-pi-5-plus",
+      "title": "Orange Pi 5+",
+      "sensors": [
+        {
+          "sensorId": "ina219",
+          "required": true,
+          "metrics": [
+            {
+              "id": "voltage",
+              "label": "전압",
+              "unit": "V"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "execution": {
+    "cursor": {
+      "cursorId": "cursor-50-2",
+      "stepId": "measure:output-50",
+      "conditionId": "output-50",
+      "trialIndex": 2
+    },
+    "attempts": [
+      {
+        "attemptId": "attempt-50-2",
+        "cursor": {
+          "cursorId": "cursor-50-2",
+          "stepId": "measure:output-50",
+          "conditionId": "output-50",
+          "trialIndex": 2
+        },
+        "status": "ready",
+        "requestedAt": "2026-11-09T10:00:00+09:00",
+        "report": {
+          "attemptId": "attempt-50-2",
+          "cursorId": "cursor-50-2",
+          "source": "mock",
+          "stability": "stable",
+          "diagnostics": {
+            "source": "mock",
+            "deviceId": "mock-orange-pi-5-plus",
+            "connection": "connected",
+            "checkedAt": "2026-11-09T10:00:00+09:00",
+            "sensors": [
+              {
+                "sensorId": "ina219",
+                "status": "passed",
+                "checkedAt": "2026-11-09T10:00:00+09:00",
+                "readings": [
+                  {
+                    "metricId": "voltage",
+                    "value": 5.01,
+                    "unit": "V",
+                    "observedAt": "2026-11-09T10:00:00+09:00",
+                    "source": "mock"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "pendingVoice": null
+  }
+}

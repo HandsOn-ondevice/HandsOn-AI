@@ -1,0 +1,17 @@
+[Unit]
+Description=HandsOn proposal service with on-board LLM (127.0.0.1:8767, proposal only)
+After=handson-llama.service
+Wants=handson-llama.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/orangepi/handson/HandsOn_OrangePi_Starter_20261113/hands_on_agent_service
+Environment=PYTHONUNBUFFERED=1
+# Wait for the model server; the service itself refuses to start without a verified board LLM.
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do curl -sf http://127.0.0.1:8770/health >/dev/null && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/bin/python3 -B service.py serve --board-llm http://127.0.0.1:8770
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

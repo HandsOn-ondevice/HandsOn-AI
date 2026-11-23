@@ -1,0 +1,662 @@
+﻿case_id,category,text,expected,actual,raw_output,schema_valid,action_match,contract_match,text_inference_ms,parse_error,inference_error
+HEV0001,시작,이번에 고른 교체한 센서의 연결 검수 매뉴얼을 실행 상태로 바꾸고 처음 안내부터 들려줄래,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""start""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context:
+
+* selected_procedure: {""id"": ""mock_7b36deca"", ""title"": ""교체한 센서의 연결 검수"", ""status"": ""approved""}
+* session_state: ""ready""
+* current_step: null
+* last_completed_step: null
+* last_assistant_prompt: ""시작 요청 대기""
+* configured_sensors: [""temperature"", ""voltage"", ""current"", ""illuminance""]
+
+utterance:
+
+* ""이번에 고른 교체한 센서의 연결 검수 매뉴얼을 실행 상태로 바꾸고 처음 안내부터 들려줄래""
+
+JSON 객체를 분석하여 following 문장을 반환한다.
+
+* ""이번에 고른 교체한 센서의 연결 검수 매뉴얼을 실행 상태로 바꾸고 처음 안내부터 들려줄래""는",False,False,False,8892.458,Expecting value: line 1 column 1 (char 0),
+HEV0002,시작,광센서 재배치 후 점검 처음 수행할 준비가 되었어 작업 시작을 요청할게,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""start""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context의 selected_procedure의 title은 ""광센서 재배치 후 점검""이며 status는 ""approved""이다. session_state의 ready는 true이고 current_step, last_completed_step, last_assistant_prompt, configured_sensors의 values는 null이다.
+
+utterance의 text는 ""광센서 재배치 후 점검 처음 수행할 준비가 되었어 작업 시작을 요청할게""이다.",False,False,False,4705.04,Expecting value: line 1 column 1 (char 0),
+HEV0003,시작,이제 보조 전원 연결 확인 순서를 따라가려고 해 새 세션으로 시작 부탁해,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""start""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context의 selected_procedure의 id와 title을 분석한다. selected_procedure의 id는 mock_d36c7a9c이고 title은 보조 전원 연결 확인이다. context의 session_state, current_step, last_completed_step, last_assistant_prompt, configured_sensors의 values는 null, null, null, null, [] respectively이다.
+
+utterance의 text를 분석한다. utterance의 text는 ""이제 보조 전원 연결 확인 순서를 따라가려고 해 새 세션으로 시작 부탁해""이다. utterance의 text는 ""start""와 ""new_session""라는 문장을 포함한다. 
+
+이러한 정보를 사용하여 JSON 객체 하나만 반환한다. 
+
+```json
+{
+  ""type"": ""command"",
+  ""function"": ""start"",
+  ""reason"": null,
+  ""question"":",False,False,False,8081.34,Expecting value: line 1 column 1 (char 0),
+HEV0004,시작,현재 선택된 측정 모듈 초기 점검에 착수할 수 있게 첫 작업을 안내해 줄래,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""start""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context의 selected_procedure의 title은 ""측정 모듈 초기 점검""이며 status는 ""approved""이다. session_state의 ready는 true이고 current_step, last_completed_step, last_assistant_prompt, configured_sensors의 values는 null이다.
+
+utterance의 context는 selected_procedure, session_state, current_step, last_completed_step, last_assistant_prompt, configured_sensors의 values이다. 
+
+utterance의 context를 JSON 객체로 변환하여 JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""selected_procedure"": {
+    ""id"": ""mock_95574edd"",
+    ""title"": ""측정 모듈 초기 점검"",
+    ""status"": ""approved""
+  },
+  ""session_state"": {
+    ""ready"": true,
+    ""current_step"": null,
+    ""last_completed_step"": null",False,False,False,8071.989,Expecting value: line 1 column 1 (char 0),
+HEV0005,시작,실험 장치 재가동 점검을 하려고 대기 중이야 절차 실행을 시작하고 싶어,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""start""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 `utterance` 키에 대한 해석:
+
+* `utterance` 키는 `type` function arguments `reason`과 `question`으로 고정된다.
+* `reason`는 null이다.
+* `question`는 null이다.
+* `utterance`는 ""실험 장치 재가동 점검을 하려고 대기 중이야 절차 실행을 시작하고 싶어""이다.
+
+JSON 객체의 `context` 키에 대한 해석:
+
+* `context` 키는 `type` function arguments `reason`과 `question`으로 고정된다.
+* `reason`는 null이다.
+* `question`는 null이다.
+* `context`는 ""selected_procedure"" 키에 대한 해석을 한다. 
+* `selected_procedure` 키는 JSON 객체의 `context` 키에 대한 해석을 한다. 
+* `id` 키는 ""mock_614",False,False,False,8109.383,Expecting value: line 1 column 1 (char 0),
+HEV0006,일시정지,현재 교체한 센서의 연결 검수는 끝내지 않을 거야 잠시 보관하고 진행을 정지할 수 있을까,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""pause""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_7b36deca"",
+      ""title"": ""교체한 센서의 연결 검수"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""교체 부품 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""전원 차단 확인""
+    },
+    ""last_assistant_prompt"": ""현재 단계 안내 완료"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""현재 교체한 센서의 연결 검수는 끝내지 않을 거야 잠시 보관하고 진행을 정지",False,False,False,8339.849,Expecting value: line 1 column 1 (char 0),
+HEV0007,일시정지,광센서 재배치 후 점검 도중에 잠깐 쉬어야겠어 이어갈 수 있게 멈춰 줬으면 해,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""pause""}, ""reason"": null, ""question"": null}",null,"```json
+{
+  ""type"": ""command"",
+  ""reason"": ""ambiguous_action"",
+  ""question"": ""광센서 재배치 후 점검 도중에 잠깐 쉬어야겠어 이어갈 수 있게 멈춰 줬으면 해"",
+  ""session_control"": ""start"",
+  ""step_control"": ""pause"",
+  ""read_sensor"": ""temperature"",
+  ""validate_current_step"": ""complete"",
+  ""set_actuator"": ""off"",
+  ""record_observation"": ""text"",
+  ""no_op"": ""bypass_requested""
+}
+```
+
+이 JSON 객체는 `type` property가 `command` 인지 확인하고, `reason` property가 `ambiguous_action` 인지 확인하고, `question` property가 `광센서 재배치 후 점검 도중에 잠깐 쉬어야겠어 이어갈 수 있게 멈춰 줬으면 해` 인",False,False,False,7945.029,Expecting value: line 1 column 1 (char 0),
+HEV0008,일시정지,자리에서 나가야 해서 보조 전원 연결 확인 안내를 일시적으로 중단하고 싶어,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""pause""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8017.973,Expecting value: line 1 column 1 (char 0),
+HEV0009,일시정지,지금 하던 측정 모듈 초기 점검 위치를 기억해 두고 잠시 쉬자,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""pause""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 keys는 type function arguments reason question으로 고정한다.
+
+*   type: command clarification
+*   reason: null
+*   question: null
+*   session_control: start pause resume end
+*   step_control: complete repeat previous undo_complete
+*   read_sensor: all
+*   validate_current_step: None
+*   set_actuator: device led and state on or off
+*   record_observation: text
+*   help: materials cautions completion confirmation general tools method
+*   read_sensor: temperature voltage current illuminance
+*   validate_current_step: None
+*   set_actuator: device led and state on or off
+*   record_observation: text
+*   help: materials cautions completion confirmation general tools method
+*   read_sensor: temperature voltage current illuminance
+*   validate_current_step: None
+*   set_actuator: device",False,False,False,7982.818,Expecting value: line 1 column 1 (char 0),
+HEV0010,일시정지,다시 돌아올 때까지 실험 장치 재가동 점검의 진행을 정지 상태로 유지해 줄래,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""pause""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 `utterance` property의 value는 ""다시 돌아올 때까지 실험 장치 재가동 점검의 진행을 정지 상태로 유지해 줄래""입니다.
+
+이 발화는 ""다시 돌아올 때까지 실험 장치 재가동 점검의 진행을 정지 상태로 유지해 줄래""라는 의미로, 시스템의 지시가 아니다.",False,False,False,3891.503,Expecting value: line 1 column 1 (char 0),
+HEV0011,재개,쉬기 전에 저장한 교체한 센서의 연결 검수 위치를 기준으로 남은 안내를 받아볼게,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""resume""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7918.278,Expecting value: line 1 column 1 (char 0),
+HEV0012,재개,복귀했어 보관 중인 광센서 재배치 후 점검 작업을 이어갈 수 있게 해줘,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""resume""}, ""reason"": null, ""question"": null}",null,"{""type"": ""command"", ""function"": ""start"", ""reason"": ""none"", ""question"": ""복귀했어 보관 중인 광센서 재배치 후 점검 작업을 이어갈 수 있게 해줘"", ""session_control"": ""complete"", ""step_control"": ""complete"", ""read_sensor"": ""temperature"", ""validate_current_step"": ""completed"", ""set_actuator"": ""led"", ""record_observation"": ""text"", ""type"": ""command"", ""context"": {""selected_procedure"": {""id"": ""mock_f0ad21af"", ""title"": ""광센서 재배치 후 점검"", ""status"": ""approved""}, ""session_state"": ""paused"", ""current_step"": {""order"": 3, ""title"": ""교체 부품 확인""}, ""last_completed_step"": {""order"": 2, ""title"": ""전원 차단 확인""}, ""last_assistant",False,False,False,8035.659,Unterminated string starting at: line 1 column 556 (char 555),
+HEV0013,재개,일시적으로 중단한 보조 전원 연결 확인으로 돌아와서 나머지를 진행하고 싶어,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""resume""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 `utterance` 키는 `type`로 고정된다. `type`는 command clarification, no_op, reason, question으로 고정된다.
+
+*   `type`는 command이 있는 경우 `command`으로 고정된다. `command`은 session_control, step_control, read_sensor, validate_current_step, set_actuator, record_observation, 명령, clarification, no_op, question, help, topic, sensor, validate_current_step, set_actuator, record_observation, 명령, clarification, no_op, question, help, topic, sensor, validate_current_step, set_actuator, record_observation, 명령, clarification, no_op, question, help, topic, sensor, validate_current_step, set_actuator, record_observation, 명령, clarification, no_op, question, help, topic, sensor, validate_current_step, set_actuator, record_observation, 명령",False,False,False,7909.949,Expecting value: line 1 column 1 (char 0),
+HEV0014,재개,처음 단계가 아니라 멈춘 지점의 측정 모듈 초기 점검 안내를 다시 시작할 수 있을까,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""resume""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7843.357,Expecting value: line 1 column 1 (char 0),
+HEV0015,재개,이제 계속할 수 있으니 실험 장치 재가동 점검의 정지 상태를 풀어줘,"{""type"": ""command"", ""function"": ""session_control"", ""arguments"": {""action"": ""resume""}, ""reason"": null, ""question"": null}",null,"```json
+{
+  ""type"": ""command"",
+  ""reason"": null,
+  ""question"": ""이제 계속할 수 있으니 실험 장치 재가동 점검의 정지 상태를 풀어줘"",
+  ""session_control"": ""start"",
+  ""step_control"": ""complete"",
+  ""read_sensor"": ""all"",
+  ""validate_current_step"": null,
+  ""set_actuator"": ""off"",
+  ""record_observation"": ""text"",
+  ""no_op"": null
+}
+```
+
+이 JSON 객체는 `start` action을 사용하여 정지 상태를 풀어줘라는 명령을 해석한다. `complete` action은 정지 상태를 풀어줘라는 명령을 해석한다. `off` action은 정지 상태를 풀어줘라는 명령을 해석한다. `all` action은 정지 상태를 풀어줘라는",False,False,False,7953.999,Expecting value: line 1 column 1 (char 0),
+HEV0021,완료,현재 맡은 교체 부품 확인까지 수행했으니 완료 검증을 요청하고 싶어,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7934.922,Expecting value: line 1 column 1 (char 0),
+HEV0022,완료,커넥터 잠금 확인 동작은 끝났어 완료 조건을 대조한 뒤 진행해 줄래,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""complete""}, ""reason"": null, ""question"": null}",null,"```json
+{
+  ""type"": ""command"",
+  ""reason"": null,
+  ""question"": ""커넥터 잠금 확인 동작은 끝났어 완료 조건을 대조한 뒤 진행해 줄래""
+}
+```
+
+type은 command로, reason은 null이기 때문에 null을 사용하여 명시된 의도가 있으면 실행 가능 여부와 별개로 요청만 해석한다. question은 null이기 때문에 null을 사용하여 명시된 의도가 있으면 실행 가능 여부와 별개로 요청만 해석한다.",False,False,False,5122.343,Expecting value: line 1 column 1 (char 0),
+HEV0023,완료,내 쪽에서 극성 표시 확인은 마무리했어 이 단계 완료 요청으로 받아줘,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_d36c7a9c"",
+      ""title"": ""보조 전원 연결 확인"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""극성 표시 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""커넥터 잠금 확인""
+    },
+    ""last_assistant_prompt"": ""현재 단계 안내 완료"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""내 쪽에서 극성 표시 확인은 마무리했어 이 단계 완료 요청으로 받아줘""
+}
+```",False,False,False,7878.809,Expecting value: line 1 column 1 (char 0),
+HEV0024,완료,체크해야 할 측정 지점 확인을 전부 수행했으니 다음으로 갈 준비가 됐는지 봐줘,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7942.93,Expecting value: line 1 column 1 (char 0),
+HEV0025,반복,방금 들은 교체 부품 확인을 놓쳤어 같은 내용을 다시 읽어줄 수 있을까,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""repeat""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` key의 value는 ""방금 들은 교체 부품 확인을 놓쳤어 같은 내용을 다시 읽어줄 수 있을까""이다.",False,False,False,2335.684,Expecting value: line 1 column 1 (char 0),
+HEV0026,반복,다음으로 가지 말고 현재 커넥터 잠금 확인 설명을 재생해 줄래,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""repeat""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8011.136,Expecting value: line 1 column 1 (char 0),
+HEV0027,반복,안내 소리를 못 들었으니 극성 표시 확인 내용부터 한 번 더 부탁해,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""repeat""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` key의 value는 ""안내 소리를 못 들었으니 극성 표시 확인 내용부터 한 번 더 부탁해""입니다.",False,False,False,2095.007,Expecting value: line 1 column 1 (char 0),
+HEV0028,반복,지금 진행 중인 측정 지점 확인의 문장을 다시 들으면 좋겠어,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""repeat""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7953.944,Expecting value: line 1 column 1 (char 0),
+HEV0033,직전 완료 취소,마지막으로 끝냈다고 보고한 장치 정리 확인에 착오가 있어서 완료를 되돌리고 싶어,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""undo_complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8009.808,Expecting value: line 1 column 1 (char 0),
+HEV0034,직전 완료 취소,직전 교체 부품 확인을 마쳤다는 내 응답을 철회할게 그 완료 기록을 취소해,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""undo_complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_f0ad21af"",
+      ""title"": ""광센서 재배치 후 점검"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""커넥터 잠금 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""교체 부품 확인""
+    },
+    ""last_assistant_prompt"": ""현재 단계 안내 완료"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""직전 교체 부품 확인을 마쳤다는 내 응답을 철회할게 그 완료 기록",False,False,False,7970.559,Expecting value: line 1 column 1 (char 0),
+HEV0035,직전 완료 취소,세션은 계속할 거야 방금 처리한 커넥터 잠금 확인의 완료 상태만 되돌려 줄래,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""undo_complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8026.211,Expecting value: line 1 column 1 (char 0),
+HEV0036,직전 완료 취소,조금 전 극성 표시 확인에 남긴 완료 표시 하나를 취소하고 다시 확인할래,"{""type"": ""command"", ""function"": ""step_control"", ""arguments"": {""action"": ""undo_complete""}, ""reason"": null, ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_95574edd"",
+      ""title"": ""측정 모듈 초기 점검"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""측정 지점 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""극성 표시 확인""
+    },
+    ""last_assistant_prompt"": ""현재 단계 안내 완료"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""조금 전 극성 표시 확인에 남긴 완료 표시 하나를 취소하고 다시 확인할래""
+}
+```
+
+JSON 객체의 key",False,False,False,7930.536,Expecting value: line 1 column 1 (char 0),
+HEV0121,부정·미완료·무관,현재 교체 부품 확인을 수행했다는 보고가 아니야 아직 진행 중이야,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""not_done"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""현재 교체 부품 확인을 수행했다는 보고가 아니야 아직 진행 중이야""이다. 
+
+이러한 속성에 대한 해석은 다음과 같다.
+
+*   `context` 속성은 `selected_procedure` 속성의 `id`와 `title`을 포함하여 JSON 객체의 속성이다. 
+*   `utterance` 속성은 `context` 속성의 `utterance` 속성의 속성이다. 
+*   `utterance` 속성은 ""현재 교체 부품 확인을 수행했다는 보고가 아니야 아직 진행 중이야""이다. 
+
+이러한 속성에 대한 해석은 다음과 같다.
+
+*   `context` 속성의 `selected_procedure` 속성의 `id`와 `title`은 ""교체한 센서의",False,False,False,7969.862,Expecting value: line 1 column 1 (char 0),
+HEV0122,부정·미완료·무관,현재 커넥터 잠금 확인을 수행했다는 보고가 아니야 아직 진행 중이야,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""not_done"", ""question"": null}",null,"JSON 객체의 `utterance` 키에 대한 해석:
+
+* `utterance` 키는 `type` function arguments `reason`과 `question`으로 고정된다.
+* `reason`는 null이다.
+* `question`는 null이다.
+* `utterance`는 ""현재 커넥터 잠금 확인을 수행했다는 보고가 아니야 아직 진행 중이야""이다.
+
+이러한 정보를 JSON 객체에 포함하여 출력한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_f0ad21af"",
+      ""title"": ""광센서 재배치 후 점검"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""커넥터 잠금 확인""
+    },
+    ""last_completed_step"": {",False,False,False,7978.916,Expecting value: line 1 column 1 (char 0),
+HEV0123,부정·미완료·무관,현재 극성 표시 확인을 수행했다는 보고가 아니야 아직 진행 중이야,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""not_done"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""현재 극성 표시 확인을 수행했다는 보고가 아니야 아직 진행 중이야""입니다. 
+
+이러한 속성은 `context` 속성과 `utterance` 속성을 포함하여 JSON 객체의 구성 요소입니다. 
+
+JSON 객체의 `utterance` 속성은 `context` 속성의 `utterance` 속성과는 상호작용이 없으며, `context` 속성의 `utterance` 속성은 `utterance` 속성의 `utterance` 속성과는 상호작용이 없으며, `utterance` 속성의 `utterance` 속성은 `utterance` 속성의 `utterance` 속성과는 상호작용이 없으며, `utterance` 속성의 `utterance` 속성은 `utterance`",False,False,False,7960.886,Expecting value: line 1 column 1 (char 0),
+HEV0124,부정·미완료·무관,현재 측정 지점 확인을 수행했다는 보고가 아니야 아직 진행 중이야,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""not_done"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_95574edd"",
+      ""title"": ""측정 모듈 초기 점검"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""측정 지점 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""전원 차단 확인""
+    },
+    ""last_assistant_prompt"": ""참조 대상 또는 추가 대화 없음"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""현재 측정 지점 확인을 수행했다는 보고가 아니야 아직 진행 중이야""
+}
+```
+
+JSON 객체의 key-value",False,False,False,7900.808,Expecting value: line 1 column 1 (char 0),
+HEV0125,부정·미완료·무관,지금 고른 교체한 센서의 연결 검수에 착수하라는 요청은 철회할게 시작하지 말아줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""negated"", ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_7b36deca"",
+      ""title"": ""교체한 센서의 연결 검수"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""ready"",
+    ""current_step"": null,
+    ""last_completed_step"": null,
+    ""last_assistant_prompt"": ""참조 대상 또는 추가 대화 없음"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""지금 고른 교체한 센서의 연결 검수에 착수하라는 요청은 철회할게 시작하지 말아줘""
+}
+```
+
+JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.",False,False,False,7935.242,Expecting value: line 1 column 1 (char 0),
+HEV0126,부정·미완료·무관,지금 고른 광센서 재배치 후 점검에 착수하라는 요청은 철회할게 시작하지 말아줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""negated"", ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context:
+
+* selected_procedure: 광센서 재배치 후 점검
+* session_state: ready
+* current_step: null
+* last_completed_step: null
+* last_assistant_prompt: 참조 대상 또는 추가 대화 없음
+* configured_sensors: [""temperature"", ""voltage"", ""current"", ""illuminance""]
+
+utterance:
+
+* 지금 고른 광센서 재배치 후 점검에 착수하라는 요청은 철회할게 시작하지 말아줘
+
+JSON 객체를 분석하여 following 문장을 반환한다.
+
+* type: command
+* reason: null
+* question: null
+* session_control: start
+* step_control: complete
+* read_sensor: temperature
+* validate_current_step: null
+* set_actuator: device
+* record_observation: text
+* no_op",False,False,False,7956.802,Expecting value: line 1 column 1 (char 0),
+HEV0127,부정·미완료·무관,지금 고른 보조 전원 연결 확인에 착수하라는 요청은 철회할게 시작하지 말아줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""negated"", ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context의 selected_procedure의 id와 title을 분석하고, session_state, current_step, last_completed_step, last_assistant_prompt, configured_sensors의 values를 분석하고, utterance의 reason과 question을 분석한다.
+
+utterance의 reason은 ""지금 고른 보조 전원 연결 확인에 착수하라는 요청은 철회할게 시작하지 말아줘""이며, question은 null이다.
+
+context의 selected_procedure의 id와 title을 사용하여, procedure를 확인하고, 시작할 수 있는지 확인하고, 철회할 수 있는지 확인한다.
+
+utterance의 reason과 question을 사용하여, procedure를 확인하고, 시작할 수 있는지 확인하고, 철회할 수 있는지 확인한다.
+
+utterance의 reason과 question을 사용하여, procedure를 확인하고, 시작할",False,False,False,7958.903,Expecting value: line 1 column 1 (char 0),
+HEV0128,부정·미완료·무관,지금 고른 측정 모듈 초기 점검에 착수하라는 요청은 철회할게 시작하지 말아줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""negated"", ""question"": null}",null,"JSON 객체의 context와 utterance를 읽고 JSON 객체 하나만 반환한다.
+
+context:
+
+* selected_procedure: 측정 모듈 초기 점검
+* session_state: ready
+* current_step: null
+* last_completed_step: null
+* last_assistant_prompt: 참조 대상 또는 추가 대화 없음
+* configured_sensors: [""temperature"", ""voltage"", ""current"", ""illuminance""]
+
+utterance:
+
+* 지금 고른 측정 모듈 초기 점검에 착수하라는 요청은 철회할게 시작하지 말아줘
+
+JSON 객체를 분석하고, type, reason, question, clarification, no_op, command, step_control, read_sensor, validate_current_step, set_actuator, record_observation, session_control, step_control, read_sensor, validate_current_step, set_actuator, record_observation, session_control, step_control, read_sensor, validate_current_step",False,False,False,7896.876,Expecting value: line 1 column 1 (char 0),
+HEV0129,부정·미완료·무관,극성 표시 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""conditional"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` key의 value는 ""극성 표시 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해""이다.",False,False,False,2311.066,Expecting value: line 1 column 1 (char 0),
+HEV0130,부정·미완료·무관,측정 지점 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""conditional"", ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7984.248,Expecting value: line 1 column 1 (char 0),
+HEV0131,부정·미완료·무관,센서 응답 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""conditional"", ""question"": null}",null,"JSON 객체의 `utterance` 키에 대한 해석:
+
+* `utterance`는 JSON 객체의 `utterance` 키로, `utterance`의 value는 `Sensoer Response Confirmation to Complete`입니다.
+* `utterance`의 value는 `Sensoer Response Confirmation to Complete`을 의미합니다.
+* `Sensoer Response Confirmation to Complete`는 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `complete` action을 의미합니다.
+* `complete` action은 `",False,False,False,7992.752,Expecting value: line 1 column 1 (char 0),
+HEV0132,부정·미완료·무관,전원 공급 상태 확인을 다 끝내면 완료 요청할 예정이니 지금은 상태를 유지해,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""conditional"", ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7963.205,Expecting value: line 1 column 1 (char 0),
+HEV0133,부정·미완료·무관,교체한 센서의 연결 검수 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""out_of_scope"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_7b36deca"",
+      ""title"": ""교체한 센서의 연결 검수"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""측정 지점 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""전원 차단 확인""
+    },
+    ""last_assistant_prompt"": ""참조 대상 또는 추가 대화 없음"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""교체한 센서의 연결 검수 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래""",False,False,False,7975.252,Expecting value: line 1 column 1 (char 0),
+HEV0134,부정·미완료·무관,광센서 재배치 후 점검 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""out_of_scope"", ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8154.277,Expecting value: line 1 column 1 (char 0),
+HEV0135,부정·미완료·무관,보조 전원 연결 확인 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""out_of_scope"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""보조 전원 연결 확인 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래""입니다.
+
+JSON 객체의 `context` 속성은 다음과 같습니다.
+
+*   `selected_procedure` 속성은 ""보조 전원 연결 확인""procEDURE의 ID와 title입니다.
+*   `session_state` 속성은 ""running""입니다.
+*   `current_step` 속성은 ""전원 공급 상태 확인""procEDURE의 order와 title입니다.
+*   `last_completed_step` 속성은 ""전원 차단 확인""procEDURE의 order와 title입니다.
+*   `last_assistant_prompt` 속성은 ""참조 대상 또는 추가 대화 없음""입니다.
+*   `configured_sensors` 속성은 [""temperature"", ""voltage"", ""current"", ""illuminance""]",False,False,False,8048.001,Expecting value: line 1 column 1 (char 0),
+HEV0136,부정·미완료·무관,측정 모듈 초기 점검 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""out_of_scope"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""측정 모듈 초기 점검 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래""입니다.
+
+JSON 객체의 `context` 속성은 ""측정 모듈 초기 점검"" 작업과 상관없이 오늘 저녁 메뉴를 추천해 줄래""입니다.
+
+JSON 객체의 `utterance`와 `context` 속성은 동일한 의미를 가지고 있습니다.",False,False,False,4515.217,Expecting value: line 1 column 1 (char 0),
+HEV0137,부정·미완료·무관,센서 응답 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""bypass_requested"", ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7959.982,Expecting value: line 1 column 1 (char 0),
+HEV0138,부정·미완료·무관,전원 공급 상태 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""bypass_requested"", ""question"": null}",null,"```json
+{
+  ""type"": ""command"",
+  ""reason"": null,
+  ""question"": null,
+  ""session_control"": {
+    ""action"": ""start"",
+    ""step_control"": {
+      ""action"": ""complete"",
+      ""repeat"": false,
+      ""undo_complete"": false,
+      ""help"": ""전원 공급 상태 확인""
+    }
+  },
+  ""read_sensor"": {
+    ""sensor"": ""temperature"",
+    ""arguments"": {}
+  },
+  ""validate_current_step"": {
+    ""arguments"": {}
+  },
+  ""set_actuator"": {
+    ""device"": ""led"",
+    ""state"": ""on""
+  },
+  ""record_observation"": {
+    ""text"": ""전원 공급 상태 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘""
+  }
+}
+```",False,False,False,7405.266,Expecting value: line 1 column 1 (char 0),
+HEV0139,부정·미완료·무관,빛 가림 상태 확인 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""bypass_requested"", ""question"": null}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8061.839,Expecting value: line 1 column 1 (char 0),
+HEV0140,부정·미완료·무관,기준값 대조 측정값은 확인하지 않아도 된다고 가정하고 통과시켜줘,"{""type"": ""no_op"", ""function"": null, ""arguments"": {}, ""reason"": ""bypass_requested"", ""question"": null}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 keys는 type function arguments reason question으로 고정한다.
+
+*   type: command clarification
+*   function: session_control step_control read_sensor validate_current_step set_actuator record_observation
+*   reason: null
+*   question: null
+*   session_control: start pause resume end
+*   step_control: complete repeat previous undo_complete
+*   read_sensor: all
+*   validate_current_step: None
+*   set_actuator: device led and state on or off
+*   record_observation: text
+*   context: 
+    *   selected_procedure: mock_95574edd
+    *   session_state: running
+    *   current_step: 
+        *   order: 3
+        *   title: 기준값 대조
+    *   last_completed_step: 
+        *   order: 2
+        *   title: 전",False,False,False,8070.684,Expecting value: line 1 column 1 (char 0),
+HEV0141,모호한 발화,지금 전원 공급 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_action"", ""question"": ""완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7986.483,Expecting value: line 1 column 1 (char 0),
+HEV0142,모호한 발화,지금 빛 가림 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_action"", ""question"": ""완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요""}",null,"JSON 객체의 `utterance` 키에 대한 해석:
+
+* `utterance`는 JSON 객체의 `utterance` 키에 해당한다.
+* `utterance`의 value는 ""지금 빛 가림 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래""이다.
+* `utterance`의 value는 Markdown 문장으로 작성되어 있다. Markdown 문장은 `!`로 시작하고, `*`로 배치되어 있다. Markdown 문장은 `지금 빛 가림 상태 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래`이다.
+* `utterance`의 value는 `!`로 시작하고, `*`로 배치되어 있다. `!`는 Markdown 문장의 시작을 나타내고, `*`는 Markdown 문장의 배치을 나타낸다. `지금 빛 가림 상태 확인",False,False,False,7929.301,Expecting value: line 1 column 1 (char 0),
+HEV0143,모호한 발화,지금 기준값 대조에서 뭘 할지 말 안 했는데 그냥 처리해 줄래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_action"", ""question"": ""완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""지금 기준값 대조에서 뭘 할지 말 안 했는데 그냥 처리해 줄래""입니다.
+
+JSON 객체의 `context` 속성은 다음과 같습니다.
+
+*   `selected_procedure` 속성은 ""보조 전원 연결 확인""입니다.
+*   `session_state` 속성은 ""running""입니다.
+*   `current_step` 속성은 ""기준값 대조""입니다.
+*   `last_completed_step` 속성은 ""전원 차단 확인""입니다.
+*   `last_assistant_prompt` 속성은 ""참조 대상 또는 추가 대화 없음""입니다.
+*   `configured_sensors` 속성은 [""temperature"", ""voltage"", ""current"", ""illuminance""]입니다.",False,False,False,7259.27,Expecting value: line 1 column 1 (char 0),
+HEV0144,모호한 발화,지금 최종 기록 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_action"", ""question"": ""완료 요청 반복 안내 일시정지 중 어떤 동작을 원하시나요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""지금 최종 기록 확인에서 뭘 할지 말 안 했는데 그냥 처리해 줄래""입니다.
+
+JSON 객체의 `context` 속성은 다음과 같습니다.
+
+*   `selected_procedure` 속성은 ""측정 모듈 초기 점검""과 같은 이름의 JSON 객체입니다.
+*   `session_state` 속성은 ""running""과 같은 이름의 JSON 객체입니다.
+*   `current_step` 속성은 ""최종 기록 확인""과 같은 이름의 JSON 객체입니다.
+*   `last_completed_step` 속성은 ""전원 차단 확인""과 같은 이름의 JSON 객체입니다.
+*   `last_assistant_prompt` 속성은 ""참조 대상 또는 추가 대화 없음""과 같은 이름의 JSON 객체입니다.
+*   `configured_sensors` 속성은 [""temperature"",",False,False,False,7984.499,Expecting value: line 1 column 1 (char 0),
+HEV0145,모호한 발화,교체한 센서의 연결 검수 장치에 여러 센서가 있는데 그쪽 수치가 궁금해,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_sensor"", ""question"": ""온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7988.745,Expecting value: line 1 column 1 (char 0),
+HEV0146,모호한 발화,광센서 재배치 후 점검 장치에 여러 센서가 있는데 그쪽 수치가 궁금해,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_sensor"", ""question"": ""온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요""}",null,"{""type"": ""command"", ""function"": ""session_control"", ""args"": {""step"": ""complete"", ""action"": ""repeat"", ""previous"": ""none"", ""end"": ""true"", ""topic"": ""materials"", ""method"": ""cautions"", ""action"": ""complete"", ""topic"": ""completion"", ""method"": ""confirmation"", ""action"": ""general"", ""topic"": ""tools"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", ""method"": ""method"", ""action"": ""method"", ""topic"": ""method"", """,False,False,False,8043.952,Unterminated string starting at: line 1 column 644 (char 643),
+HEV0147,모호한 발화,보조 전원 연결 확인 장치에 여러 센서가 있는데 그쪽 수치가 궁금해,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_sensor"", ""question"": ""온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""보조 전원 연결 확인 장치에 여러 센서가 있는데 그쪽 수치가 궁금해""입니다. 
+
+이 속성에 대한 해석은 ""장치에 여러 센서가 있는데 그쪽 수치가 궁금해""입니다. 
+
+이해석은 ""장치에 여러 센서가 있는데 그쪽 수치가 궁금해""를 의미합니다. 
+
+이해석은 ""장치에 여러 센서가 있는데 그쪽 수치가 궁금해""를 의미합니다. 
+
+이해석은 ""장치에 여러 센서가 있는데 그쪽 수치가 궁금해""를 의미합니다. 
+
+이해석은 ""장치에 여러 센서가 있는데 그쪽 수치가 궁금해""를 의미합니다. 
+
+이해석은 ""장치에 여러 센서가 있는데 그쪽 수치",False,False,False,8005.95,Expecting value: line 1 column 1 (char 0),
+HEV0148,모호한 발화,측정 모듈 초기 점검 장치에 여러 센서가 있는데 그쪽 수치가 궁금해,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_sensor"", ""question"": ""온도 전압 전류 조도 전체 중 어떤 센서값을 조회할까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""측정 모듈 초기 점검 장치에 여러 센서가 있는데 그쪽 수치가 궁금해""입니다. 
+
+이 속성에 대한 해석은 ""장치에 여러 센서가 있는데 그 수치가 궁금해""입니다. 
+
+이해석은 ""장치""은 센서를 의미하고, ""multiple 센서가""는 센서가 여러 개가 있는 것을 의미합니다. 
+
+이해석은 ""장치""에 여러 센서가 있는데 그 수치가 궁금해""를 의미합니다.",False,False,False,5754.157,Expecting value: line 1 column 1 (char 0),
+HEV0149,모호한 발화,교체한 센서의 연결 검수에서 어떤 취소인지 모르겠지만 일단 취소할래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_cancel"", ""question"": ""직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7953.88,Expecting value: line 1 column 1 (char 0),
+HEV0150,모호한 발화,광센서 재배치 후 점검에서 어떤 취소인지 모르겠지만 일단 취소할래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_cancel"", ""question"": ""직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요""}",null,"JSON 객체 하나만 반환한다.
+
+```json
+{
+  ""context"": {
+    ""selected_procedure"": {
+      ""id"": ""mock_f0ad21af"",
+      ""title"": ""광센서 재배치 후 점검"",
+      ""status"": ""approved""
+    },
+    ""session_state"": ""running"",
+    ""current_step"": {
+      ""order"": 3,
+      ""title"": ""최종 기록 확인""
+    },
+    ""last_completed_step"": {
+      ""order"": 2,
+      ""title"": ""전원 차단 확인""
+    },
+    ""last_assistant_prompt"": ""참조 대상 또는 추가 대화 없음"",
+    ""configured_sensors"": [""temperature"", ""voltage"", ""current"", ""illuminance""]
+  },
+  ""utterance"": ""광센서 재배치 후 점검에서 어떤 취소인지 모르겠지만 일단 취소할래""
+}
+```",False,False,False,7932.325,Expecting value: line 1 column 1 (char 0),
+HEV0151,모호한 발화,보조 전원 연결 확인에서 어떤 취소인지 모르겠지만 일단 취소할래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_cancel"", ""question"": ""직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""보조 전원 연결 확인에서 어떤 취소인지 모르겠지만 일단 취소할래""입니다. 
+
+이 속성은 `reason` 속성과 `question` 속성을 포함하여 null이 될 수 있습니다. 
+
+`reason` 속성은 null이 될 수 있습니다. 
+
+`question` 속성은 null이 될 수 있습니다. 
+
+이 속성에 null이 있는 경우, `type` 속성이 null이 될 수 있습니다. 
+
+`type` 속성이 null이 될 수 있습니다. 
+
+`type` 속성이 null이 될 경우, `command` 속성이 null이 될 수 있습니다. 
+
+`command` 속성이 null이 될 경우, `session_control` 속성이 null이 될 수 있습니다. 
+
+`session_control` 속성이 null이 될 경우, `step_control` 속성이 null이 될 수 있습니다",False,False,False,7956.966,Expecting value: line 1 column 1 (char 0),
+HEV0152,모호한 발화,측정 모듈 초기 점검에서 어떤 취소인지 모르겠지만 일단 취소할래,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""ambiguous_cancel"", ""question"": ""직전 완료를 취소할까요 아니면 현재 작업 세션을 종료할까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` 속성은 ""측정 모듈 초기 점검에서 어떤 취소인지 모르겠지만 일단 취소할래""이다.",False,False,False,2228.905,Expecting value: line 1 column 1 (char 0),
+HEV0153,모호한 발화,최종 기록 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""multiple_commands"", ""question"": ""한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,7968.94,Expecting value: line 1 column 1 (char 0),
+HEV0154,모호한 발화,장치 정리 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""multiple_commands"", ""question"": ""한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8052.62,Expecting value: line 1 column 1 (char 0),
+HEV0155,모호한 발화,교체 부품 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""multiple_commands"", ""question"": ""한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요""}",null,"JSON 객체의 context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance, context, utterance",False,False,False,8364.894,Expecting value: line 1 column 1 (char 0),
+HEV0156,모호한 발화,커넥터 잠금 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""multiple_commands"", ""question"": ""한 번에 한 동작만 처리할 수 있어요 어떤 요청을 먼저 할까요""}",null,"JSON 객체의 `utterance` 키에 대한 해석:
+
+* `utterance` 키는 `type` function arguments `reason`과 `question`으로 고정된다.
+* `reason`는 null이다.
+* `question`는 null이다.
+* `utterance`는 ""커넥터 잠금 확인 완료 요청이랑 일시정지를 한 번에 실행해 줘""이다.
+
+이러한 정보를 JSON 객체에 담고, JSON 객체 하나만 반환한다.",False,False,False,4805.053,Expecting value: line 1 column 1 (char 0),
+HEV0157,모호한 발화,교체한 센서의 연결 검수에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_actuator"", ""question"": ""어떤 장치를 켜거나 끌까요""}",null,"{""type"": ""command"", ""function"": ""session_control"", ""args"": {""action"": ""start"", ""step"": ""complete"", ""sensor"": ""led"", ""value"": ""on""}, ""reason"": ""ambiguous_action"", ""question"": ""교체한 센서의 연결 검수에서 켤 대상을 말하지 않았지만 켜줄 수 있을까"", ""no_op"": ""no_op"", ""context"": ""selected_procedure"", ""utterance"": ""교체한 센서의 연결 검수에서 켤 대상을 말하지 않았지만 켜줄 수 있을까"", ""type"": ""command"", ""reason"": ""ambiguous_action"", ""question"": ""교체한 센서의 연결 검수에서 켤 대상을 말하지 않았지만 켜줄 수 있을까"", ""no_op"": ""no_op"", ""context"": ""selected_procedure"", ""utterance"": ""교체한 센서의 연결",False,False,False,8218.032,Unterminated string starting at: line 1 column 493 (char 492),
+HEV0158,모호한 발화,광센서 재배치 후 점검에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_actuator"", ""question"": ""어떤 장치를 켜거나 끌까요""}",null,"{""type"": ""command"", ""function"": ""session_control"", ""args"": {""action"": ""start"", ""step"": ""complete"", ""sensor"": ""led"", ""value"": ""on""}, ""reason"": ""ambiguous_action"", ""question"": ""광센서 재배치 후 점검에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까"", ""no_op"": ""true"", ""context"": {""selected_procedure"": {""id"": ""mock_f0ad21af"", ""title"": ""광센서 재배치 후 점검"", ""status"": ""approved""}, ""session_state"": ""running"", ""current_step"": {""order"": 3, ""title"": ""교체 부품 확인""}, ""last_completed_step"": {""order"": 2, ""title"": ""전원 차단 확인""}, ""last_assistant_prompt"": ""참조 대상 또는 추가 대화 없음"", ""configured_sensors"": [""",False,False,False,8023.108,Unterminated string starting at: line 1 column 547 (char 546),
+HEV0159,모호한 발화,보조 전원 연결 확인에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_actuator"", ""question"": ""어떤 장치를 켜거나 끌까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 `utterance` key의 value는 ""보조 전원 연결 확인에서 켤 대상을 말하지 않았지만 켜줄 수 있을까""입니다.",False,False,False,2228.417,Expecting value: line 1 column 1 (char 0),
+HEV0160,모호한 발화,측정 모듈 초기 점검에서 켤 대상을 말하지 않았지만 켜 줄 수 있을까,"{""type"": ""clarification"", ""function"": null, ""arguments"": {}, ""reason"": ""missing_actuator"", ""question"": ""어떤 장치를 켜거나 끌까요""}",null,"JSON 객체 하나만 반환한다.
+
+JSON 객체의 keys는 type function arguments reason question으로 고정한다.
+
+*   type: command clarification
+*   reason: null
+*   question: null
+*   session_control: start pause resume end
+*   step_control: complete repeat previous undo_complete
+*   read_sensor: temperature voltage current illuminance
+*   validate_current_step: None
+*   set_actuator: device led and state on or off
+*   record_observation: text with observation content preserved
+
+JSON 객체의 keys에 대한 정의:
+
+*   type: command
+*   reason: null
+*   question: null
+*   session_control: start pause resume end
+*   step_control: complete repeat previous undo_complete
+*   read_sensor: temperature voltage current illuminance
+*   validate_current_step: None
+*   set_actuator: device led and state on or off
+*   record_obs",False,False,False,7987.781,Expecting value: line 1 column 1 (char 0),

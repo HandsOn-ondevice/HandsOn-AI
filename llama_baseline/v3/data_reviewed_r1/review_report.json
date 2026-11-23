@@ -1,0 +1,33 @@
+{
+  "revision": "v3-reviewed-r1",
+  "status": "reviewed",
+  "reviewer": "Codex assistant",
+  "scope": "240 new utterance/context/target triples; 120 unique side frames in 60 contrast groups, two synthetic scenarios",
+  "row_count": 240,
+  "contrast_pairs": 120,
+  "frame_groups": 60,
+  "family_counts": {
+    "complete_validate": 48,
+    "pause_record": 40,
+    "repeat_help": 40,
+    "start_validate": 24,
+    "undo_previous": 24,
+    "not_done_negated": 32,
+    "ambiguous_procedure": 16,
+    "ambiguous_history": 8,
+    "ambiguous_multiple": 8
+  },
+  "rules": {
+    "complete_validate": "작업자의 명시적 완료 보고와 센서 기준 검증만 요청하는 경우를 구분한다. 완료 확정은 실행 계층이 담당한다.",
+    "pause_record": "진행 위치 유지 후 중단은 pause, 명시된 관찰 문장을 저장하는 요청은 record_observation이다.",
+    "repeat_help": "기존 안내의 그대로 재생은 repeat, 새로운 방법 설명은 help/method이다.",
+    "start_validate": "선택한 절차로 새 세션을 시작하는 요청과 진행 중 단계의 센서 재검증을 구분한다.",
+    "undo_previous": "직전 완료 한 건의 철회는 undo_complete, 상태를 유지한 이전 안내 조회는 previous이다.",
+    "not_done_negated": "미완료 사실이 명시되면 not_done을 우선한다. 미완료 사실 없이 완료 동작만 금지하면 negated이다. 과거 완료 기록 철회와 구분한다.",
+    "ambiguous_procedure": "절차는 있으나 원하는 동작이 없는 경우 ambiguous_action, 시작 의도는 있으나 절차가 없는 경우 missing_procedure이다.",
+    "ambiguous_history": "단순히 동작이 모호한 경우와 제공되지 않은 이전 발화를 명시적으로 참조하는 경우를 구분한다.",
+    "ambiguous_multiple": "원하는 동작 자체가 불명확한 경우와 독립된 두 명령이 명확히 요청된 경우를 구분한다."
+  },
+  "parent_rows": "3350 original v2 rows preserved byte-for-byte; prior review retained, no new independent relabeling of all parent rows",
+  "limitations": "Assistant semantic review plus programmatic checks. Not independent human annotation or recorded speech validation."
+}

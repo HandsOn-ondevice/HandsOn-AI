@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-10-28T06:39:49.797053+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 6661.525,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v3/imports/import_20261028T063926Z_2b45b1",
+    "adapter_sha256": "1a92cd8fddc29e1e48cb527e2593d77e1b23dec4ec6739286e66bd4d3d64b448"
+  },
+  "training_performed": true,
+  "training_location": "Colab CUDA v3",
+  "evaluation_location": "local Mac MPS",
+  "suite": "24",
+  "use": "development_only_not_final_test",
+  "few_shot_examples": 0,
+  "prompt_profile": "concise",
+  "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "2091ada9c4c9751385d9bf1087d55da8e8bed01fad8428fb7ef302d80cd96dcf",
+  "adapter_import": {
+    "imported_at": "2026-10-28T06:39:26.142805+00:00",
+    "source_zip_sha256": "de93b925bdcfaa62b0806a9299878b522390691c74d49ebdd3c9e31b74903d21",
+    "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+    "v3_data_manifest_sha256": "6b8be85590231a08977679e6af979e260fa443359a687821e5ce25f670ae89ff",
+    "export_manifest_sha256": "a1f6fc20533a36edf5f322ad95a365a9eca5b2f3dcdecaf3fe3cbee45e7d9021",
+    "adapter_sha256": "1a92cd8fddc29e1e48cb527e2593d77e1b23dec4ec6739286e66bd4d3d64b448",
+    "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+  },
+  "fixed_67_re_evaluated": false,
+  "fixed_evaluation_used": false,
+  "finished_at": "2026-10-28T06:40:28.566673+00:00",
+  "requested_count": 24,
+  "evaluated_count": 24,
+  "complete": true,
+  "schema_valid_count": 23,
+  "action_match_count": 15,
+  "contract_match_count": 15,
+  "action_match_rate": 0.625,
+  "contract_match_rate": 0.625,
+  "text_inference_median_ms": 1570.1875,
+  "text_inference_p95_ms": 1839.569,
+  "first_case_latency_included": true,
+  "truncated_output_count": 0,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "모호한 발화": {
+      "count": 3,
+      "action_matched": 0,
+      "contract_matched": 0
+    },
+    "반복": {
+      "count": 3,
+      "action_matched": 2,
+      "contract_matched": 2
+    },
+    "부정·미완료": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    },
+    "시작": {
+      "count": 3,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "완료": {
+      "count": 3,
+      "action_matched": 2,
+      "contract_matched": 2
+    },
+    "일시정지": {
+      "count": 3,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "재개": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    },
+    "직전 완료 취소": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    }
+  }
+}

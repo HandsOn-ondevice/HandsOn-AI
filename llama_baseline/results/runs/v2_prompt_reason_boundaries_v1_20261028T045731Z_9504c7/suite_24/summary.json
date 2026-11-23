@@ -1,0 +1,106 @@
+{
+  "started_at": "2026-10-28T04:57:44.471756+00:00",
+  "backend": {
+    "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "device": "mps",
+    "dtype": "torch.float16",
+    "load_ms": 8833.699,
+    "trained_by_team": true,
+    "quantized": false,
+    "actual_pretrained_llama": true,
+    "maum_ai_model": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "max_new_tokens": 192,
+    "max_input_tokens": 4096,
+    "attention_implementation": "eager",
+    "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+  },
+  "training_performed": false,
+  "adapter_previously_trained": true,
+  "suite": "24",
+  "use": "development_only_not_final_test",
+  "few_shot_examples": 0,
+  "prompt_profile": "reason_boundaries_v1",
+  "prompt_sha256": "26c7bf5546947aa4d2e05dc631fd913e921dfc61d413102f1da947839f5f0506",
+  "previous_prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+  "case_file_sha256": "2091ada9c4c9751385d9bf1087d55da8e8bed01fad8428fb7ef302d80cd96dcf",
+  "adapter_import": {
+    "imported_at": "2026-10-28T04:25:51.945474+00:00",
+    "source_zip_sha256": "727fdfa5883480fda68e752222f18d862336ca78d9f15967ff084bab5b3d92f0",
+    "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+    "v2_data_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+    "export_manifest_sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+    "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+    "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+  },
+  "fixed_evaluation_used": false,
+  "fixed_67_re_evaluated": false,
+  "comparison_previous_run": "<project>/hands_on_llama_baseline/results/runs/colab_v2_development_24_20261028T042620Z_2671fe",
+  "input_tokens_range": [
+    1113,
+    1153
+  ],
+  "finished_at": "2026-10-28T04:58:58.218976+00:00",
+  "requested_count": 24,
+  "evaluated_count": 24,
+  "complete": true,
+  "schema_valid_count": 15,
+  "action_match_count": 9,
+  "contract_match_count": 7,
+  "action_match_rate": 0.375,
+  "contract_match_rate": 0.2916666666666667,
+  "text_inference_median_ms": 2543.1495,
+  "text_inference_p95_ms": 3826.084,
+  "first_case_latency_included": true,
+  "truncated_output_count": 1,
+  "stt_evaluated": false,
+  "tts_evaluated": false,
+  "device_actions_executed": false,
+  "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+  "categories": {
+    "모호한 발화": {
+      "count": 3,
+      "action_matched": 2,
+      "contract_matched": 2
+    },
+    "반복": {
+      "count": 3,
+      "action_matched": 0,
+      "contract_matched": 0
+    },
+    "부정·미완료": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 1
+    },
+    "시작": {
+      "count": 3,
+      "action_matched": 1,
+      "contract_matched": 1
+    },
+    "완료": {
+      "count": 3,
+      "action_matched": 0,
+      "contract_matched": 0
+    },
+    "일시정지": {
+      "count": 3,
+      "action_matched": 0,
+      "contract_matched": 0
+    },
+    "재개": {
+      "count": 3,
+      "action_matched": 3,
+      "contract_matched": 3
+    },
+    "직전 완료 취소": {
+      "count": 3,
+      "action_matched": 0,
+      "contract_matched": 0
+    }
+  }
+}

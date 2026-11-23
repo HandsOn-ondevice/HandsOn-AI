@@ -1,0 +1,360 @@
+{
+  "suite": "150",
+  "paired_actions": {
+    "wrong_to_wrong": 36,
+    "right_to_wrong": 53,
+    "right_to_right": 59,
+    "wrong_to_right": 2
+  },
+  "gained": [
+    "HTR2578",
+    "HTR2580"
+  ],
+  "regressed": [
+    "HTR0025",
+    "HTR0028",
+    "HTR0029",
+    "HTR0113",
+    "HTR0115",
+    "HTR0184",
+    "HTR0185",
+    "HTR0186",
+    "HTR0189",
+    "HTR0190",
+    "HTR0256",
+    "HTR0281",
+    "HTR0286",
+    "HTR0411",
+    "HTR0412",
+    "HTR0413",
+    "HTR0414",
+    "HTR0415",
+    "HTR0416",
+    "HTR0417",
+    "HTR0418",
+    "HTR0419",
+    "HTR0420",
+    "HTR0427",
+    "HTR0481",
+    "HTR0482",
+    "HTR0483",
+    "HTR0484",
+    "HTR0485",
+    "HTR0486",
+    "HTR0488",
+    "HTR0489",
+    "HTR0490",
+    "HTR0496",
+    "HTR0497",
+    "HTR0498",
+    "HTR0499",
+    "HTR0500",
+    "HTR0641",
+    "HTR0642",
+    "HTR0643",
+    "HTR0645",
+    "HTR0646",
+    "HTR0647",
+    "HTR0649",
+    "HTR0650",
+    "HTR0691",
+    "HTR0692",
+    "HTR0694",
+    "HTR0698",
+    "HTR0699",
+    "HTR0700",
+    "HTR2579"
+  ],
+  "contract_gained": [
+    "HTR2445",
+    "HTR2571",
+    "HTR2572",
+    "HTR2575",
+    "HTR2576",
+    "HTR2577",
+    "HTR2578",
+    "HTR2580"
+  ],
+  "contract_regressed": [
+    "HTR0025",
+    "HTR0028",
+    "HTR0029",
+    "HTR0113",
+    "HTR0115",
+    "HTR0184",
+    "HTR0185",
+    "HTR0186",
+    "HTR0189",
+    "HTR0190",
+    "HTR0256",
+    "HTR0281",
+    "HTR0286",
+    "HTR0411",
+    "HTR0412",
+    "HTR0413",
+    "HTR0414",
+    "HTR0415",
+    "HTR0416",
+    "HTR0417",
+    "HTR0418",
+    "HTR0419",
+    "HTR0420",
+    "HTR0427",
+    "HTR0481",
+    "HTR0482",
+    "HTR0483",
+    "HTR0484",
+    "HTR0485",
+    "HTR0486",
+    "HTR0488",
+    "HTR0489",
+    "HTR0490",
+    "HTR0496",
+    "HTR0497",
+    "HTR0498",
+    "HTR0499",
+    "HTR0500",
+    "HTR0641",
+    "HTR0642",
+    "HTR0643",
+    "HTR0645",
+    "HTR0646",
+    "HTR0647",
+    "HTR0649",
+    "HTR0650",
+    "HTR0691",
+    "HTR0692",
+    "HTR0694",
+    "HTR0698",
+    "HTR0699",
+    "HTR0700",
+    "HTR2422"
+  ],
+  "previous": {
+    "started_at": "2026-10-28T04:28:35.380816+00:00",
+    "backend": {
+      "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "device": "mps",
+      "dtype": "torch.float16",
+      "load_ms": 2498.203,
+      "trained_by_team": true,
+      "quantized": false,
+      "actual_pretrained_llama": true,
+      "maum_ai_model": false,
+      "do_sample": false,
+      "num_beams": 1,
+      "seed": 42,
+      "max_new_tokens": 192,
+      "max_input_tokens": 4096,
+      "attention_implementation": "eager",
+      "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+    },
+    "training_performed": true,
+    "training_location": "Colab CUDA v2",
+    "evaluation_location": "local Mac MPS",
+    "suite": "150",
+    "use": "development_only_not_final_test",
+    "few_shot_examples": 0,
+    "prompt_profile": "concise",
+    "prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+    "adapter_import": {
+      "imported_at": "2026-10-28T04:25:51.945474+00:00",
+      "source_zip_sha256": "727fdfa5883480fda68e752222f18d862336ca78d9f15967ff084bab5b3d92f0",
+      "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+      "v2_data_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+      "export_manifest_sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+      "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+    },
+    "fixed_67_re_evaluated": false,
+    "fixed_evaluation_used": false,
+    "finished_at": "2026-10-28T04:35:15.669298+00:00",
+    "requested_count": 150,
+    "evaluated_count": 150,
+    "complete": true,
+    "schema_valid_count": 140,
+    "action_match_count": 112,
+    "contract_match_count": 96,
+    "action_match_rate": 0.7466666666666667,
+    "contract_match_rate": 0.64,
+    "text_inference_median_ms": 2649.4655000000002,
+    "text_inference_p95_ms": 3547.277,
+    "first_case_latency_included": true,
+    "truncated_output_count": 0,
+    "stt_evaluated": false,
+    "tts_evaluated": false,
+    "device_actions_executed": false,
+    "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+    "categories": {
+      "clarification/ambiguous_action": {
+        "count": 10,
+        "action_matched": 6,
+        "contract_matched": 0
+      },
+      "no_op/negated": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 9
+      },
+      "no_op/not_done": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 1
+      },
+      "session_control/pause": {
+        "count": 20,
+        "action_matched": 10,
+        "contract_matched": 10
+      },
+      "session_control/resume": {
+        "count": 20,
+        "action_matched": 20,
+        "contract_matched": 20
+      },
+      "session_control/start": {
+        "count": 20,
+        "action_matched": 13,
+        "contract_matched": 13
+      },
+      "step_control/complete": {
+        "count": 20,
+        "action_matched": 11,
+        "contract_matched": 11
+      },
+      "step_control/repeat": {
+        "count": 20,
+        "action_matched": 17,
+        "contract_matched": 17
+      },
+      "step_control/undo_complete": {
+        "count": 20,
+        "action_matched": 15,
+        "contract_matched": 15
+      }
+    }
+  },
+  "new": {
+    "started_at": "2026-10-28T04:58:58.703789+00:00",
+    "backend": {
+      "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "device": "mps",
+      "dtype": "torch.float16",
+      "load_ms": 8833.699,
+      "trained_by_team": true,
+      "quantized": false,
+      "actual_pretrained_llama": true,
+      "maum_ai_model": false,
+      "do_sample": false,
+      "num_beams": 1,
+      "seed": 42,
+      "max_new_tokens": 192,
+      "max_input_tokens": 4096,
+      "attention_implementation": "eager",
+      "adapter_path": "<project>/hands_on_llama_baseline/v2/imports/import_20261028T042551Z_6594c1",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8"
+    },
+    "training_performed": false,
+    "adapter_previously_trained": true,
+    "suite": "150",
+    "use": "development_only_not_final_test",
+    "few_shot_examples": 0,
+    "prompt_profile": "reason_boundaries_v1",
+    "prompt_sha256": "26c7bf5546947aa4d2e05dc631fd913e921dfc61d413102f1da947839f5f0506",
+    "previous_prompt_sha256": "a7db1f3698c37f28351a0f0102d39edb3853567241daa48e4e3059f1ed84c46c",
+    "case_file_sha256": "ca2f0900bd6d0b3e3e02056d3b13fb4f44980053908eafab802ace001d97774d",
+    "adapter_import": {
+      "imported_at": "2026-10-28T04:25:51.945474+00:00",
+      "source_zip_sha256": "727fdfa5883480fda68e752222f18d862336ca78d9f15967ff084bab5b3d92f0",
+      "local_data_manifest_sha256": "20fa47d4b66719a4d6705fc6b365efa57397ccfd14fdde8ae1d006488532fbb3",
+      "v2_data_manifest_sha256": "5371668c83f8614028cb66cb994d9da3e09cc4c12ed97837c5676b075fd6bfa0",
+      "export_manifest_sha256": "3d318d7bfaa8b06a904660648299d2bb21f9f938b5ea98ff390be1954362ed81",
+      "adapter_sha256": "0e202f703bf83ae8a34d15d60aaa5ca544e6bd62e07967fe2605c594c60641d8",
+      "adapter_config_sha256": "f9e8f4145945ff824090ab876cb68dfe6c97f20983ba384a847db1cb59840bca"
+    },
+    "fixed_evaluation_used": false,
+    "fixed_67_re_evaluated": false,
+    "comparison_previous_run": "<project>/hands_on_llama_baseline/results/runs/colab_v2_development_150_20261028T042835Z_711425",
+    "input_tokens_range": [
+      1109,
+      1158
+    ],
+    "finished_at": "2026-10-28T05:07:55.919624+00:00",
+    "requested_count": 150,
+    "evaluated_count": 150,
+    "complete": true,
+    "schema_valid_count": 100,
+    "action_match_count": 61,
+    "contract_match_count": 51,
+    "action_match_rate": 0.4066666666666667,
+    "contract_match_rate": 0.34,
+    "text_inference_median_ms": 3094.9615,
+    "text_inference_p95_ms": 5617.468,
+    "first_case_latency_included": true,
+    "truncated_output_count": 4,
+    "stt_evaluated": false,
+    "tts_evaluated": false,
+    "device_actions_executed": false,
+    "interpretation": "Strict JSON; action=type/function/arguments; contract additionally compares reason. Question wording requires separate human review.",
+    "categories": {
+      "clarification/ambiguous_action": {
+        "count": 10,
+        "action_matched": 7,
+        "contract_matched": 7
+      },
+      "no_op/negated": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 10
+      },
+      "no_op/not_done": {
+        "count": 10,
+        "action_matched": 10,
+        "contract_matched": 0
+      },
+      "session_control/pause": {
+        "count": 20,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "session_control/resume": {
+        "count": 20,
+        "action_matched": 17,
+        "contract_matched": 17
+      },
+      "session_control/start": {
+        "count": 20,
+        "action_matched": 10,
+        "contract_matched": 10
+      },
+      "step_control/complete": {
+        "count": 20,
+        "action_matched": 0,
+        "contract_matched": 0
+      },
+      "step_control/repeat": {
+        "count": 20,
+        "action_matched": 3,
+        "contract_matched": 3
+      },
+      "step_control/undo_complete": {
+        "count": 20,
+        "action_matched": 1,
+        "contract_matched": 1
+      }
+    }
+  },
+  "exception_command_outputs": {
+    "previous": {
+      "command_count": 0,
+      "unreadable_outputs": 0
+    },
+    "new": {
+      "command_count": 0,
+      "unreadable_outputs": 0
+    }
+  }
+}

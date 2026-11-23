@@ -1,0 +1,328 @@
+{
+  "collected_at": "2026-11-16T11:09:30+0800",
+  "scope": "Read-only, ordinary orangepi user; sudo -n is used only to read NPU version.",
+  "machine": {
+    "system": "Linux",
+    "node": "orangepi5plus",
+    "release": "6.1.99-rockchip-rk3588",
+    "version": "#1.2.2 SMP Mon Aug 31 02:08:15 UTC 2026",
+    "machine": "aarch64",
+    "processor": "aarch64"
+  },
+  "python": {
+    "version": "3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]",
+    "executable": "/usr/bin/python3"
+  },
+  "os_release": "PRETTY_NAME=\"Orange Pi 1.2.2 Jammy\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "commands": {
+    "memory": {
+      "argv": [
+        "free",
+        "-h"
+      ],
+      "returncode": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:            15Gi       254Mi        14Gi        48Mi       749Mi        15Gi\nSwap:          7.8Gi          0B       7.8Gi\n",
+      "stderr": ""
+    },
+    "disk": {
+      "argv": [
+        "df",
+        "-h",
+        "/"
+      ],
+      "returncode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/mmcblk1p1   29G  2.2G   27G   8% /\n",
+      "stderr": ""
+    },
+    "block_devices": {
+      "argv": [
+        "lsblk",
+        "-o",
+        "NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT"
+      ],
+      "returncode": 0,
+      "stdout": "NAME         SIZE TYPE FSTYPE MOUNTPOINT\nmtdblock0     16M disk        \nmmcblk1     29.7G disk        \n└─mmcblk1p1 29.4G part ext4   /\nzram0        7.8G disk        [SWAP]\nzram1        200M disk        /var/log\n",
+      "stderr": ""
+    },
+    "network_addresses": {
+      "argv": [
+        "ip",
+        "-br",
+        "address"
+      ],
+      "returncode": 0,
+      "stdout": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \nenP3p49s0        DOWN           \nenP4p65s0        UP             192.168.1.2/24 fe80::dd9a:35ab:6d8d:fc0a/64 \n",
+      "stderr": ""
+    },
+    "routes": {
+      "argv": [
+        "ip",
+        "route"
+      ],
+      "returncode": 0,
+      "stdout": "default via 192.168.1.1 dev enP4p65s0 proto dhcp metric 100 \n192.168.1.0/24 dev enP4p65s0 proto kernel scope link src 192.168.1.2 metric 100 \n",
+      "stderr": ""
+    },
+    "listening_tcp": {
+      "argv": [
+        "ss",
+        "-ltnp"
+      ],
+      "returncode": 0,
+      "stdout": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           \nLISTEN 0      0         127.0.0.53:53        0.0.0.0:*                                     \nLISTEN 0      0          127.0.0.1:8767      0.0.0.0:*    users:((\"python3\",pid=6151,fd=3))\nLISTEN 0      0            0.0.0.0:5555      0.0.0.0:*                                     \nLISTEN 0      0          127.0.0.1:5037      0.0.0.0:*                                     \nLISTEN 0      0            0.0.0.0:22        0.0.0.0:*                                     \nLISTEN 0      0            0.0.0.0:111       0.0.0.0:*                                     \nLISTEN 0      0                  *:22              *:*                                     \nLISTEN 0      0                  *:111             *:*                                     \n",
+      "stderr": ""
+    },
+    "usb": {
+      "argv": [
+        "lsusb"
+      ],
+      "returncode": 0,
+      "stdout": "Bus 002 Device 002: ID 05e3:0620 Genesys Logic, Inc. USB3.2 Hub\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 001 Device 003: ID 046d:c31d Logitech, Inc. Media Keyboard K200\nBus 001 Device 002: ID 05e3:0610 Genesys Logic, Inc. Hub\nBus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 008 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 007 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 006 Device 002: ID 1b3f:2008 Generalplus Technology Inc. USB Audio Device\nBus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub\nBus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\n",
+      "stderr": ""
+    },
+    "capture_devices": {
+      "argv": [
+        "arecord",
+        "-l"
+      ],
+      "returncode": 0,
+      "stdout": "**** List of CAPTURE Hardware Devices ****\ncard 3: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 4: Device [USB Audio Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\n",
+      "stderr": ""
+    },
+    "playback_devices": {
+      "argv": [
+        "aplay",
+        "-l"
+      ],
+      "returncode": 0,
+      "stdout": "**** List of PLAYBACK Hardware Devices ****\ncard 0: rockchipdp0 [rockchip,dp0], device 0: rockchip,dp0 spdif-hifi-0 [rockchip,dp0 spdif-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 1: rockchiphdmi0 [rockchip-hdmi0], device 0: rockchip-hdmi0 i2s-hifi-0 [rockchip-hdmi0 i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 2: rockchiphdmi1 [rockchip-hdmi1], device 0: rockchip-hdmi1 i2s-hifi-0 [rockchip-hdmi1 i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 3: rockchipes8388 [rockchip,es8388], device 0: dailink-multicodecs ES8323 HiFi-0 [dailink-multicodecs ES8323 HiFi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 4: Device [USB Audio Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\n",
+      "stderr": ""
+    },
+    "npu_version": {
+      "argv": [
+        "sudo",
+        "-n",
+        "cat",
+        "/sys/kernel/debug/rknpu/version"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "sudo: a password is required\n"
+    }
+  },
+  "asound_cards": " 0 [rockchipdp0    ]: rockchip_dp0 - rockchip,dp0\n                      rockchip,dp0\n 1 [rockchiphdmi0  ]: rockchip-hdmi0 - rockchip-hdmi0\n                      rockchip-hdmi0\n 2 [rockchiphdmi1  ]: rockchip-hdmi1 - rockchip-hdmi1\n                      rockchip-hdmi1\n 3 [rockchipes8388 ]: rockchip_es8388 - rockchip,es8388\n                      rockchip,es8388\n 4 [Device         ]: USB-Audio - USB Audio Device\n                      GeneralPlus USB Audio Device at usb-fc8c0000.usb-1, full speed\n",
+  "asound_pcm": "00-00: rockchip,dp0 spdif-hifi-0 : rockchip,dp0 spdif-hifi-0 : playback 1\n01-00: rockchip-hdmi0 i2s-hifi-0 : rockchip-hdmi0 i2s-hifi-0 : playback 1\n02-00: rockchip-hdmi1 i2s-hifi-0 : rockchip-hdmi1 i2s-hifi-0 : playback 1\n03-00: dailink-multicodecs ES8323 HiFi-0 : dailink-multicodecs ES8323 HiFi-0 : playback 1 : capture 1\n04-00: USB Audio : USB Audio : playback 1 : capture 1\n",
+  "python_distributions": [],
+  "executables": {
+    "llama-server": null,
+    "llama-cli": null,
+    "llm_demo": null,
+    "rkllm_server": null,
+    "sherpa-onnx": null,
+    "docker": "/usr/bin/docker",
+    "git": "/usr/bin/git",
+    "cmake": null,
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++",
+    "curl": "/usr/bin/curl",
+    "wget": "/usr/bin/wget",
+    "python3": "/usr/bin/python3",
+    "pip3": null
+  },
+  "relevant_debian_packages": {
+    "returncode": 0,
+    "matches": [],
+    "stderr": ""
+  },
+  "relevant_services": [
+    "ssh.service                                enabled         enabled",
+    "ssh@.service                               static          -",
+    "sshd.service                               alias           -"
+  ],
+  "top_level_names": {
+    "/home/orangepi": [
+      ".Xauthority",
+      ".bash_history",
+      ".bash_logout",
+      ".bashrc",
+      ".cache",
+      ".config",
+      ".oh-my-zsh",
+      ".profile",
+      ".sudo_as_admin_successful",
+      ".zshrc",
+      "handson"
+    ],
+    "/opt": [
+      "containerd",
+      "linux-headers-current-rockchip-rk3588_1.2.2_arm64.deb",
+      "linuxpg"
+    ],
+    "/srv": [],
+    "/usr/local": [
+      "bin",
+      "etc",
+      "games",
+      "include",
+      "lib",
+      "man",
+      "sbin",
+      "share",
+      "src",
+      "test.mp4"
+    ],
+    "/data": {
+      "error": "FileNotFoundError"
+    },
+    "/mnt": [],
+    "/media": []
+  },
+  "ai_artifact_scan": {
+    "matches": [
+      {
+        "path": "/usr/lib/librknnrt.so",
+        "bytes": 7259064,
+        "kind": "file"
+      },
+      {
+        "path": "/usr/lib/librkllmrt.so",
+        "bytes": 6239192,
+        "kind": "file"
+      },
+      {
+        "path": "/usr/lib/librknn_api.so",
+        "bytes": 3569000,
+        "kind": "file"
+      },
+      {
+        "path": "/usr/share/rknn_demo/mobilenet_ssd.rknn",
+        "bytes": 32002449,
+        "kind": "file"
+      }
+    ],
+    "directories_visited": 4002,
+    "elapsed_seconds": 2.297,
+    "unreadable": [
+      {
+        "path": "/var/log.hdd/chrony",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/log.hdd/unattended-upgrades",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/log.hdd/private",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/spool/cron/crontabs",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/spool/rsyslog",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/tmp/systemd-private-f84e94d28518493d98b0c778c296feb7-systemd-resolved.service-INBLco",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/tmp/systemd-private-f84e94d28518493d98b0c778c296feb7-haveged.service-DsMfhP",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/tmp/systemd-private-f84e94d28518493d98b0c778c296feb7-vnstat.service-KIP9R8",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/tmp/systemd-private-f84e94d28518493d98b0c778c296feb7-chrony.service-opkMGH",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/tmp/systemd-private-f84e94d28518493d98b0c778c296feb7-systemd-logind.service-49RgA6",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/chrony",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/avahi-autoipd",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/selinux/default",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/selinux/final",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/NetworkManager",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/openvpn/chroot",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/polkit-1",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/containerd",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/var/lib/private",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/etc/ssl/private",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/etc/polkit-1/localauthority",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/root",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/lost+found",
+        "error": "PermissionError"
+      },
+      {
+        "path": "/opt/containerd",
+        "error": "PermissionError"
+      }
+    ],
+    "pruned": [
+      "/dev",
+      "/proc",
+      "/run",
+      "/snap",
+      "/sys",
+      "/tmp",
+      "/var/cache",
+      "/var/lib/apt/lists",
+      "/var/log"
+    ],
+    "hidden_cache_directories_included": true
+  },
+  "thermal": {
+    "/sys/class/thermal/thermal_zone2/temp": "32384\n",
+    "/sys/class/thermal/thermal_zone0/temp": "32384\n",
+    "/sys/class/thermal/thermal_zone5/temp": "31461\n",
+    "/sys/class/thermal/thermal_zone3/temp": "32384\n",
+    "/sys/class/thermal/thermal_zone1/temp": "32384\n",
+    "/sys/class/thermal/thermal_zone6/temp": "31461\n",
+    "/sys/class/thermal/thermal_zone4/temp": "31461\n"
+  },
+  "github_https": {
+    "status": 200
+  }
+}
