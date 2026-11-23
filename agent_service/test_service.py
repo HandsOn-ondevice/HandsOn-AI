@@ -19,6 +19,23 @@ except ImportError:
     from test_bridge import Stub, command, request
 
 
+EXPERT_TRANSCRIPT = """“이번 작업은 환경 대응형 센서 노드의 기본 동작 검증입니다.
+
+작업에 필요한 준비물은 Orange Pi 5 Plus, 초음파 거리 센서, 조도 센서, LED, 브레드보드, 점퍼선, 전원 장치입니다.
+
+먼저 Orange Pi와 각 센서가 정상적으로 연결되어 있는지 확인합니다.
+
+그다음 초음파 센서와 대상물 사이의 거리를 확인합니다. 정상 거리 범위는 15cm에서 25cm입니다. 이 범위를 벗어나면 대상물의 위치를 다시 조정한 뒤 재측정합니다.
+
+다음으로 조도 센서값을 확인합니다. 조도 원시값이 1500 이상이면 정상적인 작업 환경으로 판단합니다. 1500보다 낮게 측정되면 주변 환경을 확인하고 다시 측정합니다.
+
+거리와 조도 조건이 모두 정상으로 확인되면 작업을 시작합니다. 작업이 시작되면 LED가 정상적으로 켜지는지 확인합니다.
+
+작업 중 센서값이 기준을 벗어나거나 정상적인 값이 수신되지 않으면 다음 단계로 진행하지 않고 현재 작업을 보류합니다. 문제를 해결한 뒤 센서 상태를 다시 확인하고 정상으로 확인되면 작업을 재개합니다.
+
+모든 조건과 장치 동작을 확인한 뒤 현재 단계를 완료하고 작업을 종료합니다.”"""
+
+
 class ServiceTests(unittest.TestCase):
     def setUp(self):
         self.token = "local-test-connection-key"
@@ -51,6 +68,31 @@ class ServiceTests(unittest.TestCase):
         status = response.status
         connection.close()
         return status, result, result_headers
+
+    def test_draft_structure_from_expert_transcript(self):
+        status, body, _ = self.http(path="/v1/agent/draft", body={"text": EXPERT_TRANSCRIPT})
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["method"], "onDevice-rules-v1")
+        self.assertFalse(body["executionPerformed"])
+        self.assertEqual([s["title"] for s in body["steps"]], [
+            "장치·센서 연결 확인", "초음파 거리 측정", "조도 측정", "작업 시작",
+            "LED 점등 확인", "이상 시 작업 보류·재개", "단계 완료·작업 종료"])
+        self.assertTrue(all(s["needsReview"] for s in body["steps"]))
+        self.assertEqual((body["execution"]["distanceMinCm"], body["execution"]["distanceMaxCm"],
+                          body["execution"]["lightMinRaw"]), (15.0, 25.0, 1500))
+        self.assertNotIn("materials", body)  # materials stay with the backend's labelled-list rules
+        self.assertFalse(any("준비물은" in s["description"] for s in body["steps"]))
+
+    def test_draft_structure_rejects_bad_input_and_needs_token(self):
+        for bad in ({"text": ""}, {"text": "   "}, {"text": 3}, {"text": "x", "extra": 1}, {"txt": "x"},
+                    {"text": "가" * 10001}):
+            status, body, _ = self.http(path="/v1/agent/draft", body=bad)
+            self.assertEqual((status, body["error"]["code"]), (400, "INVALID_REQUEST"), bad)
+        status, body, _ = self.http(path="/v1/agent/draft", body={"text": "센서를 연결합니다."}, auth=False)
+        self.assertEqual(status, 401)
+        status, body, _ = self.http(path="/v1/agent/draft", body={"text": "센서를 연결합니다. 값을 확인합니다."})
+        self.assertIsNone(body["execution"])
+        self.assertIn("거리·반복·안정화 기준을 지정하세요.", body["pendingItems"])
 
     def test_binds_loopback_and_health_has_no_secret_or_execution(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")

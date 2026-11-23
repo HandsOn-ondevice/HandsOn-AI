@@ -19,8 +19,10 @@ import threading
 from urllib.parse import urlsplit
 
 try:
+    from . import draft_rules
     from .bridge import BridgeError, interpret_request
 except ImportError:
+    import draft_rules
     from bridge import BridgeError, interpret_request
 
 
@@ -213,8 +215,8 @@ class AgentHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             self._boundary()
-            if self.path != "/v1/agent/interpret":
-                raise RequestError(404, "NOT_FOUND", "이 서버는 명령 해석 제안만 제공합니다. 실행 경로는 없습니다.")
+            if self.path not in {"/v1/agent/interpret", "/v1/agent/draft"}:
+                raise RequestError(404, "NOT_FOUND", "이 서버는 명령 해석 제안과 절차 초안 구조만 제공합니다. 실행 경로는 없습니다.")
             self._auth()
             if self._single("Transfer-Encoding") is not None:
                 raise RequestError(400, "INVALID_TRANSFER", "Content-Length를 지정한 JSON 요청만 지원합니다.")
@@ -233,6 +235,14 @@ class AgentHandler(BaseHTTPRequestHandler):
             if len(raw) != length:
                 raise RequestError(400, "INCOMPLETE_BODY", "요청 본문이 완전히 수신되지 않았습니다.")
             body, fingerprint = _decode(raw)
+            if self.path == "/v1/agent/draft":
+                # Rule-based structure of an expert transcript; no model call, nothing is saved.
+                text = body.get("text") if isinstance(body, dict) else None
+                if not isinstance(body, dict) or set(body) != {"text"} or not isinstance(text, str) \
+                        or not text.strip() or len(text) > 10000:
+                    raise RequestError(400, "INVALID_REQUEST", '{"text": "확정 전사문(1~10000자)"}만 보내 주세요.')
+                self._send_json(200, {**draft_rules.build_draft(text), "executionPerformed": False})
+                return
             result, replayed = self.server.interpret_once(body, fingerprint)
             self._send_json(200, {**result, "replayed": replayed})
         except (RequestError, BridgeError) as exc:

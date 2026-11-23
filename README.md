@@ -20,6 +20,8 @@
 
 HandsOn-Backend의 `POST /api/v1/sessions/{id}/voice/interpret`는 `HANDSON_AGENT_URL=http://127.0.0.1:8767`과 `HANDSON_AGENT_TOKEN_FILE=<agent_service/runtime/app_token.txt>`를 주면 이 저장소의 제안 서비스에 발화와 현재 세션을 보내 해석합니다. 에이전트가 꺼져 있으면 백엔드의 기존 규칙으로 돌아갑니다. 음성 루프는 `python3 agent_service/voice_handson.py --backend http://127.0.0.1:8080`으로 실행하면 백엔드의 가장 최근 미종료 세션을 씁니다. 보드에서 백엔드 복사본으로 확인한 결과, 완료 제안(규칙 즉시, 모델 3.2초)과 일시정지 제안을 백엔드 commands API가 그대로 받아들였습니다. 백엔드는 측정 후 5초가 지나면 완료를 거부하므로(`staleAfterMs`), 사람 확인까지 걸리는 시간은 팀에서 정해야 합니다.
 
+절차 초안: `agent_service/draft_rules.py`가 숙련자의 확정 전사문을 단계로 나누고 거리 범위·조도 하한·반복 횟수·안정화 시간을 찾습니다(모델·네트워크 없음, `onDevice-rules-v1`). 제안 서비스의 `POST /v1/agent/draft`로 제공하며, 백엔드 초안 생성이 이를 받아 모든 단계를 검토 필요로 두고 기준값 확인 항목을 남깁니다. 준비물·주의사항은 백엔드의 명시 목록 규칙이 정합니다. 시연 전사문은 7단계와 거리 15~25cm·조도 1500으로 나뉩니다.
+
 녹음 전사: `agent_service/stt_service.py`는 마음AI 배포 모델(silero VAD + SenseVoice int8)로 긴 녹음을 말소리 구간마다 잘라 인식합니다(127.0.0.1:8768, 에이전트와 같은 토큰). 백엔드에 `HANDSON_STT_URL=http://127.0.0.1:8768`, `HANDSON_STT_TOKEN_FILE`을 주면 `/transcriptions`가 실제 전사문을 돌려줍니다. 보드 확인: 50초 녹음(문장 10개)을 2.2초에 전사했습니다. 앱 녹음(M4A)을 받으려면 보드에 PyAV(`python3 -m pip install --user av`) 또는 ffmpeg가 있어야 하며, 없으면 `DECODER_MISSING`(415)을 돌려줍니다. 같은 서비스의 `POST /v1/tts/synthesize`는 마음AI 한국어 VITS로 안내문을 WAV(22.05kHz)로 합성하며, 백엔드 `/speech`(`HANDSON_TTS_URL`)가 이를 앱에 전달합니다. 보드 확인: 30자 안내문을 0.65~0.85초에 합성했습니다. 서비스 파일은 `board/deployment_20261118/systemd/`에 있습니다(`handson-stt.service`, 백엔드용 `handson-backend.service`·`handson-backend.env.example`).
 
 ## 결과 요약
