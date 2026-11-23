@@ -3,7 +3,7 @@
 #           systemctl --user daemon-reload && systemctl --user enable --now handson-stt.service
 # M4A/WebM uploads from the app need a decoder: python3 -m pip install --user av  (or sudo apt install ffmpeg).
 [Unit]
-Description=HandsOn board STT (SenseVoice + VAD, MAUM.AI course models, 127.0.0.1:8768)
+Description=HandsOn board speech service: STT (SenseVoice + VAD) and TTS (Korean VITS), MAUM.AI course models, 127.0.0.1:8768
 After=network.target
 
 [Service]

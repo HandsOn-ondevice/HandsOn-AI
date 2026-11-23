@@ -1,11 +1,14 @@
-"""Board speech-to-text service for HandsOn recordings (127.0.0.1:8768, token protected).
+"""Board speech service for HandsOn: speech-to-text and text-to-speech (127.0.0.1:8768, token protected).
 
 Uses the MAUM.AI course models in ~/voice/models (silero VAD + SenseVoice int8, sherpa-onnx 1.13.8),
 the same settings as voice_handson.py. Long recordings are cut into speech segments by the VAD and each
 segment is recognized, so an expert's multi-minute explanation becomes one transcript.
 
     POST /v1/stt/transcribe   body = audio bytes, Content-Type audio/wav | audio/mp4 | audio/m4a | audio/webm
+    POST /v1/tts/synthesize   body = {"text": "..."} (JSON, up to 300 characters) -> audio/wav (mono 16-bit)
     GET  /health
+
+TTS uses the course Korean VITS model (~/voice/models/tts-ko), the same settings as voice_handson.py.
 
 WAV (PCM 16-bit) needs nothing extra. M4A/MP4/WebM need a decoder on the board: the PyAV package
 (python3 -m pip install --user av) or the ffmpeg program. Without one those formats get 415.
@@ -13,6 +16,7 @@ WAV (PCM 16-bit) needs nothing extra. M4A/MP4/WebM need a decoder on the board: 
 Run on the board:
     python3 stt_service.py serve                    # uses runtime/app_token.txt, same token as the agent
     python3 stt_service.py file ~/stt_rec/S07.wav   # one-off check without HTTP
+    python3 stt_service.py say "측정을 시작합니다." --out /tmp/say.wav
 """
 from __future__ import annotations
 
@@ -176,6 +180,66 @@ class Transcriber:
         return parts
 
 
+TTS_MAX_CHARS = 300
+TTS_GAP = 0.15                        # seconds of silence between sentences
+
+
+class Synthesizer:
+    """Korean VITS text-to-speech with the course model."""
+
+    model = "vits-ko (MAUM.AI course model)"
+
+    def __init__(self, models):
+        import sherpa_onnx
+        self.tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(
+            model=sherpa_onnx.OfflineTtsModelConfig(
+                vits=sherpa_onnx.OfflineTtsVitsModelConfig(
+                    model=f"{models}/tts-ko/model.onnx", tokens=f"{models}/tts-ko/tokens.txt",
+                    lexicon="", data_dir=f"{models}/tts-ko/espeak-ng-data"),
+                num_threads=2)))
+        self.sample_rate = self.tts.sample_rate
+
+    def synthesize(self, sentence):
+        return np.asarray(self.tts.generate(sentence, sid=0, speed=1.0).samples, dtype=np.float32)
+
+
+def sentences(text):
+    """Split like voice_handson.speak(): sentence by sentence, skipping parts with no letters."""
+    parts, current = [], ""
+    for ch in text:
+        current += ch
+        if ch in ".!?。\n":
+            parts.append(current.strip()); current = ""
+    parts.append(current.strip())
+    return [p for p in parts if p and any(c.isalnum() for c in p)]
+
+
+def speak(synthesizer, text):
+    """Return (wav_bytes, info) for text; raises SttError on bad input."""
+    if not isinstance(text, str) or not text.strip():
+        raise SttError(400, "EMPTY_TEXT", "읽을 문장이 없습니다.")
+    text = " ".join(text.split())
+    if len(text) > TTS_MAX_CHARS:
+        raise SttError(413, "TEXT_TOO_LONG", f"안내문은 {TTS_MAX_CHARS}자 이하여야 합니다.")
+    parts = sentences(text)
+    if not parts:
+        raise SttError(400, "EMPTY_TEXT", "읽을 문장이 없습니다.")
+    t = time.time()
+    rate = synthesizer.sample_rate
+    gap = np.zeros(int(TTS_GAP * rate), np.float32)
+    audio = []
+    for i, part in enumerate(parts):
+        if i:
+            audio.append(gap)
+        audio.append(synthesizer.synthesize(part))
+    pcm = (np.clip(np.concatenate(audio), -1, 1) * 32767).astype(np.int16)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm.tobytes())
+    return buf.getvalue(), {"durationSec": round(len(pcm) / rate, 2), "synthSec": round(time.time() - t, 2),
+                            "sampleRate": rate, "sentences": len(parts)}
+
+
 def run(transcriber, data, mime):
     if not data:
         raise SttError(400, "EMPTY_RECORDING", "빈 오디오입니다.")
@@ -195,10 +259,11 @@ def run(transcriber, data, mime):
             "decodeSec": round(decoded - t, 2), "sttSec": round(time.time() - decoded, 2)}
 
 
-def make_server(transcriber, token, port=8768, host="127.0.0.1"):
+def make_server(transcriber, token, port=8768, host="127.0.0.1", synthesizer=None):
     if len(token) < 16:
         raise ValueError("token too short")
     lock = threading.Lock()
+    tts_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "HandsOnStt"
@@ -222,13 +287,16 @@ def make_server(transcriber, token, port=8768, host="127.0.0.1"):
             if self.path != "/health":
                 return self._error(404, "NOT_FOUND", "없는 경로입니다.")
             self._send(200, {"status": "ok", "service": "hands_on_stt", "model": transcriber.model,
-                             "decoders": ["wav", *decoders()], "busy": lock.locked()})
+                             "decoders": ["wav", *decoders()], "busy": lock.locked(),
+                             "tts": synthesizer.model if synthesizer else None})
 
         def do_POST(self):
-            if self.path != "/v1/stt/transcribe":
+            if self.path not in {"/v1/stt/transcribe", "/v1/tts/synthesize"}:
                 return self._error(404, "NOT_FOUND", "없는 경로입니다.")
             if self.headers.get("Authorization") != "Bearer " + token:
                 return self._error(401, "UNAUTHORIZED", "인증 토큰이 필요합니다.")
+            if self.path == "/v1/tts/synthesize":
+                return self._synthesize()
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
@@ -248,6 +316,37 @@ def make_server(transcriber, token, port=8768, host="127.0.0.1"):
             finally:
                 lock.release()
 
+        def _synthesize(self):
+            if synthesizer is None:
+                return self._error(503, "TTS_DISABLED", "이 서비스는 음성 합성을 켜지 않았습니다.")
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 16 * 1024:
+                    return self._error(413, "TEXT_TOO_LONG", "요청이 너무 큽니다.")
+                body = json.loads(self.rfile.read(length) or b"null")
+            except (ValueError, UnicodeDecodeError):
+                return self._error(400, "INVALID_REQUEST", '{"text": "..."} JSON이 필요합니다.')
+            if not isinstance(body, dict):
+                return self._error(400, "INVALID_REQUEST", '{"text": "..."} JSON이 필요합니다.')
+            if not tts_lock.acquire(blocking=False):
+                return self._error(503, "TTS_BUSY", "다른 안내문을 합성하고 있습니다. 잠시 뒤 다시 요청하세요.")
+            try:
+                audio, info = speak(synthesizer, body.get("text"))
+            except SttError as exc:
+                return self._error(exc.status, exc.code, exc.message)
+            except Exception as exc:  # never leak internals to the caller
+                sys.stderr.write(f"[tts] error {type(exc).__name__}: {exc}\n")
+                return self._error(500, "TTS_FAILED", "음성 합성 중 오류가 발생했습니다.")
+            finally:
+                tts_lock.release()
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/wav")
+            self.send_header("Content-Length", str(len(audio)))
+            self.send_header("X-Duration-Sec", str(info["durationSec"]))
+            self.send_header("X-Synth-Sec", str(info["synthSec"]))
+            self.end_headers()
+            self.wfile.write(audio)
+
     return ThreadingHTTPServer((host, port), Handler)
 
 
@@ -257,16 +356,24 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8768)
     s.add_argument("--token-file", type=Path, default=HERE / "runtime/app_token.txt")
+    s.add_argument("--no-tts", action="store_true", help="serve speech-to-text only")
     f = sub.add_parser("file"); f.add_argument("path", type=Path); f.add_argument("--mime", default="")
+    y = sub.add_parser("say"); y.add_argument("text"); y.add_argument("--out", type=Path, default=Path("say.wav"))
     args = ap.parse_args(argv)
+    if args.cmd == "say":
+        audio, info = speak(Synthesizer(args.models), args.text)
+        args.out.write_bytes(audio)
+        print(json.dumps({**info, "out": str(args.out)}, ensure_ascii=False))
+        return 0
     transcriber = Transcriber(args.models)
     if args.cmd == "file":
         mime = args.mime or ("audio/wav" if args.path.suffix.lower() == ".wav" else "audio/mp4")
         print(json.dumps(run(transcriber, args.path.read_bytes(), mime), ensure_ascii=False, indent=1))
         return 0
     token = args.token_file.read_text(encoding="utf-8").strip()
-    server = make_server(transcriber, token, args.port)
-    print(f"[stt] listening on 127.0.0.1:{args.port} decoders={['wav', *decoders()]}", flush=True)
+    synthesizer = None if args.no_tts else Synthesizer(args.models)
+    server = make_server(transcriber, token, args.port, synthesizer=synthesizer)
+    print(f"[stt] listening on 127.0.0.1:{args.port} decoders={['wav', *decoders()]} tts={bool(synthesizer)}", flush=True)
     server.serve_forever()
     return 0
 

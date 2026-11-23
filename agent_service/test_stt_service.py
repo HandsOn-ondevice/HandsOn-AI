@@ -38,6 +38,36 @@ class Fake:
         return self.parts
 
 
+class FakeVoice:
+    model = "fake-tts"
+    sample_rate = 22050
+
+    def __init__(self):
+        self.said = []
+
+    def synthesize(self, sentence):
+        self.said.append(sentence)
+        return np.full(int(0.5 * self.sample_rate), 0.1, np.float32)
+
+
+class SpeakTests(unittest.TestCase):
+    def test_sentences_are_split_and_joined_with_a_gap(self):
+        voice = FakeVoice()
+        audio, info = stt_service.speak(voice, "  측정을 시작합니다.  앱에서   확인해 주세요?  ")
+        self.assertEqual(voice.said, ["측정을 시작합니다.", "앱에서 확인해 주세요?"])
+        with wave.open(io.BytesIO(audio)) as w:
+            self.assertEqual((w.getnchannels(), w.getsampwidth(), w.getframerate()), (1, 2, 22050))
+            self.assertEqual(w.getnframes(), int(0.5 * 22050) * 2 + int(stt_service.TTS_GAP * 22050))
+        self.assertEqual((info["sentences"], info["sampleRate"]), (2, 22050))
+
+    def test_rejects_empty_and_long_text(self):
+        for text, code in [("", "EMPTY_TEXT"), ("  ... ", "EMPTY_TEXT"), (None, "EMPTY_TEXT"), (3, "EMPTY_TEXT"),
+                           ("가" * (stt_service.TTS_MAX_CHARS + 1), "TEXT_TOO_LONG")]:
+            with self.assertRaises(stt_service.SttError) as caught:
+                stt_service.speak(FakeVoice(), text)
+            self.assertEqual(caught.exception.code, code)
+
+
 class DecodeTests(unittest.TestCase):
     def test_wav_is_mono_16k_float(self):
         x = stt_service.decode(wav_bytes(1.0, 44100, 2), "audio/wav")
@@ -77,8 +107,8 @@ class ServerTests(unittest.TestCase):
     token = "t" * 32
 
     def setUp(self):
-        self.fake = Fake()
-        self.server = stt_service.make_server(self.fake, self.token, 0)
+        self.fake, self.voice = Fake(), FakeVoice()
+        self.server = stt_service.make_server(self.fake, self.token, 0, synthesizer=self.voice)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.url = "http://127.0.0.1:%d" % self.server.server_address[1]
 
@@ -109,6 +139,40 @@ class ServerTests(unittest.TestCase):
             health = json.load(r)
         self.assertEqual(health["status"], "ok")
         self.assertIn("wav", health["decoders"])
+
+    def say(self, body, token=None):
+        req = urllib.request.Request(self.url + "/v1/tts/synthesize", data=body, method="POST",
+                                     headers={"Content-Type": "application/json",
+                                              "Authorization": "Bearer " + (token or self.token)})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, r.headers, r.read()
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.headers, json.load(exc)
+
+    def test_tts_returns_wav_with_token_only(self):
+        status, _, body = self.say('{"text": "측정을 시작합니다."}'.encode(), token="x" * 32)
+        self.assertEqual((status, body["error"]["code"]), (401, "UNAUTHORIZED"))
+        status, headers, audio = self.say('{"text": "측정을 시작합니다."}'.encode())
+        self.assertEqual((status, headers["Content-Type"]), (200, "audio/wav"))
+        self.assertEqual(audio[:4] + audio[8:12], b"RIFFWAVE")
+        self.assertEqual(float(headers["X-Duration-Sec"]), 0.5)
+        for raw, code in [(b"not json", "INVALID_REQUEST"), (b"[1]", "INVALID_REQUEST"), (b'{"text": ""}', "EMPTY_TEXT")]:
+            status, _, body = self.say(raw)
+            self.assertEqual(body["error"]["code"], code)
+
+    def test_tts_disabled_without_synthesizer(self):
+        server = stt_service.make_server(self.fake, self.token, 0)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            req = urllib.request.Request("http://127.0.0.1:%d/v1/tts/synthesize" % server.server_address[1],
+                                         data=b'{"text": "x"}', method="POST",
+                                         headers={"Authorization": "Bearer " + self.token})
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                urllib.request.urlopen(req, timeout=5)
+            self.assertEqual(json.load(caught.exception)["error"]["code"], "TTS_DISABLED")
+        finally:
+            server.shutdown(); server.server_close()
 
     def test_server_stays_on_loopback_and_needs_long_token(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
